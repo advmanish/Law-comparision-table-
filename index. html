@@ -1,0 +1,1654 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="100% Offline Courtroom Ready BNS, BNSS, BSA to IPC, CrPC, IEA Mapper by Advocate Manish Shakdvipi">
+  <title>BNS · BNSS · BSA ↔ Old Law Mapper | By Advocate Manish Shakdvipi</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES (Zero External Dependencies)
+       ========================================================================== */
+    :root {
+      --navy-deep: #0F172A;
+      --navy-mid: #1E293B;
+      --navy-light: #334155;
+      --gold: #D4AF37;
+      --gold-bright: #F59E0B;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --gold-border: rgba(212, 175, 55, 0.45);
+
+      --bg-page: #F6F4EE;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1EFE8;
+      --bg-input: #FFFFFF;
+
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-color: #E2DFD5;
+
+      --badge-green-bg: #DCFCE7;
+      --badge-green-text: #166534;
+      --badge-red-bg: #FEE2E2;
+      --badge-red-text: #991B1B;
+      --badge-amber-bg: #FEF3C7;
+      --badge-amber-text: #92400E;
+      --badge-indigo-bg: #E0E7FF;
+      --badge-indigo-text: #3730A3;
+      --badge-slate-bg: #F1F5F9;
+      --badge-slate-text: #334155;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0B1120;
+      --bg-surface: #162033;
+      --bg-subtle: #1E293B;
+      --bg-input: #0F172A;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-color: #293548;
+
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --gold-border: rgba(212, 175, 55, 0.5);
+
+      --badge-green-bg: rgba(22, 163, 74, 0.22);
+      --badge-green-text: #86EFAC;
+      --badge-red-bg: rgba(220, 38, 38, 0.22);
+      --badge-red-text: #FCA5A5;
+      --badge-amber-bg: rgba(217, 119, 6, 0.24);
+      --badge-amber-text: #FCD34D;
+      --badge-indigo-bg: rgba(99, 102, 241, 0.24);
+      --badge-indigo-text: #C7D2FE;
+      --badge-slate-bg: #263449;
+      --badge-slate-text: #CBD5E1;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* ==========================================================================
+       HEADER (Authoritative Judicial Navy & Brushed Gold)
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, #0B1221 0%, #16233B 60%, #1E293B 100%);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--gold);
+      padding: 16px 16px 14px;
+      position: relative;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-top-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .scales-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .advocate-name {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+    }
+
+    .offline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #A7F3D0;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    .offline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34D399;
+      display: inline-block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hdr-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .hdr-btn:hover, .hdr-btn:active {
+      background: rgba(212, 175, 55, 0.22);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .hdr-btn-gold {
+      background: var(--gold);
+      color: #0F172A;
+      border-color: var(--gold);
+    }
+
+    .hdr-btn-gold:hover {
+      background: #E5C158;
+      color: #0F172A;
+    }
+
+    /* ==========================================================================
+       STICKY SEARCH & FILTER CONTROLS
+       ========================================================================== */
+    .controls-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .controls-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 13px 44px 13px 42px;
+      font-size: 1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    /* Act Filter Tabs */
+    .tabs-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .tabs-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .act-tab {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .act-tab.active {
+      background: var(--navy-deep);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    [data-theme="dark"] .act-tab.active {
+      background: var(--gold);
+      color: #0F172A;
+      border-color: var(--gold);
+    }
+
+    /* Quick Status Filter Pills */
+    .pills-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+
+    .status-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .status-pill {
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .status-pill.active {
+      background: var(--gold-soft);
+      color: var(--text-primary);
+      border-color: var(--gold);
+    }
+
+    .result-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       MAIN CARDS GRID
+       ========================================================================== */
+    .main-container {
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      flex: 1;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .law-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      position: relative;
+    }
+
+    .law-card:hover {
+      border-color: var(--gold-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-top-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .act-pair-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .custom-tag {
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.65rem;
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--navy-deep);
+      color: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-left: 3.5px solid var(--gold);
+      width: fit-content;
+    }
+
+    .section-pill .arrow {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .section-pill .old-sec {
+      color: #CBD5E1;
+      font-weight: 600;
+    }
+
+    .bookmark-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .bookmark-btn.bookmarked {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .punishment-box {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      border-left: 3px solid var(--navy-light);
+    }
+
+    .punishment-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badges-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-green { background: var(--badge-green-bg); color: var(--badge-green-text); }
+    .badge-red { background: var(--badge-red-bg); color: var(--badge-red-text); }
+    .badge-amber { background: var(--badge-amber-bg); color: var(--badge-amber-text); }
+    .badge-indigo { background: var(--badge-indigo-bg); color: var(--badge-indigo-text); }
+    .badge-slate { background: var(--badge-slate-bg); color: var(--badge-slate-text); }
+
+    .courtroom-note {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .courtroom-note strong {
+      color: #B45309;
+    }
+
+    [data-theme="dark"] .courtroom-note strong {
+      color: var(--gold-bright);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-color);
+      margin-top: auto;
+    }
+
+    .card-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .card-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .card-btn.has-note {
+      border-color: var(--gold);
+      color: #B45309;
+    }
+
+    [data-theme="dark"] .card-btn.has-note {
+      color: var(--gold-bright);
+    }
+
+    .note-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .note-drawer.open {
+      display: flex;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 68px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    .note-textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .note-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    /* ==========================================================================
+       FOOTER (Transition Golden Rule)
+       ========================================================================== */
+    .app-footer {
+      background: var(--navy-deep);
+      color: #CBD5E1;
+      border-top: 2px solid var(--gold);
+      padding: 18px 16px;
+      margin-top: 24px;
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .golden-rule {
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .golden-rule strong {
+      color: var(--gold);
+    }
+
+    .footer-sub {
+      font-size: 0.76rem;
+      color: #94A3B8;
+    }
+
+    /* ==========================================================================
+       MODALS & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gold-border);
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: var(--bg-subtle);
+      border: none;
+      color: var(--text-primary);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-family: var(--font-sans);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      background: var(--navy-deep);
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid var(--gold);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--navy-deep);
+      color: #FFFFFF;
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-top-row">
+          <div class="scales-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"></path>
+              <path d="M5 7h14"></path>
+              <path d="M5 7l-2 7h4l-2-7z"></path>
+              <path d="M19 7l-2 7h4l-2-7z"></path>
+              <path d="M8 21h8"></path>
+            </svg>
+          </div>
+          <h1 class="app-title">BNS · BNSS · BSA ↔ Old Law Mapper</h1>
+        </div>
+        <div class="brand-meta">
+          <span class="advocate-name">By Advocate Manish Shakdvipi</span>
+          <span class="offline-badge"><span class="offline-dot"></span> 100% Offline Courtroom Ready</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="hdr-btn hdr-btn-gold" id="openAddModalBtn" type="button" title="Add Custom Section">+ Add Section</button>
+        <button class="hdr-btn" id="openBackupModalBtn" type="button" title="Export or Import Bookmarks">⇅ Backup</button>
+        <button class="hdr-btn" id="themeToggleBtn" type="button" title="Toggle Dark/Light Mode">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STICKY SEARCH & FILTERS ==================== -->
+  <section class="controls-sticky" aria-label="Search and Filters">
+    <div class="controls-inner">
+      <div class="search-row">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search 302, 103, IPC 420, 482, 65B, bail, murder, dying declaration..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="Clear search">×</button>
+      </div>
+
+      <!-- Act Filter Tabs -->
+      <div class="tabs-scroll" role="tablist" id="actTabs">
+        <button type="button" class="act-tab active" data-act="ALL">All Laws</button>
+        <button type="button" class="act-tab" data-act="BNS">BNS ↔ IPC</button>
+        <button type="button" class="act-tab" data-act="BNSS">BNSS ↔ CrPC</button>
+        <button type="button" class="act-tab" data-act="BSA">BSA ↔ IEA</button>
+        <button type="button" class="act-tab" data-act="BOOKMARKS">★ Bookmarks (<span id="bookmarkCount">0</span>)</button>
+      </div>
+
+      <!-- Status Pills & Live Result Count -->
+      <div class="pills-row">
+        <div class="status-pills" id="statusPills">
+          <button type="button" class="status-pill active" data-status="ALL">All</button>
+          <button type="button" class="status-pill" data-status="BAILABLE">Bailable</button>
+          <button type="button" class="status-pill" data-status="NON-BAILABLE">Non-Bailable</button>
+          <button type="button" class="status-pill" data-status="COGNIZABLE">Cognizable</button>
+          <button type="button" class="status-pill" data-status="NON-COGNIZABLE">Non-Cognizable</button>
+          <button type="button" class="status-pill" data-status="NEW">New Offence / Key Change</button>
+        </div>
+        <div class="result-count" id="resultCount">Loading...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CARDS CONTAINER ==================== -->
+  <main class="main-container">
+    <div class="cards-grid" id="cardsGrid"></div>
+  </main>
+
+  <!-- ==================== TRANSITION GOLDEN RULE FOOTER ==================== -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <p class="golden-rule">
+        ⚖️ <strong>Transition Golden Rule:</strong> Offences committed on or before <strong>30 June 2024</strong> are governed by <strong>IPC / CrPC / IEA</strong> · Offences committed on or after <strong>1 July 2024</strong> are governed by <strong>BNS / BNSS / BSA</strong>.
+      </p>
+      <p class="footer-sub">
+        Compiled for instant courtroom reference · By Advocate Manish Shakdvipi · All bookmarks &amp; notes stay privately on your device.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== ADD CUSTOM SECTION MODAL ==================== -->
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="addModalTitle">Add Custom Section</h2>
+        <button type="button" class="modal-close" data-close="addModal">×</button>
+      </div>
+      <form id="customSectionForm">
+        <div class="form-group">
+          <label class="form-label" for="csAct">Law Pair</label>
+          <select id="csAct" class="form-control" required>
+            <option value="BNS">BNS 2023 ↔ IPC 1860</option>
+            <option value="BNSS">BNSS 2023 ↔ CrPC 1973</option>
+            <option value="BSA">BSA 2023 ↔ IEA 1872</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="csNewSec">New Section (e.g. 103(1))</label>
+            <input type="text" id="csNewSec" class="form-control" required placeholder="e.g. 103(1)">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="csOldSec">Old Section (e.g. 302)</label>
+            <input type="text" id="csOldSec" class="form-control" required placeholder="e.g. 302 or New">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="csHeading">Section Heading</label>
+          <input type="text" id="csHeading" class="form-control" required placeholder="Exact statutory heading">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="csPunishment">Punishment / Key Rule</label>
+          <textarea id="csPunishment" class="form-control" rows="2" required placeholder="Punishment or procedural rule"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="csBailable">Bail Classification</label>
+            <select id="csBailable" class="form-control">
+              <option value="Bailable">Bailable</option>
+              <option value="Non-Bailable">Non-Bailable</option>
+              <option value="Depends on Offence">Depends on Offence</option>
+              <option value="Procedural">Procedural</option>
+              <option value="Evidentiary">Evidentiary</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="csCognizable">Cognizable Status</label>
+            <select id="csCognizable" class="form-control">
+              <option value="Cognizable">Cognizable</option>
+              <option value="Non-Cognizable">Non-Cognizable</option>
+              <option value="Depends on Offence">Depends on Offence</option>
+              <option value="N/A">N/A</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="csTriable">Triable By</label>
+          <input type="text" id="csTriable" class="form-control" placeholder="e.g. Court of Session / Magistrate of First Class">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="csNote">Courtroom Note / Key Change (Optional)</label>
+          <input type="text" id="csNote" class="form-control" placeholder="Any practical courtroom alert">
+        </div>
+        <button type="submit" class="btn-primary">Save Custom Section Locally</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== BACKUP / RESTORE MODAL ==================== -->
+  <div class="modal-backdrop" id="backupModal" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="backupModalTitle">Backup &amp; Restore Data</h2>
+        <button type="button" class="modal-close" data-close="backupModal">×</button>
+      </div>
+      <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 14px;">
+        Export your Bookmarks, Personal Notes, and Custom Sections as a JSON file to transfer between phone and laptop.
+      </p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button type="button" id="exportJsonBtn" class="btn-primary">⬇ Export Bookmarks &amp; Notes (JSON)</button>
+        <label class="btn-secondary" style="text-align: center; display: block;">
+          ⬆ Import Backup JSON
+          <input type="file" id="importJsonInput" accept=".json,application/json" style="display: none;">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. VERIFIED EMBEDDED DATASET (BNS ↔ IPC, BNSS ↔ CrPC, BSA ↔ IEA)
+         ======================================================================== */
+      const BUILTIN_DATA = [
+        // -------------------- BNS 2023 ↔ IPC 1860 (64 Entries) --------------------
+        { id: 'bns-3-5', act: 'BNS', newSec: '3(5)', oldSec: '34', heading: 'Acts done by several persons in furtherance of common intention', punishment: 'Same liability as if done by each alone', bailable: 'Depends on Offence', cognizable: 'Depends on Offence', triable: 'Court trying main offence', isNew: false, note: 'Common intention (earlier IPC 34) is now consolidated under General Explanations in Section 3(5) BNS.' },
+        { id: 'bns-4', act: 'BNS', newSec: '4', oldSec: '53', heading: 'Punishments (adds Community Service under 4(f))', punishment: 'Death, Life, RI/SI, Forfeiture, Fine, Community Service', bailable: 'Procedural', cognizable: 'N/A', triable: 'N/A', isNew: true, note: 'Key Change: Introduces "Community Service" as a statutory form of punishment under Sec 4(f) BNS.' },
+        { id: 'bns-49', act: 'BNS', newSec: '49', oldSec: '109', heading: 'Punishment of abetment if act abetted is committed in consequence', punishment: 'Same as for offence abetted', bailable: 'Depends on Offence', cognizable: 'Depends on Offence', triable: 'Court trying offence abetted', isNew: false, note: '' },
+        { id: 'bns-50', act: 'BNS', newSec: '50', oldSec: '110', heading: 'Punishment of abetment if person abetted does act with different intention', punishment: 'Same as for offence abetted', bailable: 'Depends on Offence', cognizable: 'Depends on Offence', triable: 'Court trying offence abetted', isNew: false, note: '' },
+        { id: 'bns-61-2', act: 'BNS', newSec: '61(2)', oldSec: '120B', heading: 'Punishment of criminal conspiracy', punishment: 'Same as abetment (if serious offence); otherwise up to 6 months, or fine, or both', bailable: 'Depends on Offence', cognizable: 'Depends on Offence', triable: 'Court trying offence / Magistrate', isNew: false, note: '' },
+        { id: 'bns-62', act: 'BNS', newSec: '62', oldSec: '511', heading: 'Punishment for attempting to commit offences punishable with life or other imprisonment', punishment: 'Up to half of longest imprisonment term, or fine, or both', bailable: 'Depends on Offence', cognizable: 'Depends on Offence', triable: 'Court trying offence', isNew: false, note: '' },
+        { id: 'bns-64-1', act: 'BNS', newSec: '64(1)', oldSec: '376(1)', heading: 'Punishment for rape', punishment: 'RI not less than 10 years, extendable to imprisonment for life, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
+        { id: 'bns-69', act: 'BNS', newSec: '69', oldSec: 'New', heading: 'Sexual intercourse by employing deceitful means (false promise to marry/job/promotion)', punishment: 'Imprisonment up to 10 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: true, note: 'New Offence: Separates sexual intercourse on false promise of marriage/employment from rape under Sec 64.' },
+        { id: 'bns-70-1', act: 'BNS', newSec: '70(1)', oldSec: '376D', heading: 'Gang rape', punishment: 'RI not less than 20 years, extendable to life for remainder of natural life, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
+        { id: 'bns-74', act: 'BNS', newSec: '74', oldSec: '354', heading: 'Assault or use of criminal force to woman with intent to outrage her modesty', punishment: 'Imprisonment 1 to 5 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-75', act: 'BNS', newSec: '75', oldSec: '354A', heading: 'Sexual harassment', punishment: 'RI up to 3 years and/or fine (up to 1 year for sexually coloured remarks)', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-78', act: 'BNS', newSec: '78', oldSec: '354D', heading: 'Stalking', punishment: '1st conviction: up to 3 years & fine (Bailable); 2nd conviction: up to 5 years & fine (Non-Bailable)', bailable: 'Bailable (1st) / Non-Bailable (2nd)', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-79', act: 'BNS', newSec: '79', oldSec: '509', heading: 'Word, gesture or act intended to insult modesty of a woman', punishment: 'Simple imprisonment up to 3 years and fine', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-80', act: 'BNS', newSec: '80', oldSec: '304B', heading: 'Dowry death', punishment: 'Imprisonment not less than 7 years, extendable to life imprisonment', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
+        { id: 'bns-82-1', act: 'BNS', newSec: '82(1)', oldSec: '494', heading: 'Marrying again during lifetime of husband or wife (Bigamy)', punishment: 'Imprisonment up to 7 years and fine', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
+        { id: 'bns-85', act: 'BNS', newSec: '85', oldSec: '498A', heading: 'Husband or relative of husband of a woman subjecting her to cruelty', punishment: 'Imprisonment up to 3 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: 'Read with definition of "cruelty" now placed separately in Section 86 BNS.' },
+        { id: 'bns-101', act: 'BNS', newSec: '101', oldSec: '300', heading: 'Murder (Definition)', punishment: 'Defines murder and its 5 exceptions (punished under BNS 103)', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
+        { id: 'bns-103-1', act: 'BNS', newSec: '103(1)', oldSec: '302', heading: 'Punishment for murder', punishment: 'Death, or imprisonment for life, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
+        { id: 'bns-103-2', act: 'BNS', newSec: '103(2)', oldSec: 'New', heading: 'Murder by group of 5 or more on ground of race, caste, community, sex, etc. (Mob Lynching)', punishment: 'Death, or imprisonment for life, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: true, note: 'New Offence: Specific statutory provision for mob lynching by a group of 5 or more persons.' },
+        { id: 'bns-105', act: 'BNS', newSec: '105', oldSec: '304', heading: 'Punishment for culpable homicide not amounting to murder', punishment: 'Life imprisonment, or 5 to 10 years and fine (Part I); up to 10 years and fine (Part II)', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: 'Key Change: Minimum 5 years imprisonment introduced for Part I.' },
+        { id: 'bns-106-1', act: 'BNS', newSec: '106(1)', oldSec: '304A', heading: 'Causing death by negligence', punishment: 'Imprisonment up to 5 years and fine (up to 2 years for registered medical practitioner)', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: true, note: 'Key Change: Punishment enhanced from 2 years (IPC 304A) to 5 years, with a separate 2-year cap for registered medical practitioners.' },
+        { id: 'bns-106-2', act: 'BNS', newSec: '106(2)', oldSec: 'New', heading: 'Causing death by rash & negligent driving and escaping without reporting (Hit & Run)', punishment: 'Imprisonment up to 10 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: true, note: 'COURTROOM ALERT: Commencement of Section 106(2) BNS has been kept on hold by Central Government notification.' },
+        { id: 'bns-108', act: 'BNS', newSec: '108', oldSec: '306', heading: 'Abetment of suicide', punishment: 'Imprisonment up to 10 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
+        { id: 'bns-109-1', act: 'BNS', newSec: '109(1)', oldSec: '307', heading: 'Attempt to murder', punishment: 'Imprisonment up to 10 years and fine; if hurt is caused, up to life imprisonment', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
+        { id: 'bns-111', act: 'BNS', newSec: '111', oldSec: 'New', heading: 'Organised crime', punishment: 'Death or life + min ₹10 lakh fine (if death results); otherwise 5 years to life + min ₹5 lakh fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: true, note: 'New Offence: Brings syndicate/organised crime directly into general penal code.' },
+        { id: 'bns-112', act: 'BNS', newSec: '112', oldSec: 'New', heading: 'Petty organised crime', punishment: 'Imprisonment 1 to 7 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: true, note: 'New Offence: Covers theft, snatching, cheating, unauthorised ticket selling, etc. committed by a group/gang.' },
+        { id: 'bns-113', act: 'BNS', newSec: '113', oldSec: 'New', heading: 'Terrorist act', punishment: 'Death or life + fine (if death results); otherwise 5 years to life + fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: true, note: 'New Offence: SP-rank officer decides whether to register under BNS 113 or UAPA.' },
+        { id: 'bns-115-2', act: 'BNS', newSec: '115(2)', oldSec: '323', heading: 'Punishment for voluntarily causing hurt', punishment: 'Imprisonment up to 1 year, or fine up to ₹10,000, or both', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-117-2', act: 'BNS', newSec: '117(2)', oldSec: '325', heading: 'Punishment for voluntarily causing grievous hurt', punishment: 'Imprisonment up to 7 years and fine', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-118-1', act: 'BNS', newSec: '118(1)', oldSec: '324', heading: 'Voluntarily causing hurt by dangerous weapons or means', punishment: 'Imprisonment up to 3 years, or fine up to ₹20,000, or both', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-118-2', act: 'BNS', newSec: '118(2)', oldSec: '326', heading: 'Voluntarily causing grievous hurt by dangerous weapons or means', punishment: 'Life imprisonment, or 1 to 10 years, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
+        { id: 'bns-121-1', act: 'BNS', newSec: '121(1)', oldSec: '332', heading: 'Voluntarily causing hurt to deter public servant from his duty', punishment: 'Imprisonment up to 5 years, or fine, or both', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
+        { id: 'bns-124-1', act: 'BNS', newSec: '124(1)', oldSec: '326A', heading: 'Voluntarily causing grievous hurt by use of acid, etc.', punishment: 'Not less than 10 years, extendable to life imprisonment, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
+        { id: 'bns-125', act: 'BNS', newSec: '125', oldSec: '336', heading: 'Act endangering life or personal safety of others', punishment: 'Up to 3 months, or fine up to ₹2,500, or both (enhanced if hurt/grievous hurt caused)', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-126-2', act: 'BNS', newSec: '126(2)', oldSec: '341', heading: 'Punishment for wrongful restraint', punishment: 'Simple imprisonment up to 1 month, or fine up to ₹5,000, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-127-2', act: 'BNS', newSec: '127(2)', oldSec: '342', heading: 'Punishment for wrongful confinement', punishment: 'Imprisonment up to 1 year, or fine up to ₹5,000, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-132', act: 'BNS', newSec: '132', oldSec: '353', heading: 'Assault or criminal force to deter public servant from discharge of his duty', punishment: 'Imprisonment up to 2 years, or fine, or both', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-137-2', act: 'BNS', newSec: '137(2)', oldSec: '363', heading: 'Punishment for kidnapping', punishment: 'Imprisonment up to 7 years and fine', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
+        { id: 'bns-140-2', act: 'BNS', newSec: '140(2)', oldSec: '364A', heading: 'Kidnapping for ransom, etc.', punishment: 'Death, or imprisonment for life, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
+        { id: 'bns-152', act: 'BNS', newSec: '152', oldSec: '124A (Recast)', heading: 'Act endangering sovereignty, unity and integrity of India', punishment: 'Imprisonment for life, or up to 7 years, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: true, note: 'Key Change: Replaces sedition (IPC 124A) with acts endangering sovereignty, unity & integrity of India.' },
+        { id: 'bns-189-2', act: 'BNS', newSec: '189(2)', oldSec: '143', heading: 'Punishment for being member of an unlawful assembly', punishment: 'Imprisonment up to 6 months, or fine, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-191-2', act: 'BNS', newSec: '191(2)', oldSec: '147', heading: 'Punishment for rioting', punishment: 'Imprisonment up to 2 years, or fine, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-191-3', act: 'BNS', newSec: '191(3)', oldSec: '148', heading: 'Rioting, armed with deadly weapon', punishment: 'Imprisonment up to 3 years, or fine, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
+        { id: 'bns-194-2', act: 'BNS', newSec: '194(2)', oldSec: '160', heading: 'Punishment for committing affray', punishment: 'Imprisonment up to 1 month, or fine up to ₹1,000, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-223', act: 'BNS', newSec: '223', oldSec: '188', heading: 'Disobedience to order duly promulgated by public servant', punishment: 'SI up to 6 months or fine up to ₹2,500 or both (up to 1 yr / ₹5,000 if danger to human life)', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-281', act: 'BNS', newSec: '281', oldSec: '279', heading: 'Rash driving or riding on a public way', punishment: 'Imprisonment up to 6 months, or fine up to ₹1,000, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-303-2', act: 'BNS', newSec: '303(2)', oldSec: '379', heading: 'Punishment for theft', punishment: 'Up to 3 years, or fine, or both (Community service for 1st-time theft < ₹5,000 on return; 1–5 yrs for repeat)', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: true, note: 'Key Change: Proviso allows Community Service for first-time theft of property valued below ₹5,000 upon return/restoration.' },
+        { id: 'bns-304', act: 'BNS', newSec: '304', oldSec: 'New', heading: 'Snatching', punishment: 'Imprisonment up to 3 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: true, note: 'New Offence: Distinct offence created for sudden, quick, or forcible grabbing/snatching of movable property.' },
+        { id: 'bns-305', act: 'BNS', newSec: '305', oldSec: '380', heading: 'Theft in a dwelling house, or means of transportation or place of worship', punishment: 'Imprisonment up to 7 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-308-2', act: 'BNS', newSec: '308(2)', oldSec: '384', heading: 'Punishment for extortion', punishment: 'Imprisonment up to 7 years, or fine, or both', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-309-4', act: 'BNS', newSec: '309(4)', oldSec: '392', heading: 'Punishment for robbery', punishment: 'RI up to 10 years and fine (up to 14 years if on highway between sunset and sunrise)', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
+        { id: 'bns-310-2', act: 'BNS', newSec: '310(2)', oldSec: '395', heading: 'Punishment for dacoity', punishment: 'Life imprisonment, or RI up to 10 years, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
+        { id: 'bns-316-2', act: 'BNS', newSec: '316(2)', oldSec: '406', heading: 'Punishment for criminal breach of trust', punishment: 'Imprisonment up to 5 years, or fine, or both', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: 'Key Change: Maximum imprisonment increased from 3 years (IPC 406) to 5 years.' },
+        { id: 'bns-318-2', act: 'BNS', newSec: '318(2)', oldSec: '417', heading: 'Punishment for cheating', punishment: 'Imprisonment up to 3 years, or fine, or both', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-318-4', act: 'BNS', newSec: '318(4)', oldSec: '420', heading: 'Cheating and dishonestly inducing delivery of property', punishment: 'Imprisonment up to 7 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
+        { id: 'bns-324-2', act: 'BNS', newSec: '324(2)', oldSec: '426', heading: 'Punishment for mischief', punishment: 'Imprisonment up to 6 months, or fine, or both', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-329-3', act: 'BNS', newSec: '329(3)', oldSec: '447', heading: 'Punishment for criminal trespass', punishment: 'Imprisonment up to 3 months, or fine up to ₹5,000, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-329-4', act: 'BNS', newSec: '329(4)', oldSec: '448', heading: 'Punishment for house-trespass', punishment: 'Imprisonment up to 1 year, or fine up to ₹5,000, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-336-2', act: 'BNS', newSec: '336(2)', oldSec: '465', heading: 'Punishment for forgery', punishment: 'Imprisonment up to 2 years, or fine, or both', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
+        { id: 'bns-338', act: 'BNS', newSec: '338', oldSec: '467', heading: 'Forgery of valuable security, will, etc.', punishment: 'Life imprisonment, or up to 10 years, and fine', bailable: 'Non-Bailable', cognizable: 'Non-Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
+        { id: 'bns-340-2', act: 'BNS', newSec: '340(2)', oldSec: '471', heading: 'Using as genuine a forged document or electronic record', punishment: 'Same as forgery of such document', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
+        { id: 'bns-351', act: 'BNS', newSec: '351(2) & (3)', oldSec: '506', heading: 'Punishment for criminal intimidation', punishment: 'Up to 2 years or fine or both [351(2)]; up to 7 years if threat of death/grievous hurt/fire [351(3)]', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-352', act: 'BNS', newSec: '352', oldSec: '504', heading: 'Intentional insult with intent to provoke breach of peace', punishment: 'Imprisonment up to 2 years, or fine, or both', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
+        { id: 'bns-356-2', act: 'BNS', newSec: '356(2)', oldSec: '500', heading: 'Punishment for defamation', punishment: 'Simple imprisonment up to 2 years, or fine, or both, or community service', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Magistrate of First Class', isNew: true, note: 'Key Change: Community service added as an alternative punishment for defamation.' },
+
+        // -------------------- BNSS 2023 ↔ CrPC 1973 (32 Entries) --------------------
+        { id: 'bnss-35', act: 'BNSS', newSec: '35', oldSec: '41 & 41A', heading: 'When police may arrest without warrant & Notice of appearance', punishment: 'Merged CrPC 41 & 41A. Prior permission of DSP required before arresting an infirm person or person above 60 years in offences punishable with < 3 years.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Police / Magistrate', isNew: true, note: 'Key Change: Notice of appearance (old 41A) is now Sec 35(3) BNSS.' },
+        { id: 'bnss-38', act: 'BNSS', newSec: '38', oldSec: '41D', heading: 'Right of arrested person to meet an advocate of his choice during interrogation', punishment: 'Arrested person has statutory right to meet an advocate of choice during interrogation, though not throughout interrogation.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Police / Magistrate', isNew: false, note: '' },
+        { id: 'bnss-47', act: 'BNSS', newSec: '47', oldSec: '50', heading: 'Person arrested to be informed of grounds of arrest and of right to bail', punishment: 'Mandatory communication of full particulars of offence and grounds of arrest forthwith, plus right to bail in bailable offences.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Police', isNew: false, note: '' },
+        { id: 'bnss-58', act: 'BNSS', newSec: '58', oldSec: '57', heading: 'Person arrested not to be detained more than twenty-four hours', punishment: 'No police officer shall detain in custody a person arrested without warrant for > 24 hours without Magistrate special order under Sec 187 BNSS.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: false, note: '' },
+        { id: 'bnss-94', act: 'BNSS', newSec: '94', oldSec: '91', heading: 'Summons to produce document or other thing', punishment: 'Court or officer-in-charge may issue summons/written order to produce documents, explicitly including electronic communication & digital devices.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Court / Police', isNew: true, note: 'Key Change: Explicitly brings electronic communication and communication devices within Sec 94.' },
+        { id: 'bnss-107', act: 'BNSS', newSec: '107', oldSec: 'New', heading: 'Attachment, forfeiture or restoration of property (Proceeds of crime)', punishment: 'Empowers Court/Magistrate on police application to attach, forfeit, and distribute proceeds of crime to victims.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Court / Magistrate', isNew: true, note: 'New Provision: Major tool for victim restitution from proceeds of crime.' },
+        { id: 'bnss-126', act: 'BNSS', newSec: '126', oldSec: '107', heading: 'Security for keeping the peace in other cases', punishment: 'Executive Magistrate may require execution of bond/bail bond for keeping peace for up to 1 year.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Executive Magistrate', isNew: false, note: '' },
+        { id: 'bnss-144', act: 'BNSS', newSec: '144', oldSec: '125', heading: 'Order for maintenance of wives, children and parents', punishment: 'Magistrate of First Class may order monthly allowance for maintenance and interim maintenance.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate of First Class / Family Court', isNew: false, note: '' },
+        { id: 'bnss-163', act: 'BNSS', newSec: '163', oldSec: '144', heading: 'Power to issue order in urgent cases of nuisance or apprehended danger', punishment: 'DM / SDM / Executive Magistrate empowered to issue prohibitory orders in urgent cases.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Executive Magistrate', isNew: false, note: '' },
+        { id: 'bnss-173', act: 'BNSS', newSec: '173', oldSec: '154', heading: 'Information in cognizable cases (FIR)', punishment: 'Statutorily recognizes Zero FIR, e-FIR (signature within 3 days), and 14-day preliminary inquiry with DSP permission for offences punishable 3–7 years.', bailable: 'Procedural', cognizable: 'Cognizable', triable: 'Police', isNew: true, note: 'Key Change: Zero FIR & e-FIR codified; 14-day preliminary inquiry option for 3–7 year offences.' },
+        { id: 'bnss-174', act: 'BNSS', newSec: '174', oldSec: '155', heading: 'Information as to non-cognizable cases and investigation of such cases', punishment: 'Police to enter substance in book, refer informant to Magistrate, and forward fortnightly daily diary report to Magistrate.', bailable: 'Procedural', cognizable: 'Non-Cognizable', triable: 'Magistrate', isNew: false, note: '' },
+        { id: 'bnss-175', act: 'BNSS', newSec: '175', oldSec: '156', heading: 'Police officer\'s power to investigate cognizable case', punishment: 'Under Sec 175(3), Magistrate order for investigation requires an affidavit and prior application to SP under Sec 173(4).', bailable: 'Procedural', cognizable: 'Cognizable', triable: 'Magistrate', isNew: true, note: 'Key Change: Sec 175(3) codifies Priyanka Srivastava safeguards (affidavit + prior SP approach).' },
+        { id: 'bnss-180', act: 'BNSS', newSec: '180', oldSec: '161', heading: 'Examination of witnesses by police', punishment: 'Police officer may examine orally any person supposed to be acquainted with facts; audio-video recording permitted.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Police', isNew: false, note: '' },
+        { id: 'bnss-183', act: 'BNSS', newSec: '183', oldSec: '164', heading: 'Recording of confessions and statements by Magistrate', punishment: 'Magistrate may record confession/statement; audio-video electronic means enabled. Woman Magistrate preferred for sexual offences.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Judicial Magistrate', isNew: false, note: '' },
+        { id: 'bnss-187', act: 'BNSS', newSec: '187', oldSec: '167', heading: 'Procedure when investigation cannot be completed in 24 hours (Remand & Default Bail)', punishment: 'Default bail at 60/90 days retained. Police custody (max 15 days) can now be taken in parts within the initial 40 days (60-day cases) or 60 days (90-day cases).', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: true, note: 'Key Change: Split 15-day police custody allowed during first 40/60 days of detention.' },
+        { id: 'bnss-193', act: 'BNSS', newSec: '193', oldSec: '173', heading: 'Report of police officer on completion of investigation (Charge Sheet / Final Report)', punishment: 'Electronic forwarding permitted; police must inform informant/victim of investigation progress within 90 days.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: true, note: 'Key Change: Mandatory 90-day status update to victim/informant.' },
+        { id: 'bnss-210', act: 'BNSS', newSec: '210', oldSec: '190', heading: 'Cognizance of offences by Magistrates', punishment: 'Magistrate may take cognizance upon complaint, police report (including electronic mode), or own knowledge.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: false, note: '' },
+        { id: 'bnss-223', act: 'BNSS', newSec: '223', oldSec: '200', heading: 'Examination of complainant', punishment: 'Proviso to Sec 223(1): No cognizance of an offence on complaint shall be taken by Magistrate without giving the accused an opportunity of being heard.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: true, note: 'COURTROOM ALERT: Major procedural shift — accused must be heard BEFORE taking cognizance in private complaint cases!' },
+        { id: 'bnss-230', act: 'BNSS', newSec: '230', oldSec: '207', heading: 'Supply to accused of copy of police report and other documents', punishment: 'Magistrate shall supply copies without delay and in no case beyond 14 days from production/appearance; electronic supply permitted.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: true, note: 'Key Change: 14-day outer limit and electronic supply of charge-sheet documents.' },
+        { id: 'bnss-250', act: 'BNSS', newSec: '250', oldSec: '227', heading: 'Discharge in Sessions Case', punishment: 'Accused may prefer an application for discharge within 60 days from the date of commitment of the case.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Court of Session', isNew: true, note: 'Key Change: Introduces a 60-day timeline for filing discharge application.' },
+        { id: 'bnss-262', act: 'BNSS', newSec: '262', oldSec: '239', heading: 'When accused shall be discharged in Warrant Case', punishment: 'Accused may prefer discharge application within 60 days from date of supply of copies under Sec 230.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: false, note: '' },
+        { id: 'bnss-348', act: 'BNSS', newSec: '348', oldSec: '311', heading: 'Power to summon material witness, or examine person present', punishment: 'Court may at any stage of inquiry/trial summon any person as witness or recall and re-examine any person already examined.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Any Court', isNew: false, note: '' },
+        { id: 'bnss-351', act: 'BNSS', newSec: '351', oldSec: '313', heading: 'Power to examine the accused', punishment: 'Court may question accused generally on the case to enable personal explanation of incriminating circumstances.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Any Court', isNew: false, note: '' },
+        { id: 'bnss-358', act: 'BNSS', newSec: '358', oldSec: '319', heading: 'Power to proceed against other persons appearing to be guilty of offence', punishment: 'Court may summon and try any person not being accused if evidence shows they committed the offence.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Any Court', isNew: false, note: '' },
+        { id: 'bnss-359', act: 'BNSS', newSec: '359', oldSec: '320', heading: 'Compounding of offences', punishment: 'Specifies BNS offences compoundable by victim with or without permission of the Court.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Any Court', isNew: false, note: '' },
+        { id: 'bnss-395', act: 'BNSS', newSec: '395', oldSec: '357', heading: 'Order to pay compensation', punishment: 'Court imposing fine or sentence may order payment of compensation to victim for loss or injury.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Any Court', isNew: false, note: '' },
+        { id: 'bnss-478', act: 'BNSS', newSec: '478', oldSec: '436', heading: 'In what cases bail to be taken (Bailable Offences)', punishment: 'Absolute statutory right to be released on bail (or bond without sureties for indigent) in bailable offences.', bailable: 'Bailable', cognizable: 'N/A', triable: 'Police / Court', isNew: false, note: '' },
+        { id: 'bnss-479', act: 'BNSS', newSec: '479', oldSec: '436A', heading: 'Maximum period for which undertrial prisoner can be detained', punishment: 'Release on bail after 1/2 of maximum imprisonment; for first-time offenders, release on bond after 1/3rd of maximum imprisonment (except death/life offences).', bailable: 'Procedural', cognizable: 'N/A', triable: 'Court', isNew: true, note: 'Key Change: 1/3rd detention rule for first-time undertrial offenders.' },
+        { id: 'bnss-480', act: 'BNSS', newSec: '480', oldSec: '437', heading: 'When bail may be taken in case of non-bailable offence (Magistrate Court)', punishment: 'Regular bail before Magistrate in non-bailable offences; liberal proviso for child, woman, sick or infirm.', bailable: 'Non-Bailable', cognizable: 'N/A', triable: 'Magistrate', isNew: false, note: '' },
+        { id: 'bnss-482', act: 'BNSS', newSec: '482', oldSec: '438', heading: 'Direction for grant of bail to person apprehending arrest (Anticipatory Bail)', punishment: 'High Court or Court of Session may direct release on bail in event of arrest in non-bailable offence.', bailable: 'Procedural', cognizable: 'N/A', triable: 'High Court / Court of Session', isNew: true, note: 'COURTROOM ALERT: Section 482 BNSS is now ANTICIPATORY BAIL (old 438 CrPC), NOT Inherent Powers! Inherent Powers moved to Section 528 BNSS.' },
+        { id: 'bnss-483', act: 'BNSS', newSec: '483', oldSec: '439', heading: 'Special powers of High Court or Court of Session regarding bail (Regular Bail)', punishment: 'Wide discretionary power of Sessions Court & High Court to grant regular bail or cancel bail.', bailable: 'Procedural', cognizable: 'N/A', triable: 'High Court / Court of Session', isNew: false, note: '' },
+        { id: 'bnss-528', act: 'BNSS', newSec: '528', oldSec: '482', heading: 'Saving of inherent powers of High Court (Quashing of FIR / Proceedings)', punishment: 'Nothing in BNSS limits inherent power of High Court to prevent abuse of process of any Court or secure ends of justice.', bailable: 'Procedural', cognizable: 'N/A', triable: 'High Court', isNew: true, note: 'COURTROOM ALERT: Quashing petitions (old 482 CrPC) must now be filed under Section 528 BNSS.' },
+
+        // -------------------- BSA 2023 ↔ IEA 1872 (22 Entries) --------------------
+        { id: 'bsa-4', act: 'BSA', newSec: '4', oldSec: '6', heading: 'Relevancy of facts forming part of same transaction (Res Gestae)', punishment: 'Facts so connected with a fact in issue as to form part of the same transaction are relevant.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-6', act: 'BSA', newSec: '6', oldSec: '8', heading: 'Motive, preparation and previous or subsequent conduct', punishment: 'Any fact showing or constituting motive, preparation, or conduct influencing/influenced by any fact in issue is relevant.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-7', act: 'BSA', newSec: '7', oldSec: '9', heading: 'Facts necessary to explain or introduce relevant facts (Test Identification Parade)', punishment: 'Facts establishing identity of any thing or person (TIP) or fixing time/place are relevant.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-9', act: 'BSA', newSec: '9', oldSec: '11', heading: 'When facts not otherwise relevant become relevant (Plea of Alibi)', punishment: 'Facts inconsistent with any fact in issue or making its existence highly probable or improbable are relevant.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-15', act: 'BSA', newSec: '15', oldSec: '17', heading: 'Admission defined', punishment: 'A statement, oral or documentary or contained in electronic form, suggesting any inference as to any fact in issue or relevant fact.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-22', act: 'BSA', newSec: '22', oldSec: '24, 28, 29', heading: 'Confession caused by inducement, threat, coercion or promise', punishment: 'Irrelevant in criminal proceeding if caused by inducement, threat, coercion, or promise from person in authority.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: true, note: 'Key Change: Merges IEA 24, 28 & 29 and adds the word "coercion".' },
+        { id: 'bsa-23-1', act: 'BSA', newSec: '23(1)', oldSec: '25', heading: 'Confession to police officer not to be proved', punishment: 'No confession made to a police officer shall be proved as against a person accused of any offence.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-23-2', act: 'BSA', newSec: '23(2) & Proviso', oldSec: '26 & 27', heading: 'Confession in police custody & Discovery of fact', punishment: 'Confession in police custody inadmissible unless made in immediate presence of Magistrate; Proviso allows proof of discovery of fact.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: true, note: 'COURTROOM ALERT: Old Section 27 IEA (recovery/discovery memo) is now the Proviso to Section 23(2) BSA!' },
+        { id: 'bsa-24', act: 'BSA', newSec: '24', oldSec: '30', heading: 'Consideration of proved confession affecting person making it and others jointly under trial', punishment: 'Court may take into consideration proved confession of co-accused jointly tried for same offence (includes absconding co-accused explanation).', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-26-a', act: 'BSA', newSec: '26(a)', oldSec: '32(1)', heading: 'Dying Declaration (Statement of person who is dead or cannot be found)', punishment: 'Statement as to cause of death or circumstances of transaction resulting in death is relevant.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-39', act: 'BSA', newSec: '39', oldSec: '45 & 45A', heading: 'Opinions of experts (Includes Examiner of Electronic Evidence)', punishment: 'Expert opinions on foreign law, science, art, handwriting, finger impressions, and Examiner of Electronic Evidence (39(2)) are relevant.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-57', act: 'BSA', newSec: '57', oldSec: '62', heading: 'Primary evidence (Electronic & Digital Records)', punishment: 'Document itself produced for inspection. Explanations 4–7 explicitly include electronic/digital records, video recordings, and multi-device storage as primary evidence.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: true, note: 'Key Change: Explanations 4 to 7 treat properly stored electronic records and video recordings as Primary Evidence.' },
+        { id: 'bsa-58', act: 'BSA', newSec: '58', oldSec: '63', heading: 'Secondary evidence', punishment: 'Expanded to include oral admissions, written admissions, and evidence of a skilled person who has examined a document.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: true, note: 'Key Change: Clauses (vi), (vii) & (viii) expand categories of secondary evidence.' },
+        { id: 'bsa-61', act: 'BSA', newSec: '61', oldSec: 'New', heading: 'Electronic or digital record admissibility', punishment: 'Nothing in BSA shall apply to deny the admissibility of an electronic or digital record solely on the ground that it is an electronic or digital record; it has the same legal effect as paper.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: true, note: 'New Provision: Confers statutory parity on electronic/digital records with paper documents.' },
+        { id: 'bsa-63', act: 'BSA', newSec: '63', oldSec: '65B', heading: 'Admissibility of electronic records (Certificate under Sec 63(4) + Schedule)', punishment: 'Requires a certificate under Section 63(4) BSA in the prescribed Schedule format (Part A by person in charge + Part B by expert) with hash value.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: true, note: 'COURTROOM ALERT: Replaces Section 65B IEA! Mandatory Schedule format (Part A & Part B) for Section 63(4) BSA certificate.' },
+        { id: 'bsa-104', act: 'BSA', newSec: '104', oldSec: '101', heading: 'Burden of proof', punishment: 'Whoever desires any Court to give judgment as to any legal right or liability dependent on existence of facts must prove those facts.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-109', act: 'BSA', newSec: '109', oldSec: '106', heading: 'Burden of proving fact especially within knowledge', punishment: 'When any fact is especially within the knowledge of any person, the burden of proving that fact is upon him.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-117', act: 'BSA', newSec: '117', oldSec: '113A', heading: 'Presumption as to abetment of suicide by a married woman', punishment: 'Court may presume abetment of suicide if suicide occurs within 7 years of marriage and cruelty by husband/relatives is shown.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-118', act: 'BSA', newSec: '118', oldSec: '113B', heading: 'Presumption as to dowry death', punishment: 'Court shall presume dowry death if woman was subjected to cruelty/harassment for dowry soon before her death.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-121', act: 'BSA', newSec: '121', oldSec: '115', heading: 'Estoppel', punishment: 'Prevents a person from denying the truth of a thing intentionally caused to be believed and acted upon by another.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-140', act: 'BSA', newSec: '140', oldSec: '137', heading: 'Examination-in-chief, cross-examination and re-examination', punishment: 'Defines the three stages of witness examination in Court.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
+        { id: 'bsa-148', act: 'BSA', newSec: '148', oldSec: '145', heading: 'Cross-examination as to previous statements in writing', punishment: 'Witness may be cross-examined as to previous written statements; to contradict him, attention must be called to relevant parts before proving.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' }
+      ];
+
+      /* ========================================================================
+         2. STATE & LOCALSTORAGE PERSISTENCE
+         ======================================================================== */
+      const STORAGE_KEYS = {
+        THEME: 'adv_ms_mapper_theme',
+        BOOKMARKS: 'adv_ms_mapper_bookmarks',
+        NOTES: 'adv_ms_mapper_notes',
+        CUSTOM: 'adv_ms_mapper_custom_sections'
+      };
+
+      function safeReadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function safeWriteJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          showToast('Storage full or unavailable on this browser.');
+        }
+      }
+
+      const state = {
+        search: '',
+        act: 'ALL',
+        status: 'ALL',
+        bookmarks: new Set(safeReadJSON(STORAGE_KEYS.BOOKMARKS, [])),
+        notes: safeReadJSON(STORAGE_KEYS.NOTES, {}),
+        customSections: safeReadJSON(STORAGE_KEYS.CUSTOM, [])
+      };
+
+      /* ========================================================================
+         3. DOM REFERENCES
+         ======================================================================== */
+      const els = {
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        actTabs: document.getElementById('actTabs'),
+        statusPills: document.getElementById('statusPills'),
+        cardsGrid: document.getElementById('cardsGrid'),
+        resultCount: document.getElementById('resultCount'),
+        bookmarkCount: document.getElementById('bookmarkCount'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        openAddModalBtn: document.getElementById('openAddModalBtn'),
+        openBackupModalBtn: document.getElementById('openBackupModalBtn'),
+        addModal: document.getElementById('addModal'),
+        backupModal: document.getElementById('backupModal'),
+        customSectionForm: document.getElementById('customSectionForm'),
+        exportJsonBtn: document.getElementById('exportJsonBtn'),
+        importJsonInput: document.getElementById('importJsonInput'),
+        toast: document.getElementById('toast')
+      };
+
+      /* ========================================================================
+         4. HELPERS (Theme, Toast, Copy, Formatting)
+         ======================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2400);
+      }
+
+      function initTheme() {
+        const saved = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
+        applyTheme(saved);
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        els.themeToggleBtn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+        localStorage.setItem(STORAGE_KEYS.THEME, theme);
+      }
+
+      function getOldActName(act) {
+        if (act === 'BNS') return 'IPC';
+        if (act === 'BNSS') return 'CrPC';
+        return 'IEA';
+      }
+
+      function getActFullPair(act) {
+        if (act === 'BNS') return { newFull: 'BNS, 2023', oldFull: 'IPC, 1860', label: 'BNS ↔ IPC' };
+        if (act === 'BNSS') return { newFull: 'BNSS, 2023', oldFull: 'CrPC, 1973', label: 'BNSS ↔ CrPC' };
+        return { newFull: 'BSA, 2023', oldFull: 'IEA, 1872', label: 'BSA ↔ IEA' };
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function copyTextToClipboard(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Citation copied to clipboard!');
+        } catch (err) {
+          showToast('Unable to copy automatically.');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      function getBailableBadgeClass(val) {
+        const v = (val || '').toLowerCase();
+        if (v.includes('non-bailable') && v.includes('bailable (1st)')) return 'badge-amber';
+        if (v.includes('non-bailable')) return 'badge-red';
+        if (v.includes('bailable')) return 'badge-green';
+        if (v.includes('depends')) return 'badge-amber';
+        return 'badge-indigo';
+      }
+
+      /* ========================================================================
+         5. ULTRA-FAST BI-DIRECTIONAL SEARCH & FILTER ENGINE
+         ======================================================================== */
+      function getAllSections() {
+        return [...state.customSections, ...BUILTIN_DATA];
+      }
+
+      function matchesStatusFilter(item, status) {
+        if (status === 'ALL') return true;
+        const b = (item.bailable || '').toLowerCase();
+        const c = (item.cognizable || '').toLowerCase();
+        if (status === 'BAILABLE') return b === 'bailable' || b.startsWith('bailable');
+        if (status === 'NON-BAILABLE') return b.includes('non-bailable');
+        if (status === 'COGNIZABLE') return c === 'cognizable';
+        if (status === 'NON-COGNIZABLE') return c === 'non-cognizable';
+        if (status === 'NEW') return Boolean(item.isNew);
+        return true;
+      }
+
+      function scoreSearchMatch(item, rawQuery) {
+        if (!rawQuery) return 1;
+        const q = rawQuery.toLowerCase().trim();
+        const oldAct = getOldActName(item.act).toLowerCase();
+        const newAct = item.act.toLowerCase();
+
+        // Strip common act prefixes like "ipc ", "bns ", "sec ", "section "
+        const stripped = q
+          .replace(/\b(section|sec|s\.|ipc|bns|bnss|crpc|bsa|iea)\b/g, '')
+          .trim();
+
+        const newSecLow = item.newSec.toLowerCase();
+        const oldSecLow = item.oldSec.toLowerCase();
+        const newFull = `${newAct} ${newSecLow}`;
+        const oldFull = `${oldAct} ${oldSecLow}`;
+
+        // Exact section number match gets highest priority
+        if (stripped && (newSecLow === stripped || oldSecLow === stripped)) return 100;
+        if (newFull === q || oldFull === q) return 100;
+
+        // Starts-with section match (e.g., "103" matches "103(1)", "302" matches "302")
+        if (stripped && (newSecLow.startsWith(stripped) || oldSecLow.startsWith(stripped))) return 80;
+
+        // Multi-word token match across all fields
+        const haystack = `${newFull} ${oldFull} ${item.heading} ${item.punishment} ${item.bailable} ${item.cognizable} ${item.triable} ${item.note || ''}`.toLowerCase();
+        const tokens = q.split(/\s+/).filter(Boolean);
+        const allTokensMatch = tokens.every(t => haystack.includes(t));
+        if (allTokensMatch) {
+          return item.heading.toLowerCase().includes(q) ? 60 : 40;
+        }
+        return 0;
+      }
+
+      /* ========================================================================
+         6. RENDER PIPELINE
+         ======================================================================== */
+      function render() {
+        const all = getAllSections();
+        els.bookmarkCount.textContent = state.bookmarks.size;
+
+        let filtered = [];
+        for (let i = 0; i < all.length; i++) {
+          const item = all[i];
+          if (state.act === 'BOOKMARKS') {
+            if (!state.bookmarks.has(item.id)) continue;
+          } else if (state.act !== 'ALL' && item.act !== state.act) {
+            continue;
+          }
+
+          if (!matchesStatusFilter(item, state.status)) continue;
+
+          const score = scoreSearchMatch(item, state.search);
+          if (score > 0) {
+            filtered.push({ item, score });
+          }
+        }
+
+        if (state.search.trim()) {
+          filtered.sort((a, b) => b.score - a.score);
+        }
+
+        els.resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'section' : 'sections'}`;
+
+        if (filtered.length === 0) {
+          els.cardsGrid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <h3>No matching sections found</h3>
+              <p>Try searching by section number (e.g. <strong>302</strong>, <strong>103</strong>, <strong>482</strong>, <strong>65B</strong>) or clear active filters.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const html = filtered.map(({ item }) => {
+          const pair = getActFullPair(item.act);
+          const oldAct = getOldActName(item.act);
+          const isBookmarked = state.bookmarks.has(item.id);
+          const savedNote = state.notes[item.id] || '';
+          const oldDisplay = item.oldSec.toLowerCase() === 'new' ? 'New Provision' : `${oldAct} ${item.oldSec}`;
+          const boxLabel = item.act === 'BNS' ? 'Punishment' : (item.act === 'BNSS' ? 'Key Procedural Rule' : 'Key Evidentiary Rule');
+
+          return `
+            <article class="law-card" data-id="${escapeHtml(item.id)}">
+              <div class="card-top">
+                <div class="card-top-left">
+                  <div class="act-pair-tag">
+                    <span>${pair.label}</span>
+                    ${item.isNew ? '<span class="custom-tag">NEW / KEY CHANGE</span>' : ''}
+                    ${item.isCustom ? '<span class="custom-tag">CUSTOM</span>' : ''}
+                  </div>
+                  <div class="section-pill">
+                    <span>${escapeHtml(item.act)} ${escapeHtml(item.newSec)}</span>
+                    <span class="arrow">↔</span>
+                    <span class="old-sec">${escapeHtml(oldDisplay)}</span>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="bookmark-btn ${isBookmarked ? 'bookmarked' : ''}"
+                  data-action="bookmark"
+                  data-id="${escapeHtml(item.id)}"
+                  aria-label="${isBookmarked ? 'Remove bookmark' : 'Bookmark section'}"
+                  title="${isBookmarked ? 'Bookmarked' : 'Bookmark for quick courtroom access'}"
+                >${isBookmarked ? '★' : '☆'}</button>
+              </div>
+
+              <h2 class="section-heading">${escapeHtml(item.heading)}</h2>
+
+              <div class="punishment-box">
+                <span class="punishment-label">${boxLabel}</span>
+                ${escapeHtml(item.punishment)}
+              </div>
+
+              <div class="badges-wrap">
+                <span class="badge ${getBailableBadgeClass(item.bailable)}">${escapeHtml(item.bailable)}</span>
+                ${item.cognizable && item.cognizable !== 'N/A' ? `<span class="badge badge-slate">${escapeHtml(item.cognizable)}</span>` : ''}
+                ${item.triable && item.triable !== 'N/A' ? `<span class="badge badge-slate">⚖ ${escapeHtml(item.triable)}</span>` : ''}
+              </div>
+
+              ${item.note ? `
+                <div class="courtroom-note">
+                  <strong>Courtroom Note:</strong> ${escapeHtml(item.note)}
+                </div>
+              ` : ''}
+
+              <div class="card-actions">
+                <button type="button" class="card-btn" data-action="copy" data-id="${escapeHtml(item.id)}">
+                  📋 Copy Citation
+                </button>
+                <button type="button" class="card-btn ${savedNote ? 'has-note' : ''}" data-action="toggle-note" data-id="${escapeHtml(item.id)}">
+                  📝 ${savedNote ? 'My Note ✓' : 'My Note'}
+                </button>
+              </div>
+
+              <div class="note-drawer" id="note-drawer-${escapeHtml(item.id)}">
+                <textarea
+                  class="note-textarea"
+                  data-note-id="${escapeHtml(item.id)}"
+                  placeholder="Add your courtroom citation, local High Court judgment, or case reminder..."
+                >${escapeHtml(savedNote)}</textarea>
+                <div class="note-hint">
+                  <span>Auto-saved privately on this device</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        els.cardsGrid.innerHTML = html;
+      }
+
+      /* ========================================================================
+         7. EVENT LISTENERS
+         ======================================================================== */
+      els.searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        els.clearSearchBtn.classList.toggle('visible', state.search.length > 0);
+        render();
+      });
+
+      els.clearSearchBtn.addEventListener('click', () => {
+        state.search = '';
+        els.searchInput.value = '';
+        els.clearSearchBtn.classList.remove('visible');
+        els.searchInput.focus();
+        render();
+      });
+
+      els.actTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('.act-tab');
+        if (!btn) return;
+        state.act = btn.dataset.act;
+        els.actTabs.querySelectorAll('.act-tab').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+
+      els.statusPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('.status-pill');
+        if (!btn) return;
+        state.status = btn.dataset.status;
+        els.statusPills.querySelectorAll('.status-pill').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      });
+
+      els.cardsGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === 'bookmark') {
+          if (state.bookmarks.has(id)) {
+            state.bookmarks.delete(id);
+            showToast('Removed from Bookmarks');
+          } else {
+            state.bookmarks.add(id);
+            showToast('Added to Bookmarks ★');
+          }
+          safeWriteJSON(STORAGE_KEYS.BOOKMARKS, Array.from(state.bookmarks));
+          render();
+        } else if (action === 'copy') {
+          const item = getAllSections().find(x => x.id === id);
+          if (!item) return;
+          const pair = getActFullPair(item.act);
+          const citation = item.oldSec.toLowerCase() === 'new'
+            ? `Section ${item.newSec} ${pair.newFull} (New Provision) — ${item.heading}`
+            : `Section ${item.newSec} ${pair.newFull} (corresponding to Section ${item.oldSec} ${pair.oldFull})`;
+          copyTextToClipboard(citation);
+        } else if (action === 'toggle-note') {
+          const drawer = document.getElementById(`note-drawer-${id}`);
+          if (drawer) {
+            drawer.classList.toggle('open');
+            if (drawer.classList.contains('open')) {
+              const ta = drawer.querySelector('textarea');
+              if (ta) ta.focus();
+            }
+          }
+        }
+      });
+
+      els.cardsGrid.addEventListener('input', (e) => {
+        const ta = e.target.closest('.note-textarea');
+        if (!ta) return;
+        const id = ta.dataset.noteId;
+        const val = ta.value.trim();
+        if (val) {
+          state.notes[id] = ta.value;
+        } else {
+          delete state.notes[id];
+        }
+        safeWriteJSON(STORAGE_KEYS.NOTES, state.notes);
+      });
+
+      els.themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      // Modal open/close
+      els.openAddModalBtn.addEventListener('click', () => els.addModal.classList.add('open'));
+      els.openBackupModalBtn.addEventListener('click', () => els.backupModal.classList.add('open'));
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.dataset.close).classList.remove('open');
+        });
+      });
+
+      [els.addModal, els.backupModal].forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.remove('open');
+        });
+      });
+
+      // Add Custom Section
+      els.customSectionForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newEntry = {
+          id: 'custom-' + Date.now(),
+          act: document.getElementById('csAct').value,
+          newSec: document.getElementById('csNewSec').value.trim(),
+          oldSec: document.getElementById('csOldSec').value.trim(),
+          heading: document.getElementById('csHeading').value.trim(),
+          punishment: document.getElementById('csPunishment').value.trim(),
+          bailable: document.getElementById('csBailable').value,
+          cognizable: document.getElementById('csCognizable').value,
+          triable: document.getElementById('csTriable').value.trim() || 'N/A',
+          note: document.getElementById('csNote').value.trim(),
+          isNew: document.getElementById('csOldSec').value.trim().toLowerCase() === 'new',
+          isCustom: true
+        };
+        state.customSections.unshift(newEntry);
+        safeWriteJSON(STORAGE_KEYS.CUSTOM, state.customSections);
+        els.customSectionForm.reset();
+        els.addModal.classList.remove('open');
+        showToast('Custom section added!');
+        render();
+      });
+
+      // Export Backup JSON
+      els.exportJsonBtn.addEventListener('click', () => {
+        const payload = {
+          app: 'BNS-BNSS-BSA-Mapper-Adv-Manish-Shakdvipi',
+          exportedAt: new Date().toISOString(),
+          bookmarks: Array.from(state.bookmarks),
+          notes: state.notes,
+          customSections: state.customSections
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `law-mapper-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Backup exported successfully!');
+      });
+
+      // Import Backup JSON
+      els.importJsonInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (Array.isArray(data.bookmarks)) {
+              state.bookmarks = new Set(data.bookmarks);
+              safeWriteJSON(STORAGE_KEYS.BOOKMARKS, Array.from(state.bookmarks));
+            }
+            if (data.notes && typeof data.notes === 'object') {
+              state.notes = data.notes;
+              safeWriteJSON(STORAGE_KEYS.NOTES, state.notes);
+            }
+            if (Array.isArray(data.customSections)) {
+              state.customSections = data.customSections;
+              safeWriteJSON(STORAGE_KEYS.CUSTOM, state.customSections);
+            }
+            els.backupModal.classList.remove('open');
+            showToast('Backup restored successfully!');
+            render();
+          } catch (err) {
+            showToast('Invalid backup JSON file.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Initialize App
+      initTheme();
+      render();
+    })();
+  </script>
+</body>
+</html>
+```
