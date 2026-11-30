@@ -4,79 +4,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta name="theme-color" content="#0F172A">
-  <meta name="description" content="100% Offline Courtroom Ready BNS, BNSS, BSA to IPC, CrPC, IEA Mapper by Advocate Manish Shakdvipi">
+  <meta name="theme-color" content="#0b1528">
+  <meta name="description" content="100% Offline Bilingual (English & Hindi) BNS, BNSS, BSA to IPC, CrPC, IEA Mapper by Advocate Manish Shakdvipi">
   <title>BNS · BNSS · BSA ↔ Old Law Mapper | By Advocate Manish Shakdvipi</title>
   <style>
     /* ==========================================================================
-       DESIGN TOKENS & THEME VARIABLES (Zero External Dependencies)
+       DESIGN TOKENS — NAVY & GOLD JUDICIAL THEME (Zero External Dependencies)
        ========================================================================== */
     :root {
-      --navy-deep: #0F172A;
-      --navy-mid: #1E293B;
-      --navy-light: #334155;
-      --gold: #D4AF37;
-      --gold-bright: #F59E0B;
+      --bg-page: #0b1528;
+      --bg-header: linear-gradient(135deg, #070e1c 0%, #0f1d38 60%, #13223d 100%);
+      --bg-surface: #13223d;
+      --bg-subtle: #1b2e4f;
+      --bg-input: #0e1a30;
+      --bg-pill: #091224;
+
+      --gold: #d4af37;
+      --gold-bright: #f0c954;
       --gold-soft: rgba(212, 175, 55, 0.14);
       --gold-border: rgba(212, 175, 55, 0.45);
 
-      --bg-page: #F6F4EE;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F1EFE8;
-      --bg-input: #FFFFFF;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #23385c;
 
-      --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
-      --border-color: #E2DFD5;
+      --badge-green-bg: rgba(16, 185, 129, 0.18);
+      --badge-green-text: #6ee7b7;
+      --badge-green-border: rgba(16, 185, 129, 0.4);
 
-      --badge-green-bg: #DCFCE7;
-      --badge-green-text: #166534;
-      --badge-red-bg: #FEE2E2;
-      --badge-red-text: #991B1B;
-      --badge-amber-bg: #FEF3C7;
-      --badge-amber-text: #92400E;
-      --badge-indigo-bg: #E0E7FF;
-      --badge-indigo-text: #3730A3;
-      --badge-slate-bg: #F1F5F9;
-      --badge-slate-text: #334155;
+      --badge-red-bg: rgba(239, 68, 68, 0.2);
+      --badge-red-text: #fca5a5;
+      --badge-red-border: rgba(239, 68, 68, 0.45);
 
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
-      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --badge-amber-bg: rgba(245, 158, 11, 0.2);
+      --badge-amber-text: #fcd34d;
+      --badge-amber-border: rgba(245, 158, 11, 0.45);
+
+      --badge-indigo-bg: rgba(99, 102, 241, 0.22);
+      --badge-indigo-text: #c7d2fe;
+      --badge-indigo-border: rgba(129, 140, 248, 0.4);
+
+      --badge-slate-bg: #1e3154;
+      --badge-slate-text: #cbd5e1;
+      --badge-slate-border: #2e4670;
+
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.45);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --font-serif: Georgia, "Times New Roman", Times, serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    [data-theme="dark"] {
-      --bg-page: #0B1120;
-      --bg-surface: #162033;
-      --bg-subtle: #1E293B;
-      --bg-input: #0F172A;
-
-      --text-primary: #F8FAFC;
-      --text-secondary: #CBD5E1;
-      --text-muted: #94A3B8;
-      --border-color: #293548;
-
-      --gold-soft: rgba(212, 175, 55, 0.16);
-      --gold-border: rgba(212, 175, 55, 0.5);
-
-      --badge-green-bg: rgba(22, 163, 74, 0.22);
-      --badge-green-text: #86EFAC;
-      --badge-red-bg: rgba(220, 38, 38, 0.22);
-      --badge-red-text: #FCA5A5;
-      --badge-amber-bg: rgba(217, 119, 6, 0.24);
-      --badge-amber-text: #FCD34D;
-      --badge-indigo-bg: rgba(99, 102, 241, 0.24);
-      --badge-indigo-text: #C7D2FE;
-      --badge-slate-bg: #263449;
-      --badge-slate-text: #CBD5E1;
-
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.4);
+      --font-serif: Georgia, "Times New Roman", "Noto Serif Devanagari", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
     }
 
     * {
@@ -90,26 +69,23 @@
       font-family: var(--font-sans);
       background-color: var(--bg-page);
       color: var(--text-primary);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* ==========================================================================
-       HEADER (Authoritative Judicial Navy & Brushed Gold)
+       HEADER BAR
        ========================================================================== */
     .app-header {
-      background: linear-gradient(135deg, #0B1221 0%, #16233B 60%, #1E293B 100%);
-      color: #FFFFFF;
+      background: var(--bg-header);
       border-bottom: 2px solid var(--gold);
       padding: 16px 16px 14px;
-      position: relative;
     }
 
     .header-inner {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -128,14 +104,13 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
     .scales-icon {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
-      background: rgba(212, 175, 55, 0.16);
+      background: var(--gold-soft);
       border: 1px solid var(--gold-border);
       display: flex;
       align-items: center;
@@ -146,11 +121,11 @@
 
     .app-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.15rem, 3.2vw, 1.55rem);
+      font-size: clamp(1.12rem, 3.2vw, 1.55rem);
       font-weight: 700;
-      letter-spacing: 0.3px;
-      color: #FFFFFF;
-      line-height: 1.2;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+      line-height: 1.25;
     }
 
     .brand-meta {
@@ -163,31 +138,30 @@
 
     .advocate-name {
       font-family: var(--font-serif);
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 600;
       color: var(--gold);
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
     .offline-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-size: 0.72rem;
       font-weight: 600;
-      color: #A7F3D0;
-      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(52, 211, 153, 0.35);
       padding: 2px 9px;
       border-radius: 999px;
-      letter-spacing: 0.2px;
     }
 
     .offline-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #34D399;
+      background: #34d399;
       display: inline-block;
     }
 
@@ -198,10 +172,38 @@
       flex-wrap: wrap;
     }
 
+    /* Prominent EN | हिं Language Toggle */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: #070e1c;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-opt {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-opt.active {
+      background: var(--gold);
+      color: #0b1528;
+    }
+
     .hdr-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #F8FAFC;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
       border-radius: 10px;
       padding: 8px 12px;
       font-size: 0.82rem;
@@ -214,37 +216,37 @@
     }
 
     .hdr-btn:hover, .hdr-btn:active {
-      background: rgba(212, 175, 55, 0.22);
+      background: var(--gold-soft);
       border-color: var(--gold);
-      color: #FFFFFF;
+      color: #ffffff;
     }
 
     .hdr-btn-gold {
       background: var(--gold);
-      color: #0F172A;
+      color: #0b1528;
       border-color: var(--gold);
     }
 
     .hdr-btn-gold:hover {
-      background: #E5C158;
-      color: #0F172A;
+      background: var(--gold-bright);
+      color: #0b1528;
     }
 
     /* ==========================================================================
-       STICKY SEARCH & FILTER CONTROLS
+       STICKY SEARCH & FILTERS
        ========================================================================== */
     .controls-sticky {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--bg-page);
+      background: rgba(11, 21, 40, 0.96);
       border-bottom: 1px solid var(--border-color);
       padding: 12px 16px 10px;
       box-shadow: var(--shadow-sm);
     }
 
     .controls-inner {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -260,7 +262,7 @@
     .search-icon {
       position: absolute;
       left: 14px;
-      color: var(--text-muted);
+      color: var(--gold);
       pointer-events: none;
     }
 
@@ -283,7 +285,7 @@
 
     .search-input::placeholder {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .clear-btn {
@@ -294,7 +296,7 @@
       border-radius: 50%;
       border: none;
       background: var(--bg-subtle);
-      color: var(--text-secondary);
+      color: var(--text-primary);
       font-size: 1.15rem;
       line-height: 1;
       cursor: pointer;
@@ -307,7 +309,6 @@
       display: flex;
     }
 
-    /* Act Filter Tabs */
     .tabs-scroll {
       display: flex;
       gap: 8px;
@@ -337,18 +338,12 @@
     }
 
     .act-tab.active {
-      background: var(--navy-deep);
-      color: var(--gold);
-      border-color: var(--gold);
-    }
-
-    [data-theme="dark"] .act-tab.active {
       background: var(--gold);
-      color: #0F172A;
+      color: #0b1528;
       border-color: var(--gold);
+      font-weight: 700;
     }
 
-    /* Quick Status Filter Pills */
     .pills-row {
       display: flex;
       align-items: center;
@@ -371,12 +366,12 @@
 
     .status-pill {
       flex-shrink: 0;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border-color);
       background: var(--bg-subtle);
       color: var(--text-secondary);
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -384,22 +379,22 @@
 
     .status-pill.active {
       background: var(--gold-soft);
-      color: var(--text-primary);
+      color: var(--gold-bright);
       border-color: var(--gold);
     }
 
     .result-count {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--gold);
       white-space: nowrap;
     }
 
     /* ==========================================================================
-       MAIN CARDS GRID
+       CARDS GRID
        ========================================================================== */
     .main-container {
-      max-width: 1080px;
+      max-width: 1100px;
       width: 100%;
       margin: 0 auto;
       padding: 16px;
@@ -408,7 +403,7 @@
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
       gap: 14px;
     }
 
@@ -427,8 +422,7 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-      position: relative;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .law-card:hover {
@@ -453,20 +447,22 @@
     .act-pair-tag {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
       color: var(--text-muted);
     }
 
-    .custom-tag {
+    .tag-new {
       background: var(--gold-soft);
       color: var(--gold-bright);
-      padding: 1px 6px;
+      border: 1px solid var(--gold-border);
+      padding: 1px 7px;
       border-radius: 6px;
-      font-size: 0.65rem;
+      font-size: 0.66rem;
     }
 
     .section-pill {
@@ -474,11 +470,11 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      background: var(--navy-deep);
-      color: #FFFFFF;
-      padding: 6px 12px;
+      background: var(--bg-pill);
+      color: #ffffff;
+      padding: 7px 12px;
       border-radius: 10px;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
       border-left: 3.5px solid var(--gold);
       width: fit-content;
@@ -490,18 +486,18 @@
     }
 
     .section-pill .old-sec {
-      color: #CBD5E1;
+      color: #cbd5e1;
       font-weight: 600;
     }
 
     .bookmark-btn {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       border: 1px solid var(--border-color);
       background: var(--bg-subtle);
       color: var(--text-muted);
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -518,19 +514,19 @@
 
     .section-heading {
       font-family: var(--font-serif);
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.35;
+      color: #ffffff;
+      line-height: 1.38;
     }
 
     .punishment-box {
-      background: var(--bg-subtle);
+      background: var(--bg-input);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
-      font-size: 0.87rem;
+      font-size: 0.88rem;
       color: var(--text-secondary);
-      border-left: 3px solid var(--navy-light);
+      border-left: 3px solid var(--gold);
     }
 
     .punishment-label {
@@ -538,7 +534,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: var(--text-muted);
+      color: var(--gold);
       display: block;
       margin-bottom: 3px;
     }
@@ -550,36 +546,33 @@
     }
 
     .badge {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      border: 1px solid transparent;
     }
 
-    .badge-green { background: var(--badge-green-bg); color: var(--badge-green-text); }
-    .badge-red { background: var(--badge-red-bg); color: var(--badge-red-text); }
-    .badge-amber { background: var(--badge-amber-bg); color: var(--badge-amber-text); }
-    .badge-indigo { background: var(--badge-indigo-bg); color: var(--badge-indigo-text); }
-    .badge-slate { background: var(--badge-slate-bg); color: var(--badge-slate-text); }
+    .badge-green { background: var(--badge-green-bg); color: var(--badge-green-text); border-color: var(--badge-green-border); }
+    .badge-red { background: var(--badge-red-bg); color: var(--badge-red-text); border-color: var(--badge-red-border); }
+    .badge-amber { background: var(--badge-amber-bg); color: var(--badge-amber-text); border-color: var(--badge-amber-border); }
+    .badge-indigo { background: var(--badge-indigo-bg); color: var(--badge-indigo-text); border-color: var(--badge-indigo-border); }
+    .badge-slate { background: var(--badge-slate-bg); color: var(--badge-slate-text); border-color: var(--badge-slate-border); }
 
     .courtroom-note {
       background: var(--gold-soft);
       border: 1px solid var(--gold-border);
       border-radius: var(--radius-sm);
-      padding: 8px 11px;
-      font-size: 0.82rem;
-      color: var(--text-primary);
-      line-height: 1.4;
+      padding: 9px 11px;
+      font-size: 0.83rem;
+      color: #fef3c7;
+      line-height: 1.45;
     }
 
     .courtroom-note strong {
-      color: #B45309;
-    }
-
-    [data-theme="dark"] .courtroom-note strong {
       color: var(--gold-bright);
     }
 
@@ -587,15 +580,15 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1px solid var(--border-color);
       margin-top: auto;
     }
 
     .card-btn {
       flex: 1;
-      padding: 8px 10px;
-      border-radius: 8px;
+      padding: 9px 10px;
+      border-radius: 9px;
       border: 1px solid var(--border-color);
       background: var(--bg-subtle);
       color: var(--text-primary);
@@ -616,10 +609,6 @@
 
     .card-btn.has-note {
       border-color: var(--gold);
-      color: #B45309;
-    }
-
-    [data-theme="dark"] .card-btn.has-note {
       color: var(--gold-bright);
     }
 
@@ -636,14 +625,14 @@
 
     .note-textarea {
       width: 100%;
-      min-height: 68px;
-      padding: 8px 10px;
+      min-height: 70px;
+      padding: 9px 10px;
       border-radius: 8px;
       border: 1px solid var(--border-color);
       background: var(--bg-input);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       resize: vertical;
       outline: none;
     }
@@ -655,8 +644,6 @@
     .note-hint {
       font-size: 0.72rem;
       color: var(--text-muted);
-      display: flex;
-      justify-content: space-between;
     }
 
     .empty-state {
@@ -666,20 +653,21 @@
       background: var(--bg-surface);
       border: 1px dashed var(--border-color);
       border-radius: var(--radius-lg);
+      grid-column: 1 / -1;
     }
 
     .empty-state h3 {
       font-family: var(--font-serif);
-      color: var(--text-primary);
+      color: var(--gold);
       margin-bottom: 6px;
     }
 
     /* ==========================================================================
-       FOOTER (Transition Golden Rule)
+       FOOTER
        ========================================================================== */
     .app-footer {
-      background: var(--navy-deep);
-      color: #CBD5E1;
+      background: #070e1c;
+      color: var(--text-secondary);
       border-top: 2px solid var(--gold);
       padding: 18px 16px;
       margin-top: 24px;
@@ -687,17 +675,12 @@
     }
 
     .footer-inner {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
       text-align: center;
-    }
-
-    .golden-rule {
-      color: #FFFFFF;
-      font-weight: 500;
     }
 
     .golden-rule strong {
@@ -706,7 +689,7 @@
 
     .footer-sub {
       font-size: 0.76rem;
-      color: #94A3B8;
+      color: var(--text-muted);
     }
 
     /* ==========================================================================
@@ -715,7 +698,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(5, 10, 20, 0.8);
       display: none;
       align-items: center;
       justify-content: center;
@@ -731,13 +714,13 @@
       background: var(--bg-surface);
       color: var(--text-primary);
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: var(--radius-lg);
-      border: 1px solid var(--gold-border);
+      border: 1.5px solid var(--gold-border);
       padding: 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
     }
 
     .modal-header {
@@ -753,16 +736,17 @@
       font-family: var(--font-serif);
       font-size: 1.15rem;
       font-weight: 700;
+      color: var(--gold);
     }
 
     .modal-close {
       background: var(--bg-subtle);
       border: none;
       color: var(--text-primary);
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       cursor: pointer;
     }
 
@@ -805,19 +789,18 @@
       padding: 11px;
       border-radius: 10px;
       border: none;
-      background: var(--navy-deep);
-      color: var(--gold);
+      background: var(--gold);
+      color: #0b1528;
       font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
-      border: 1px solid var(--gold);
     }
 
     .btn-secondary {
       width: 100%;
       padding: 10px;
       border-radius: 10px;
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--gold-border);
       background: var(--bg-subtle);
       color: var(--text-primary);
       font-weight: 600;
@@ -830,14 +813,14 @@
       bottom: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: var(--navy-deep);
-      color: #FFFFFF;
-      border: 1px solid var(--gold);
+      background: #070e1c;
+      color: #ffffff;
+      border: 1.5px solid var(--gold);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 0.86rem;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
@@ -860,7 +843,7 @@
       <div class="brand-block">
         <div class="brand-top-row">
           <div class="scales-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3v18"></path>
               <path d="M5 7h14"></path>
               <path d="M5 7l-2 7h4l-2-7z"></path>
@@ -868,18 +851,22 @@
               <path d="M8 21h8"></path>
             </svg>
           </div>
-          <h1 class="app-title">BNS · BNSS · BSA ↔ Old Law Mapper</h1>
+          <h1 class="app-title" id="uiAppTitle">BNS · BNSS · BSA ↔ Old Law Mapper</h1>
         </div>
         <div class="brand-meta">
-          <span class="advocate-name">By Advocate Manish Shakdvipi</span>
-          <span class="offline-badge"><span class="offline-dot"></span> 100% Offline Courtroom Ready</span>
+          <span class="advocate-name" id="uiAdvocateName">By Advocate Manish Shakdvipi</span>
+          <span class="offline-badge"><span class="offline-dot"></span> <span id="uiOfflineBadge">100% Offline Courtroom Ready</span></span>
         </div>
       </div>
 
       <div class="header-actions">
-        <button class="hdr-btn hdr-btn-gold" id="openAddModalBtn" type="button" title="Add Custom Section">+ Add Section</button>
-        <button class="hdr-btn" id="openBackupModalBtn" type="button" title="Export or Import Bookmarks">⇅ Backup</button>
-        <button class="hdr-btn" id="themeToggleBtn" type="button" title="Toggle Dark/Light Mode">🌙 Dark</button>
+        <!-- Prominent English / हिंदी Toggle -->
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-opt active" id="langBtnEn" data-lang="en">EN</button>
+          <button type="button" class="lang-opt" id="langBtnHi" data-lang="hi">हिंदी</button>
+        </div>
+        <button class="hdr-btn hdr-btn-gold" id="openAddModalBtn" type="button">+ Add Section</button>
+        <button class="hdr-btn" id="openBackupModalBtn" type="button">⇅ Backup</button>
       </div>
     </div>
   </header>
@@ -896,7 +883,7 @@
           type="search"
           id="searchInput"
           class="search-input"
-          placeholder="Search 302, 103, IPC 420, 482, 65B, bail, murder, dying declaration..."
+          placeholder="Search 302, 103, murder, हत्या, जमानत, 482, 65B, FIR, एफआईआर..."
           autocomplete="off"
           spellcheck="false"
         >
@@ -905,22 +892,21 @@
 
       <!-- Act Filter Tabs -->
       <div class="tabs-scroll" role="tablist" id="actTabs">
-        <button type="button" class="act-tab active" data-act="ALL">All Laws</button>
-        <button type="button" class="act-tab" data-act="BNS">BNS ↔ IPC</button>
-        <button type="button" class="act-tab" data-act="BNSS">BNSS ↔ CrPC</button>
-        <button type="button" class="act-tab" data-act="BSA">BSA ↔ IEA</button>
-        <button type="button" class="act-tab" data-act="BOOKMARKS">★ Bookmarks (<span id="bookmarkCount">0</span>)</button>
+        <button type="button" class="act-tab active" data-act="ALL" id="tabAll">All Laws</button>
+        <button type="button" class="act-tab" data-act="BNS" id="tabBns">BNS ↔ IPC</button>
+        <button type="button" class="act-tab" data-act="BNSS" id="tabBnss">BNSS ↔ CrPC</button>
+        <button type="button" class="act-tab" data-act="BSA" id="tabBsa">BSA ↔ IEA</button>
+        <button type="button" class="act-tab" data-act="BOOKMARKS" id="tabBookmarks">★ Bookmarks (<span id="bookmarkCount">0</span>)</button>
       </div>
 
-      <!-- Status Pills & Live Result Count -->
+      <!-- Quick Status Filter Chips & Live Count -->
       <div class="pills-row">
         <div class="status-pills" id="statusPills">
-          <button type="button" class="status-pill active" data-status="ALL">All</button>
-          <button type="button" class="status-pill" data-status="BAILABLE">Bailable</button>
-          <button type="button" class="status-pill" data-status="NON-BAILABLE">Non-Bailable</button>
-          <button type="button" class="status-pill" data-status="COGNIZABLE">Cognizable</button>
-          <button type="button" class="status-pill" data-status="NON-COGNIZABLE">Non-Cognizable</button>
-          <button type="button" class="status-pill" data-status="NEW">New Offence / Key Change</button>
+          <button type="button" class="status-pill active" data-status="ALL" id="pillAll">All</button>
+          <button type="button" class="status-pill" data-status="BAILABLE" id="pillBailable">Bailable</button>
+          <button type="button" class="status-pill" data-status="NON-BAILABLE" id="pillNonBailable">Non-Bailable</button>
+          <button type="button" class="status-pill" data-status="COGNIZABLE" id="pillCognizable">Cognizable</button>
+          <button type="button" class="status-pill" data-status="NEW" id="pillNew">New / Changed</button>
         </div>
         <div class="result-count" id="resultCount">Loading...</div>
       </div>
@@ -932,15 +918,11 @@
     <div class="cards-grid" id="cardsGrid"></div>
   </main>
 
-  <!-- ==================== TRANSITION GOLDEN RULE FOOTER ==================== -->
+  <!-- ==================== FOOTER ==================== -->
   <footer class="app-footer">
     <div class="footer-inner">
-      <p class="golden-rule">
-        ⚖️ <strong>Transition Golden Rule:</strong> Offences committed on or before <strong>30 June 2024</strong> are governed by <strong>IPC / CrPC / IEA</strong> · Offences committed on or after <strong>1 July 2024</strong> are governed by <strong>BNS / BNSS / BSA</strong>.
-      </p>
-      <p class="footer-sub">
-        Compiled for instant courtroom reference · By Advocate Manish Shakdvipi · All bookmarks &amp; notes stay privately on your device.
-      </p>
+      <p class="golden-rule" id="uiGoldenRule"></p>
+      <p class="footer-sub" id="uiFooterSub"></p>
     </div>
   </footer>
 
@@ -953,7 +935,7 @@
       </div>
       <form id="customSectionForm">
         <div class="form-group">
-          <label class="form-label" for="csAct">Law Pair</label>
+          <label class="form-label" for="csAct" id="lblCsAct">Law Pair</label>
           <select id="csAct" class="form-control" required>
             <option value="BNS">BNS 2023 ↔ IPC 1860</option>
             <option value="BNSS">BNSS 2023 ↔ CrPC 1973</option>
@@ -962,52 +944,60 @@
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label" for="csNewSec">New Section (e.g. 103(1))</label>
+            <label class="form-label" for="csNewSec" id="lblCsNewSec">New Section (e.g. 103(1))</label>
             <input type="text" id="csNewSec" class="form-control" required placeholder="e.g. 103(1)">
           </div>
           <div class="form-group">
-            <label class="form-label" for="csOldSec">Old Section (e.g. 302)</label>
-            <input type="text" id="csOldSec" class="form-control" required placeholder="e.g. 302 or New">
+            <label class="form-label" for="csOldSec" id="lblCsOldSec">Old Section (e.g. 302)</label>
+            <input type="text" id="csOldSec" class="form-control" required placeholder="e.g. 302 / New">
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label" for="csHeading">Section Heading</label>
-          <input type="text" id="csHeading" class="form-control" required placeholder="Exact statutory heading">
+          <label class="form-label" for="csHeadingEn" id="lblCsHeadingEn">Section Heading (English)</label>
+          <input type="text" id="csHeadingEn" class="form-control" required placeholder="Statutory heading in English">
         </div>
         <div class="form-group">
-          <label class="form-label" for="csPunishment">Punishment / Key Rule</label>
-          <textarea id="csPunishment" class="form-control" rows="2" required placeholder="Punishment or procedural rule"></textarea>
+          <label class="form-label" for="csHeadingHi" id="lblCsHeadingHi">Section Heading (हिंदी - Optional)</label>
+          <input type="text" id="csHeadingHi" class="form-control" placeholder="धारा का शीर्षक हिंदी में (वैकल्पिक)">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="csPunishmentEn" id="lblCsPunishmentEn">Punishment / Key Rule (English)</label>
+          <textarea id="csPunishmentEn" class="form-control" rows="2" required placeholder="Punishment or procedural rule"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="csPunishmentHi" id="lblCsPunishmentHi">Punishment / Key Rule (हिंदी - Optional)</label>
+          <textarea id="csPunishmentHi" class="form-control" rows="2" placeholder="दंड या मुख्य नियम हिंदी में (वैकल्पिक)"></textarea>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label class="form-label" for="csBailable">Bail Classification</label>
-            <select id="csBailable" class="form-control">
-              <option value="Bailable">Bailable</option>
-              <option value="Non-Bailable">Non-Bailable</option>
-              <option value="Depends on Offence">Depends on Offence</option>
-              <option value="Procedural">Procedural</option>
-              <option value="Evidentiary">Evidentiary</option>
+            <label class="form-label" for="csBail" id="lblCsBail">Bail Classification</label>
+            <select id="csBail" class="form-control">
+              <option value="B">Bailable / जमानती</option>
+              <option value="NB">Non-Bailable / गैर-जमानती</option>
+              <option value="DEP">Depends on Offence / अपराध पर निर्भर</option>
+              <option value="PROC">Procedural / प्रक्रियात्मक</option>
+              <option value="EVID">Evidentiary / साक्ष्य नियम</option>
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label" for="csCognizable">Cognizable Status</label>
-            <select id="csCognizable" class="form-control">
-              <option value="Cognizable">Cognizable</option>
-              <option value="Non-Cognizable">Non-Cognizable</option>
-              <option value="Depends on Offence">Depends on Offence</option>
-              <option value="N/A">N/A</option>
+            <label class="form-label" for="csCog" id="lblCsCog">Cognizable Status</label>
+            <select id="csCog" class="form-control">
+              <option value="C">Cognizable / संज्ञेय</option>
+              <option value="NC">Non-Cognizable / असंज्ञेय</option>
+              <option value="DEP">Depends on Offence / अपराध पर निर्भर</option>
+              <option value="NA">N/A</option>
             </select>
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label" for="csTriable">Triable By</label>
+          <label class="form-label" for="csTriable" id="lblCsTriable">Triable By</label>
           <input type="text" id="csTriable" class="form-control" placeholder="e.g. Court of Session / Magistrate of First Class">
         </div>
         <div class="form-group">
-          <label class="form-label" for="csNote">Courtroom Note / Key Change (Optional)</label>
+          <label class="form-label" for="csNote" id="lblCsNote">Courtroom Alert / Note (Optional)</label>
           <input type="text" id="csNote" class="form-control" placeholder="Any practical courtroom alert">
         </div>
-        <button type="submit" class="btn-primary">Save Custom Section Locally</button>
+        <button type="submit" class="btn-primary" id="btnSaveCustom">Save Custom Section Locally</button>
       </form>
     </div>
   </div>
@@ -1019,20 +1009,18 @@
         <h2 class="modal-title" id="backupModalTitle">Backup &amp; Restore Data</h2>
         <button type="button" class="modal-close" data-close="backupModal">×</button>
       </div>
-      <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 14px;">
-        Export your Bookmarks, Personal Notes, and Custom Sections as a JSON file to transfer between phone and laptop.
-      </p>
+      <p id="uiBackupDesc" style="font-size: 0.87rem; color: var(--text-secondary); margin-bottom: 14px;"></p>
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <button type="button" id="exportJsonBtn" class="btn-primary">⬇ Export Bookmarks &amp; Notes (JSON)</button>
         <label class="btn-secondary" style="text-align: center; display: block;">
-          ⬆ Import Backup JSON
+          <span id="uiImportBtnLabel">⬆ Import Backup JSON</span>
           <input type="file" id="importJsonInput" accept=".json,application/json" style="display: none;">
         </label>
       </div>
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <!-- ==================== TOAST ==================== -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -1040,139 +1028,716 @@
       'use strict';
 
       /* ========================================================================
-         1. VERIFIED EMBEDDED DATASET (BNS ↔ IPC, BNSS ↔ CrPC, BSA ↔ IEA)
+         1. UI TRANSLATIONS (ENGLISH & AUTHENTIC LEGAL HINDI)
+         ======================================================================== */
+      const UI = {
+        en: {
+          title: 'BNS · BNSS · BSA ↔ Old Law Mapper',
+          advocate: 'By Advocate Manish Shakdvipi',
+          offline: '100% Offline Courtroom Ready',
+          addBtn: '+ Add Section',
+          backupBtn: '⇅ Backup',
+          searchPlaceholder: 'Search 302, 103, murder, हत्या, जमानत, 482, 65B, FIR, एफआईआर...',
+          tabs: { ALL: 'All Laws', BNS: 'BNS ↔ IPC', BNSS: 'BNSS ↔ CrPC', BSA: 'BSA ↔ IEA', BOOKMARKS: '★ Bookmarks' },
+          pills: { ALL: 'All', BAILABLE: 'Bailable', 'NON-BAILABLE': 'Non-Bailable', COGNIZABLE: 'Cognizable', NEW: 'New / Changed' },
+          secCount: (n) => `${n} ${n === 1 ? 'section' : 'sections'}`,
+          emptyTitle: 'No matching sections found',
+          emptyDesc: 'Try searching by section number (e.g. 302, 103, 482, 65B) or keyword in English or Hindi.',
+          newBadge: 'NEW / CHANGED',
+          customBadge: 'CUSTOM',
+          newProvision: 'New Provision',
+          boxLabel: { BNS: 'Punishment', BNSS: 'Key Procedural Rule', BSA: 'Key Evidentiary Rule' },
+          bailMap: {
+            B: 'Bailable',
+            NB: 'Non-Bailable',
+            DEP: 'Depends on Offence',
+            PROC: 'Procedural',
+            EVID: 'Evidentiary',
+            B_NB: 'Bailable (1st) / Non-Bailable (2nd)'
+          },
+          cogMap: {
+            C: 'Cognizable',
+            NC: 'Non-Cognizable',
+            DEP: 'Depends on Offence',
+            NA: ''
+          },
+          courtAlert: 'Court Alert:',
+          copyBtn: '📋 Copy Citation',
+          noteBtn: '📝 My Note',
+          noteSavedBtn: '📝 My Note ✓',
+          notePlaceholder: 'Add your courtroom citation, High Court judgment, or case reminder...',
+          noteHint: 'Auto-saved privately on this device',
+          goldenRule: '⚖️ <strong>Transition Golden Rule:</strong> Offences committed on or before <strong>30 June 2024</strong> are governed by <strong>IPC / CrPC / IEA</strong> · Offences committed on or after <strong>1 July 2024</strong> are governed by <strong>BNS / BNSS / BSA</strong>.',
+          footerSub: 'Compiled for instant courtroom reference · By Advocate Manish Shakdvipi · All bookmarks & notes stay privately on your device.',
+          addModalTitle: 'Add Custom Section',
+          lblCsAct: 'Law Pair',
+          lblCsNewSec: 'New Section (e.g. 103(1))',
+          lblCsOldSec: 'Old Section (e.g. 302)',
+          lblCsHeadingEn: 'Section Heading (English)',
+          lblCsHeadingHi: 'Section Heading (Hindi - Optional)',
+          lblCsPunishmentEn: 'Punishment / Key Rule (English)',
+          lblCsPunishmentHi: 'Punishment / Key Rule (Hindi - Optional)',
+          lblCsBail: 'Bail Classification',
+          lblCsCog: 'Cognizable Status',
+          lblCsTriable: 'Triable By',
+          lblCsNote: 'Courtroom Alert / Note (Optional)',
+          btnSaveCustom: 'Save Custom Section Locally',
+          backupModalTitle: 'Backup & Restore Data',
+          backupDesc: 'Export your Bookmarks, Personal Notes, and Custom Sections as a JSON file to transfer between phone and PC.',
+          exportBtn: '⬇ Export Bookmarks & Notes (JSON)',
+          importBtn: '⬆ Import Backup JSON',
+          toasts: {
+            copied: 'Citation copied to clipboard!',
+            copyFail: 'Unable to copy automatically.',
+            bmAdd: 'Added to Bookmarks ★',
+            bmRem: 'Removed from Bookmarks',
+            customAdd: 'Custom section saved!',
+            exported: 'Backup exported successfully!',
+            imported: 'Backup restored successfully!',
+            badJson: 'Invalid backup JSON file.',
+            langSwitched: 'Switched to English'
+          }
+        },
+        hi: {
+          title: 'बीएनएस · बीएनएसएस · बीएसए ↔ पुराने कानून मैपर',
+          advocate: 'अधिवक्ता मनीष शाकद्वीपी द्वारा',
+          offline: '100% ऑफलाइन कोर्ट रूम रेडी',
+          addBtn: '+ नई धारा जोड़ें',
+          backupBtn: '⇅ बैकअप',
+          searchPlaceholder: 'खोजें: 302, 103, हत्या, murder, जमानत, 482, 65B, एफआईआर, FIR...',
+          tabs: { ALL: 'सभी', BNS: 'बीएनएस ↔ आईपीसी', BNSS: 'बीएनएसएस ↔ सीआरपीसी', BSA: 'बीएसए ↔ साक्ष्य अधिनियम', BOOKMARKS: '★ बुकमार्क' },
+          pills: { ALL: 'सभी', BAILABLE: 'जमानती', 'NON-BAILABLE': 'गैर-जमानती', COGNIZABLE: 'संज्ञेय', NEW: 'नया अपराध / बदलाव' },
+          secCount: (n) => `${n} धाराएँ`,
+          emptyTitle: 'कोई संबंधित धारा नहीं मिली',
+          emptyDesc: 'कृपया धारा संख्या (जैसे 302, 103, 482, 65B) या हिंदी/अंग्रेज़ी शब्द से खोजें।',
+          newBadge: 'नया / बदलाव',
+          customBadge: 'कस्टम',
+          newProvision: 'नया प्रावधान',
+          boxLabel: { BNS: 'दंड / सजा', BNSS: 'प्रक्रियात्मक नियम', BSA: 'साक्ष्य नियम' },
+          bailMap: {
+            B: 'जमानती',
+            NB: 'गैर-जमानती',
+            DEP: 'अपराध पर निर्भर',
+            PROC: 'प्रक्रियात्मक',
+            EVID: 'साक्ष्य नियम',
+            B_NB: 'जमानती (प्रथम) / गैर-जमानती (द्वितीय)'
+          },
+          cogMap: {
+            C: 'संज्ञेय',
+            NC: 'असंज्ञेय',
+            DEP: 'अपराध पर निर्भर',
+            NA: ''
+          },
+          courtAlert: 'कोर्ट अलर्ट:',
+          copyBtn: '📋 उद्धरण कॉपी करें',
+          noteBtn: '📝 निजी नोट',
+          noteSavedBtn: '📝 निजी नोट ✓',
+          notePlaceholder: 'अपना कोर्ट नोट, हाईकोर्ट निर्णय या केस रिमाइंडर यहाँ लिखें...',
+          noteHint: 'आपके डिवाइस पर सुरक्षित रूप से ऑटो-सेव होता है',
+          goldenRule: '⚖️ <strong>संक्रमण का मुख्य नियम:</strong> <strong>30 जून 2024</strong> या उससे पूर्व घटित अपराधों पर <strong>आईपीसी / सीआरपीसी / साक्ष्य अधिनियम</strong> लागू होंगे · <strong>1 जुलाई 2024</strong> या उसके बाद घटित अपराधों पर <strong>बीएनएस / बीएनएसएस / बीएसए</strong> लागू होंगे।',
+          footerSub: 'त्वरित न्यायालयीन संदर्भ हेतु संकलित · अधिवक्ता मनीष शाकद्वीपी द्वारा · सभी बुकमार्क व नोट्स आपके डिवाइस पर ही सुरक्षित रहते हैं।',
+          addModalTitle: 'नई कस्टम धारा जोड़ें',
+          lblCsAct: 'कानून चुनें',
+          lblCsNewSec: 'नई धारा (जैसे 103(1))',
+          lblCsOldSec: 'पुरानी धारा (जैसे 302)',
+          lblCsHeadingEn: 'धारा का शीर्षक (English)',
+          lblCsHeadingHi: 'धारा का शीर्षक (हिंदी - वैकल्पिक)',
+          lblCsPunishmentEn: 'दंड / मुख्य नियम (English)',
+          lblCsPunishmentHi: 'दंड / मुख्य नियम (हिंदी - वैकल्पिक)',
+          lblCsBail: 'जमानत वर्गीकरण',
+          lblCsCog: 'संज्ञेय स्थिति',
+          lblCsTriable: 'विचारणीय न्यायालय',
+          lblCsNote: 'कोर्ट अलर्ट / नोट (वैकल्पिक)',
+          btnSaveCustom: 'कस्टम धारा सुरक्षित करें',
+          backupModalTitle: 'बैकअप निर्यात / आयात',
+          backupDesc: 'अपने बुकमार्क, निजी नोट्स और कस्टम धाराओं को JSON फ़ाइल के रूप में सुरक्षित रखें या दूसरे डिवाइस पर ट्रांसफर करें।',
+          exportBtn: '⬇ बैकअप निर्यात करें (JSON)',
+          importBtn: '⬆ बैकअप आयात करें (JSON)',
+          toasts: {
+            copied: 'उद्धरण क्लिपबोर्ड पर कॉपी हो गया!',
+            copyFail: 'कॉपी करने में समस्या आई।',
+            bmAdd: 'बुकमार्क में जोड़ा गया ★',
+            bmRem: 'बुकमार्क से हटाया गया',
+            customAdd: 'कस्टम धारा सुरक्षित हो गई!',
+            exported: 'बैकअप सफलतापूर्वक निर्यात हुआ!',
+            imported: 'बैकअप सफलतापूर्वक आयात हुआ!',
+            badJson: 'अमान्य बैकअप JSON फ़ाइल।',
+            langSwitched: 'भाषा हिंदी में बदल गई'
+          }
+        }
+      };
+
+      /* ========================================================================
+         2. VERIFIED BILINGUAL DATASET (105 CORE COURTROOM SECTIONS)
          ======================================================================== */
       const BUILTIN_DATA = [
-        // -------------------- BNS 2023 ↔ IPC 1860 (64 Entries) --------------------
-        { id: 'bns-3-5', act: 'BNS', newSec: '3(5)', oldSec: '34', heading: 'Acts done by several persons in furtherance of common intention', punishment: 'Same liability as if done by each alone', bailable: 'Depends on Offence', cognizable: 'Depends on Offence', triable: 'Court trying main offence', isNew: false, note: 'Common intention (earlier IPC 34) is now consolidated under General Explanations in Section 3(5) BNS.' },
-        { id: 'bns-4', act: 'BNS', newSec: '4', oldSec: '53', heading: 'Punishments (adds Community Service under 4(f))', punishment: 'Death, Life, RI/SI, Forfeiture, Fine, Community Service', bailable: 'Procedural', cognizable: 'N/A', triable: 'N/A', isNew: true, note: 'Key Change: Introduces "Community Service" as a statutory form of punishment under Sec 4(f) BNS.' },
-        { id: 'bns-49', act: 'BNS', newSec: '49', oldSec: '109', heading: 'Punishment of abetment if act abetted is committed in consequence', punishment: 'Same as for offence abetted', bailable: 'Depends on Offence', cognizable: 'Depends on Offence', triable: 'Court trying offence abetted', isNew: false, note: '' },
-        { id: 'bns-50', act: 'BNS', newSec: '50', oldSec: '110', heading: 'Punishment of abetment if person abetted does act with different intention', punishment: 'Same as for offence abetted', bailable: 'Depends on Offence', cognizable: 'Depends on Offence', triable: 'Court trying offence abetted', isNew: false, note: '' },
-        { id: 'bns-61-2', act: 'BNS', newSec: '61(2)', oldSec: '120B', heading: 'Punishment of criminal conspiracy', punishment: 'Same as abetment (if serious offence); otherwise up to 6 months, or fine, or both', bailable: 'Depends on Offence', cognizable: 'Depends on Offence', triable: 'Court trying offence / Magistrate', isNew: false, note: '' },
-        { id: 'bns-62', act: 'BNS', newSec: '62', oldSec: '511', heading: 'Punishment for attempting to commit offences punishable with life or other imprisonment', punishment: 'Up to half of longest imprisonment term, or fine, or both', bailable: 'Depends on Offence', cognizable: 'Depends on Offence', triable: 'Court trying offence', isNew: false, note: '' },
-        { id: 'bns-64-1', act: 'BNS', newSec: '64(1)', oldSec: '376(1)', heading: 'Punishment for rape', punishment: 'RI not less than 10 years, extendable to imprisonment for life, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
-        { id: 'bns-69', act: 'BNS', newSec: '69', oldSec: 'New', heading: 'Sexual intercourse by employing deceitful means (false promise to marry/job/promotion)', punishment: 'Imprisonment up to 10 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: true, note: 'New Offence: Separates sexual intercourse on false promise of marriage/employment from rape under Sec 64.' },
-        { id: 'bns-70-1', act: 'BNS', newSec: '70(1)', oldSec: '376D', heading: 'Gang rape', punishment: 'RI not less than 20 years, extendable to life for remainder of natural life, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
-        { id: 'bns-74', act: 'BNS', newSec: '74', oldSec: '354', heading: 'Assault or use of criminal force to woman with intent to outrage her modesty', punishment: 'Imprisonment 1 to 5 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-75', act: 'BNS', newSec: '75', oldSec: '354A', heading: 'Sexual harassment', punishment: 'RI up to 3 years and/or fine (up to 1 year for sexually coloured remarks)', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-78', act: 'BNS', newSec: '78', oldSec: '354D', heading: 'Stalking', punishment: '1st conviction: up to 3 years & fine (Bailable); 2nd conviction: up to 5 years & fine (Non-Bailable)', bailable: 'Bailable (1st) / Non-Bailable (2nd)', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-79', act: 'BNS', newSec: '79', oldSec: '509', heading: 'Word, gesture or act intended to insult modesty of a woman', punishment: 'Simple imprisonment up to 3 years and fine', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-80', act: 'BNS', newSec: '80', oldSec: '304B', heading: 'Dowry death', punishment: 'Imprisonment not less than 7 years, extendable to life imprisonment', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
-        { id: 'bns-82-1', act: 'BNS', newSec: '82(1)', oldSec: '494', heading: 'Marrying again during lifetime of husband or wife (Bigamy)', punishment: 'Imprisonment up to 7 years and fine', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
-        { id: 'bns-85', act: 'BNS', newSec: '85', oldSec: '498A', heading: 'Husband or relative of husband of a woman subjecting her to cruelty', punishment: 'Imprisonment up to 3 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: 'Read with definition of "cruelty" now placed separately in Section 86 BNS.' },
-        { id: 'bns-101', act: 'BNS', newSec: '101', oldSec: '300', heading: 'Murder (Definition)', punishment: 'Defines murder and its 5 exceptions (punished under BNS 103)', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
-        { id: 'bns-103-1', act: 'BNS', newSec: '103(1)', oldSec: '302', heading: 'Punishment for murder', punishment: 'Death, or imprisonment for life, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
-        { id: 'bns-103-2', act: 'BNS', newSec: '103(2)', oldSec: 'New', heading: 'Murder by group of 5 or more on ground of race, caste, community, sex, etc. (Mob Lynching)', punishment: 'Death, or imprisonment for life, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: true, note: 'New Offence: Specific statutory provision for mob lynching by a group of 5 or more persons.' },
-        { id: 'bns-105', act: 'BNS', newSec: '105', oldSec: '304', heading: 'Punishment for culpable homicide not amounting to murder', punishment: 'Life imprisonment, or 5 to 10 years and fine (Part I); up to 10 years and fine (Part II)', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: 'Key Change: Minimum 5 years imprisonment introduced for Part I.' },
-        { id: 'bns-106-1', act: 'BNS', newSec: '106(1)', oldSec: '304A', heading: 'Causing death by negligence', punishment: 'Imprisonment up to 5 years and fine (up to 2 years for registered medical practitioner)', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: true, note: 'Key Change: Punishment enhanced from 2 years (IPC 304A) to 5 years, with a separate 2-year cap for registered medical practitioners.' },
-        { id: 'bns-106-2', act: 'BNS', newSec: '106(2)', oldSec: 'New', heading: 'Causing death by rash & negligent driving and escaping without reporting (Hit & Run)', punishment: 'Imprisonment up to 10 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: true, note: 'COURTROOM ALERT: Commencement of Section 106(2) BNS has been kept on hold by Central Government notification.' },
-        { id: 'bns-108', act: 'BNS', newSec: '108', oldSec: '306', heading: 'Abetment of suicide', punishment: 'Imprisonment up to 10 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
-        { id: 'bns-109-1', act: 'BNS', newSec: '109(1)', oldSec: '307', heading: 'Attempt to murder', punishment: 'Imprisonment up to 10 years and fine; if hurt is caused, up to life imprisonment', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
-        { id: 'bns-111', act: 'BNS', newSec: '111', oldSec: 'New', heading: 'Organised crime', punishment: 'Death or life + min ₹10 lakh fine (if death results); otherwise 5 years to life + min ₹5 lakh fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: true, note: 'New Offence: Brings syndicate/organised crime directly into general penal code.' },
-        { id: 'bns-112', act: 'BNS', newSec: '112', oldSec: 'New', heading: 'Petty organised crime', punishment: 'Imprisonment 1 to 7 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: true, note: 'New Offence: Covers theft, snatching, cheating, unauthorised ticket selling, etc. committed by a group/gang.' },
-        { id: 'bns-113', act: 'BNS', newSec: '113', oldSec: 'New', heading: 'Terrorist act', punishment: 'Death or life + fine (if death results); otherwise 5 years to life + fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: true, note: 'New Offence: SP-rank officer decides whether to register under BNS 113 or UAPA.' },
-        { id: 'bns-115-2', act: 'BNS', newSec: '115(2)', oldSec: '323', heading: 'Punishment for voluntarily causing hurt', punishment: 'Imprisonment up to 1 year, or fine up to ₹10,000, or both', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-117-2', act: 'BNS', newSec: '117(2)', oldSec: '325', heading: 'Punishment for voluntarily causing grievous hurt', punishment: 'Imprisonment up to 7 years and fine', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-118-1', act: 'BNS', newSec: '118(1)', oldSec: '324', heading: 'Voluntarily causing hurt by dangerous weapons or means', punishment: 'Imprisonment up to 3 years, or fine up to ₹20,000, or both', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-118-2', act: 'BNS', newSec: '118(2)', oldSec: '326', heading: 'Voluntarily causing grievous hurt by dangerous weapons or means', punishment: 'Life imprisonment, or 1 to 10 years, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
-        { id: 'bns-121-1', act: 'BNS', newSec: '121(1)', oldSec: '332', heading: 'Voluntarily causing hurt to deter public servant from his duty', punishment: 'Imprisonment up to 5 years, or fine, or both', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
-        { id: 'bns-124-1', act: 'BNS', newSec: '124(1)', oldSec: '326A', heading: 'Voluntarily causing grievous hurt by use of acid, etc.', punishment: 'Not less than 10 years, extendable to life imprisonment, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
-        { id: 'bns-125', act: 'BNS', newSec: '125', oldSec: '336', heading: 'Act endangering life or personal safety of others', punishment: 'Up to 3 months, or fine up to ₹2,500, or both (enhanced if hurt/grievous hurt caused)', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-126-2', act: 'BNS', newSec: '126(2)', oldSec: '341', heading: 'Punishment for wrongful restraint', punishment: 'Simple imprisonment up to 1 month, or fine up to ₹5,000, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-127-2', act: 'BNS', newSec: '127(2)', oldSec: '342', heading: 'Punishment for wrongful confinement', punishment: 'Imprisonment up to 1 year, or fine up to ₹5,000, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-132', act: 'BNS', newSec: '132', oldSec: '353', heading: 'Assault or criminal force to deter public servant from discharge of his duty', punishment: 'Imprisonment up to 2 years, or fine, or both', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-137-2', act: 'BNS', newSec: '137(2)', oldSec: '363', heading: 'Punishment for kidnapping', punishment: 'Imprisonment up to 7 years and fine', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
-        { id: 'bns-140-2', act: 'BNS', newSec: '140(2)', oldSec: '364A', heading: 'Kidnapping for ransom, etc.', punishment: 'Death, or imprisonment for life, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
-        { id: 'bns-152', act: 'BNS', newSec: '152', oldSec: '124A (Recast)', heading: 'Act endangering sovereignty, unity and integrity of India', punishment: 'Imprisonment for life, or up to 7 years, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: true, note: 'Key Change: Replaces sedition (IPC 124A) with acts endangering sovereignty, unity & integrity of India.' },
-        { id: 'bns-189-2', act: 'BNS', newSec: '189(2)', oldSec: '143', heading: 'Punishment for being member of an unlawful assembly', punishment: 'Imprisonment up to 6 months, or fine, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-191-2', act: 'BNS', newSec: '191(2)', oldSec: '147', heading: 'Punishment for rioting', punishment: 'Imprisonment up to 2 years, or fine, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-191-3', act: 'BNS', newSec: '191(3)', oldSec: '148', heading: 'Rioting, armed with deadly weapon', punishment: 'Imprisonment up to 3 years, or fine, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
-        { id: 'bns-194-2', act: 'BNS', newSec: '194(2)', oldSec: '160', heading: 'Punishment for committing affray', punishment: 'Imprisonment up to 1 month, or fine up to ₹1,000, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-223', act: 'BNS', newSec: '223', oldSec: '188', heading: 'Disobedience to order duly promulgated by public servant', punishment: 'SI up to 6 months or fine up to ₹2,500 or both (up to 1 yr / ₹5,000 if danger to human life)', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-281', act: 'BNS', newSec: '281', oldSec: '279', heading: 'Rash driving or riding on a public way', punishment: 'Imprisonment up to 6 months, or fine up to ₹1,000, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-303-2', act: 'BNS', newSec: '303(2)', oldSec: '379', heading: 'Punishment for theft', punishment: 'Up to 3 years, or fine, or both (Community service for 1st-time theft < ₹5,000 on return; 1–5 yrs for repeat)', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: true, note: 'Key Change: Proviso allows Community Service for first-time theft of property valued below ₹5,000 upon return/restoration.' },
-        { id: 'bns-304', act: 'BNS', newSec: '304', oldSec: 'New', heading: 'Snatching', punishment: 'Imprisonment up to 3 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: true, note: 'New Offence: Distinct offence created for sudden, quick, or forcible grabbing/snatching of movable property.' },
-        { id: 'bns-305', act: 'BNS', newSec: '305', oldSec: '380', heading: 'Theft in a dwelling house, or means of transportation or place of worship', punishment: 'Imprisonment up to 7 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-308-2', act: 'BNS', newSec: '308(2)', oldSec: '384', heading: 'Punishment for extortion', punishment: 'Imprisonment up to 7 years, or fine, or both', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-309-4', act: 'BNS', newSec: '309(4)', oldSec: '392', heading: 'Punishment for robbery', punishment: 'RI up to 10 years and fine (up to 14 years if on highway between sunset and sunrise)', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
-        { id: 'bns-310-2', act: 'BNS', newSec: '310(2)', oldSec: '395', heading: 'Punishment for dacoity', punishment: 'Life imprisonment, or RI up to 10 years, and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Court of Session', isNew: false, note: '' },
-        { id: 'bns-316-2', act: 'BNS', newSec: '316(2)', oldSec: '406', heading: 'Punishment for criminal breach of trust', punishment: 'Imprisonment up to 5 years, or fine, or both', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: 'Key Change: Maximum imprisonment increased from 3 years (IPC 406) to 5 years.' },
-        { id: 'bns-318-2', act: 'BNS', newSec: '318(2)', oldSec: '417', heading: 'Punishment for cheating', punishment: 'Imprisonment up to 3 years, or fine, or both', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-318-4', act: 'BNS', newSec: '318(4)', oldSec: '420', heading: 'Cheating and dishonestly inducing delivery of property', punishment: 'Imprisonment up to 7 years and fine', bailable: 'Non-Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
-        { id: 'bns-324-2', act: 'BNS', newSec: '324(2)', oldSec: '426', heading: 'Punishment for mischief', punishment: 'Imprisonment up to 6 months, or fine, or both', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-329-3', act: 'BNS', newSec: '329(3)', oldSec: '447', heading: 'Punishment for criminal trespass', punishment: 'Imprisonment up to 3 months, or fine up to ₹5,000, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-329-4', act: 'BNS', newSec: '329(4)', oldSec: '448', heading: 'Punishment for house-trespass', punishment: 'Imprisonment up to 1 year, or fine up to ₹5,000, or both', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-336-2', act: 'BNS', newSec: '336(2)', oldSec: '465', heading: 'Punishment for forgery', punishment: 'Imprisonment up to 2 years, or fine, or both', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
-        { id: 'bns-338', act: 'BNS', newSec: '338', oldSec: '467', heading: 'Forgery of valuable security, will, etc.', punishment: 'Life imprisonment, or up to 10 years, and fine', bailable: 'Non-Bailable', cognizable: 'Non-Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
-        { id: 'bns-340-2', act: 'BNS', newSec: '340(2)', oldSec: '471', heading: 'Using as genuine a forged document or electronic record', punishment: 'Same as forgery of such document', bailable: 'Bailable', cognizable: 'Cognizable', triable: 'Magistrate of First Class', isNew: false, note: '' },
-        { id: 'bns-351', act: 'BNS', newSec: '351(2) & (3)', oldSec: '506', heading: 'Punishment for criminal intimidation', punishment: 'Up to 2 years or fine or both [351(2)]; up to 7 years if threat of death/grievous hurt/fire [351(3)]', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-352', act: 'BNS', newSec: '352', oldSec: '504', heading: 'Intentional insult with intent to provoke breach of peace', punishment: 'Imprisonment up to 2 years, or fine, or both', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Any Magistrate', isNew: false, note: '' },
-        { id: 'bns-356-2', act: 'BNS', newSec: '356(2)', oldSec: '500', heading: 'Punishment for defamation', punishment: 'Simple imprisonment up to 2 years, or fine, or both, or community service', bailable: 'Bailable', cognizable: 'Non-Cognizable', triable: 'Magistrate of First Class', isNew: true, note: 'Key Change: Community service added as an alternative punishment for defamation.' },
+        // -------------------- BNS 2023 ↔ IPC 1860 (58 Entries) --------------------
+        {
+          id: 'bns-3-5', act: 'BNS', newSec: '3(5)', oldSec: '34', bail: 'DEP', cog: 'DEP', isNew: false,
+          en: { h: 'Acts done by several persons in furtherance of common intention', p: 'Same liability as if done by each person alone.', t: 'Court trying main offence', n: 'Common intention (IPC 34) is now consolidated under Section 3(5) BNS.' },
+          hi: { h: 'सामान्य आशय को अग्रसर करने में कई व्यक्तियों द्वारा किए गए कार्य', p: 'प्रत्येक व्यक्ति उसी प्रकार उत्तरदायी होगा मानो वह कार्य अकेले उसी ने किया हो।', t: 'मुख्य अपराध का विचारण करने वाला न्यायालय', n: 'सामान्य आशय (पुरानी धारा 34 आईपीसी) अब बीएनएस की धारा 3(5) में है।' }
+        },
+        {
+          id: 'bns-4', act: 'BNS', newSec: '4', oldSec: '53', bail: 'PROC', cog: 'NA', isNew: true,
+          en: { h: 'Punishments (Adds Community Service under 4(f))', p: 'Death, Life Imprisonment, RI/SI, Forfeiture of property, Fine, and Community Service.', t: 'N/A', n: 'Key Change: Introduces "Community Service" as a statutory punishment under Sec 4(f).' },
+          hi: { h: 'दंड (धारा 4(च) के तहत सामुदायिक सेवा शामिल)', p: 'मृत्युदंड, आजीवन कारावास, कठोर/सादा कारावास, संपत्ति का समपहरण, जुर्माना और सामुदायिक सेवा।', t: 'लागू नहीं', n: 'प्रमुख बदलाव: धारा 4(च) के अंतर्गत "सामुदायिक सेवा" को पहली बार वैधानिक दंड बनाया गया है।' }
+        },
+        {
+          id: 'bns-49', act: 'BNS', newSec: '49', oldSec: '109', bail: 'DEP', cog: 'DEP', isNew: false,
+          en: { h: 'Punishment of abetment if act abetted is committed in consequence', p: 'Same punishment as provided for the offence abetted.', t: 'Court trying offence abetted', n: '' },
+          hi: { h: 'दुष्प्रेरण का दंड, यदि दुष्प्रेरित कार्य परिणामस्वरूप किया जाए', p: 'दुष्प्रेरित अपराध के लिए उपबंधित दंड के समान।', t: 'दुष्प्रेरित अपराध का विचारण करने वाला न्यायालय', n: '' }
+        },
+        {
+          id: 'bns-61-2', act: 'BNS', newSec: '61(2)', oldSec: '120B', bail: 'DEP', cog: 'DEP', isNew: false,
+          en: { h: 'Punishment of criminal conspiracy', p: 'Same as abetment for serious offences; otherwise up to 6 months, or fine, or both.', t: 'Court trying offence / Magistrate', n: '' },
+          hi: { h: 'आपराधिक षड्यंत्र का दंड', p: 'गंभीर अपराधों में दुष्प्रेरण के समान दंड; अन्य मामलों में 6 माह तक कारावास या जुर्माना या दोनों।', t: 'संबंधित न्यायालय / मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-62', act: 'BNS', newSec: '62', oldSec: '511', bail: 'DEP', cog: 'DEP', isNew: false,
+          en: { h: 'Punishment for attempting to commit offences punishable with life or other imprisonment', p: 'Up to half of the longest term of imprisonment provided for the offence, or fine, or both.', t: 'Court trying main offence', n: '' },
+          hi: { h: 'आजीवन कारावास या अन्य कारावास से दंडनीय अपराध करने के प्रयत्न के लिए दंड', p: 'अपराध के लिए उपबंधित अधिकतम कारावास की आधी अवधि तक, या जुर्माना, या दोनों।', t: 'मुख्य अपराध का विचारण करने वाला न्यायालय', n: '' }
+        },
+        {
+          id: 'bns-64-1', act: 'BNS', newSec: '64(1)', oldSec: '376(1)', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Punishment for rape', p: 'Rigorous imprisonment not less than 10 years, extendable to imprisonment for life, and fine.', t: 'Court of Session', n: '' },
+          hi: { h: 'बलात्संग (बलात्कार) के लिए दंड', p: 'कम से कम 10 वर्ष का कठोर कारावास, जो आजीवन कारावास तक हो सकेगा, और जुर्माना।', t: 'सत्र न्यायालय', n: '' }
+        },
+        {
+          id: 'bns-69', act: 'BNS', newSec: '69', oldSec: 'New', bail: 'NB', cog: 'C', isNew: true,
+          en: { h: 'Sexual intercourse by employing deceitful means (False promise to marry/job)', p: 'Imprisonment up to 10 years and fine.', t: 'Court of Session', n: 'New Offence: Separates sexual intercourse on false promise of marriage/employment from rape.' },
+          hi: { h: 'छलपूर्ण साधनों (विवाह/नौकरी के झूठे वादे) द्वारा मैथुन', p: '10 वर्ष तक का कारावास और जुर्माना।', t: 'सत्र न्यायालय', n: 'नया अपराध: विवाह या नौकरी के झूठे वादे पर शारीरिक संबंध बनाने को बलात्कार से अलग धारा बनाया गया है।' }
+        },
+        {
+          id: 'bns-70-1', act: 'BNS', newSec: '70(1)', oldSec: '376D', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Gang rape', p: 'RI not less than 20 years, extendable to life for remainder of natural life, and fine.', t: 'Court of Session', n: '' },
+          hi: { h: 'सामूहिक बलात्संग (गैंगरेप)', p: 'कम से कम 20 वर्ष का कठोर कारावास, जो शेष प्राकृत जीवनकाल के आजीवन कारावास तक हो सकेगा, और जुर्माना।', t: 'सत्र न्यायालय', n: '' }
+        },
+        {
+          id: 'bns-74', act: 'BNS', newSec: '74', oldSec: '354', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Assault or use of criminal force to woman with intent to outrage her modesty', p: 'Imprisonment 1 to 5 years and fine.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'स्त्री की लज्जा भंग करने के आशय से उस पर हमला या आपराधिक बल का प्रयोग', p: '1 वर्ष से 5 वर्ष तक का कारावास और जुर्माना।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-75', act: 'BNS', newSec: '75', oldSec: '354A', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Sexual harassment', p: 'RI up to 3 years and/or fine (up to 1 year for sexually coloured remarks).', t: 'Any Magistrate', n: '' },
+          hi: { h: 'लैंगिक उत्पीड़न', p: '3 वर्ष तक का कठोर कारावास और/या जुर्माना (अश्लील टिप्पणी पर 1 वर्ष तक)।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-78', act: 'BNS', newSec: '78', oldSec: '354D', bail: 'B_NB', cog: 'C', isNew: false,
+          en: { h: 'Stalking', p: '1st conviction: up to 3 years & fine (Bailable); 2nd conviction: up to 5 years & fine (Non-Bailable).', t: 'Any Magistrate', n: '' },
+          hi: { h: 'पीछा करना (स्टॉकिंग)', p: 'प्रथम दोषसिद्धि: 3 वर्ष तक कारावास व जुर्माना (जमानती); द्वितीय दोषसिद्धि: 5 वर्ष तक व जुर्माना (गैर-जमानती)।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-79', act: 'BNS', newSec: '79', oldSec: '509', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Word, gesture or act intended to insult modesty of a woman', p: 'Simple imprisonment up to 3 years and fine.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'शब्द, अंगविक्षेप या कार्य जो किसी स्त्री की लज्जा का अनादर करने के लिए आशयित है', p: '3 वर्ष तक का सादा कारावास और जुर्माना।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-80', act: 'BNS', newSec: '80', oldSec: '304B', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Dowry death', p: 'Imprisonment not less than 7 years, extendable to imprisonment for life.', t: 'Court of Session', n: '' },
+          hi: { h: 'दहेज मृत्यु', p: 'कम से कम 7 वर्ष का कारावास, जो आजीवन कारावास तक हो सकेगा।', t: 'सत्र न्यायालय', n: '' }
+        },
+        {
+          id: 'bns-82-1', act: 'BNS', newSec: '82(1)', oldSec: '494', bail: 'B', cog: 'NC', isNew: false,
+          en: { h: 'Marrying again during lifetime of husband or wife (Bigamy)', p: 'Imprisonment up to 7 years and fine.', t: 'Magistrate of First Class', n: '' },
+          hi: { h: 'पति या पत्नी के जीवनकाल में पुनः विवाह करना (द्विविवाह)', p: '7 वर्ष तक का कारावास और जुर्माना।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-85', act: 'BNS', newSec: '85', oldSec: '498A', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Husband or relative of husband of a woman subjecting her to cruelty', p: 'Imprisonment up to 3 years and fine.', t: 'Magistrate of First Class', n: 'Definition of "cruelty" is now placed separately in Section 86 BNS.' },
+          hi: { h: 'किसी स्त्री के पति या पति के नातेदार द्वारा उसके प्रति क्रूरता करना', p: '3 वर्ष तक का कारावास और जुर्माना।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: '"क्रूरता" की परिभाषा अब अलग से बीएनएस की धारा 86 में दी गई है।' }
+        },
+        {
+          id: 'bns-101', act: 'BNS', newSec: '101', oldSec: '300', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Murder (Definition)', p: 'Defines murder and its 5 exceptions (punished under BNS 103).', t: 'Court of Session', n: '' },
+          hi: { h: 'हत्या (परिभाषा)', p: 'हत्या की परिभाषा और इसके 5 अपवाद (दंड धारा 103 बीएनएस में)।', t: 'सत्र न्यायालय', n: '' }
+        },
+        {
+          id: 'bns-103-1', act: 'BNS', newSec: '103(1)', oldSec: '302', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Punishment for murder', p: 'Death, or imprisonment for life, and fine.', t: 'Court of Session', n: '' },
+          hi: { h: 'हत्या के लिए दंड', p: 'मृत्युदंड, या आजीवन कारावास, और जुर्माना।', t: 'सत्र न्यायालय', n: '' }
+        },
+        {
+          id: 'bns-103-2', act: 'BNS', newSec: '103(2)', oldSec: 'New', bail: 'NB', cog: 'C', isNew: true,
+          en: { h: 'Murder by group of 5 or more on ground of race, caste, community, sex, etc. (Mob Lynching)', p: 'Death, or imprisonment for life, and fine.', t: 'Court of Session', n: 'New Offence: Specific statutory provision for mob lynching by 5 or more persons.' },
+          hi: { h: '5 या अधिक व्यक्तियों के समूह द्वारा मूलवंश, जाति, समुदाय आदि के आधार पर हत्या (मॉब लिंचिंग)', p: 'मृत्युदंड, या आजीवन कारावास, और जुर्माना।', t: 'सत्र न्यायालय', n: 'नया अपराध: भीड़ द्वारा हत्या (मॉब लिंचिंग) के लिए अलग वैधानिक प्रावधान।' }
+        },
+        {
+          id: 'bns-105', act: 'BNS', newSec: '105', oldSec: '304', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Punishment for culpable homicide not amounting to murder', p: 'Life imprisonment, or 5 to 10 years and fine (Part I); up to 10 years and fine (Part II).', t: 'Court of Session', n: 'Key Change: Minimum 5 years imprisonment introduced for Part I.' },
+          hi: { h: 'हत्या की कोटि में न आने वाले सदोष मानव वध के लिए दंड', p: 'आजीवन कारावास, या 5 से 10 वर्ष का कारावास व जुर्माना (भाग-I); 10 वर्ष तक कारावास व जुर्माना (भाग-II)।', t: 'सत्र न्यायालय', n: 'बदलाव: भाग-I में न्यूनतम 5 वर्ष के कारावास का प्रावधान जोड़ा गया है।' }
+        },
+        {
+          id: 'bns-106-1', act: 'BNS', newSec: '106(1)', oldSec: '304A', bail: 'B', cog: 'C', isNew: true,
+          en: { h: 'Causing death by negligence', p: 'Imprisonment up to 5 years and fine (up to 2 years for registered medical practitioner).', t: 'Magistrate of First Class', n: 'Key Change: Punishment enhanced from 2 years (IPC 304A) to 5 years.' },
+          hi: { h: 'उपेक्षा (लापरवाही) द्वारा मृत्यु कारित करना', p: '5 वर्ष तक का कारावास और जुर्माना (पंजीकृत चिकित्सक के लिए 2 वर्ष तक)।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: 'प्रमुख बदलाव: सजा 2 वर्ष (आईपीसी 304A) से बढ़ाकर 5 वर्ष की गई है।' }
+        },
+        {
+          id: 'bns-106-2', act: 'BNS', newSec: '106(2)', oldSec: 'New', bail: 'NB', cog: 'C', isNew: true,
+          en: { h: 'Causing death by rash & negligent driving and escaping without reporting (Hit & Run)', p: 'Imprisonment up to 10 years and fine.', t: 'Magistrate of First Class', n: 'COURT ALERT: Commencement of Section 106(2) BNS has been kept on hold by Central Govt notification.' },
+          hi: { h: 'उतावलेपन व उपेक्षापूर्ण वाहन चलाने से मृत्यु कर बिना सूचना दिए भागना (हिट एंड रन)', p: '10 वर्ष तक का कारावास और जुर्माना।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: 'कोर्ट अलर्ट: धारा 106(2) बीएनएस का प्रवर्तन केंद्र सरकार की अधिसूचना द्वारा स्थगित रखा गया है।' }
+        },
+        {
+          id: 'bns-108', act: 'BNS', newSec: '108', oldSec: '306', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Abetment of suicide', p: 'Imprisonment up to 10 years and fine.', t: 'Court of Session', n: '' },
+          hi: { h: 'आत्महत्या का दुष्प्रेरण', p: '10 वर्ष तक का कारावास और जुर्माना।', t: 'सत्र न्यायालय', n: '' }
+        },
+        {
+          id: 'bns-109-1', act: 'BNS', newSec: '109(1)', oldSec: '307', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Attempt to murder', p: 'Imprisonment up to 10 years and fine; if hurt is caused, up to life imprisonment.', t: 'Court of Session', n: '' },
+          hi: { h: 'हत्या करने का प्रयत्न', p: '10 वर्ष तक का कारावास और जुर्माना; यदि उपहति कारित हो तो आजीवन कारावास तक।', t: 'सत्र न्यायालय', n: '' }
+        },
+        {
+          id: 'bns-111', act: 'BNS', newSec: '111', oldSec: 'New', bail: 'NB', cog: 'C', isNew: true,
+          en: { h: 'Organised crime', p: 'Death or life + min ₹10 lakh fine (if death results); otherwise 5 years to life + min ₹5 lakh fine.', t: 'Court of Session', n: 'New Offence: Brings syndicate/organised crime directly into general penal code.' },
+          hi: { h: 'संगठित अपराध', p: 'मृत्यु होने पर मृत्युदंड/आजीवन कारावास व कम से कम ₹10 लाख जुर्माना; अन्यथा 5 वर्ष से आजीवन कारावास व ₹5 लाख जुर्माना।', t: 'सत्र न्यायालय', n: 'नया अपराध: सिंडिकेट/संगठित अपराध को सीधे सामान्य दंड संहिता में शामिल किया गया है।' }
+        },
+        {
+          id: 'bns-112', act: 'BNS', newSec: '112', oldSec: 'New', bail: 'NB', cog: 'C', isNew: true,
+          en: { h: 'Petty organised crime', p: 'Imprisonment 1 to 7 years and fine.', t: 'Magistrate of First Class', n: 'New Offence: Covers theft, snatching, cheating, etc. committed by a group or gang.' },
+          hi: { h: 'छोटे संगठित अपराध', p: '1 वर्ष से 7 वर्ष तक का कारावास और जुर्माना।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: 'नया अपराध: गिरोह द्वारा चोरी, झपटमारी, धोखाधड़ी आदि को शामिल करता है।' }
+        },
+        {
+          id: 'bns-113', act: 'BNS', newSec: '113', oldSec: 'New', bail: 'NB', cog: 'C', isNew: true,
+          en: { h: 'Terrorist act', p: 'Death or life + fine (if death results); otherwise 5 years to life + fine.', t: 'Court of Session', n: 'New Offence: SP-rank officer decides whether to register under BNS 113 or UAPA.' },
+          hi: { h: 'आतंकवादी कृत्य', p: 'मृत्यु होने पर मृत्युदंड या आजीवन कारावास व जुर्माना; अन्यथा 5 वर्ष से आजीवन कारावास व जुर्माना।', t: 'सत्र न्यायालय', n: 'नया अपराध: एसपी स्तर का अधिकारी तय करेगा कि मामला बीएनएस 113 में दर्ज हो या UAPA में।' }
+        },
+        {
+          id: 'bns-115-2', act: 'BNS', newSec: '115(2)', oldSec: '323', bail: 'B', cog: 'NC', isNew: false,
+          en: { h: 'Punishment for voluntarily causing hurt', p: 'Imprisonment up to 1 year, or fine up to ₹10,000, or both.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'स्वेच्छया उपहति (चोट) कारित करने के लिए दंड', p: '1 वर्ष तक का कारावास, या ₹10,000 तक जुर्माना, या दोनों।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-117-2', act: 'BNS', newSec: '117(2)', oldSec: '325', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Punishment for voluntarily causing grievous hurt', p: 'Imprisonment up to 7 years and fine.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'स्वेच्छया घोर उपहति (गंभीर चोट) कारित करने के लिए दंड', p: '7 वर्ष तक का कारावास और जुर्माना।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-118-1', act: 'BNS', newSec: '118(1)', oldSec: '324', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Voluntarily causing hurt by dangerous weapons or means', p: 'Imprisonment up to 3 years, or fine up to ₹20,000, or both.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'खतरनाक आयुधों या साधनों द्वारा स्वेच्छया उपहति कारित करना', p: '3 वर्ष तक का कारावास, या ₹20,000 तक जुर्माना, या दोनों।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-118-2', act: 'BNS', newSec: '118(2)', oldSec: '326', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Voluntarily causing grievous hurt by dangerous weapons or means', p: 'Life imprisonment, or 1 to 10 years, and fine.', t: 'Magistrate of First Class', n: '' },
+          hi: { h: 'खतरनाक आयुधों या साधनों द्वारा स्वेच्छया घोर उपहति कारित करना', p: 'आजीवन कारावास, या 1 से 10 वर्ष का कारावास, और जुर्माना।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-121-1', act: 'BNS', newSec: '121(1)', oldSec: '332', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Voluntarily causing hurt to deter public servant from his duty', p: 'Imprisonment up to 5 years, or fine, or both.', t: 'Magistrate of First Class', n: '' },
+          hi: { h: 'लोक सेवक को अपने कर्तव्य से भयोपरत करने के लिए स्वेच्छया उपहति कारित करना', p: '5 वर्ष तक का कारावास, या जुर्माना, या दोनों।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-124-1', act: 'BNS', newSec: '124(1)', oldSec: '326A', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Voluntarily causing grievous hurt by use of acid, etc.', p: 'Not less than 10 years, extendable to life imprisonment, and fine.', t: 'Court of Session', n: '' },
+          hi: { h: 'अम्ल (एसिड) आदि के प्रयोग द्वारा स्वेच्छया घोर उपहति कारित करना', p: 'कम से कम 10 वर्ष का कारावास, जो आजीवन कारावास तक हो सकेगा, और जुर्माना।', t: 'सत्र न्यायालय', n: '' }
+        },
+        {
+          id: 'bns-126-2', act: 'BNS', newSec: '126(2)', oldSec: '341', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Punishment for wrongful restraint', p: 'Simple imprisonment up to 1 month, or fine up to ₹5,000, or both.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'सदोष अवरोध के लिए दंड', p: '1 माह तक का सादा कारावास, या ₹5,000 तक जुर्माना, या दोनों।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-127-2', act: 'BNS', newSec: '127(2)', oldSec: '342', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Punishment for wrongful confinement', p: 'Imprisonment up to 1 year, or fine up to ₹5,000, or both.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'सदोष परिरोध के लिए दंड', p: '1 वर्ष तक का कारावास, या ₹5,000 तक जुर्माना, या दोनों।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-132', act: 'BNS', newSec: '132', oldSec: '353', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Assault or criminal force to deter public servant from discharge of his duty', p: 'Imprisonment up to 2 years, or fine, or both.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'लोक सेवक को अपने कर्तव्य के निर्वहन से भयोपरत करने के लिए हमला या आपराधिक बल', p: '2 वर्ष तक का कारावास, या जुर्माना, या दोनों।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-137-2', act: 'BNS', newSec: '137(2)', oldSec: '363', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Punishment for kidnapping', p: 'Imprisonment up to 7 years and fine.', t: 'Magistrate of First Class', n: '' },
+          hi: { h: 'व्यपहरण (अपहरण) के लिए दंड', p: '7 वर्ष तक का कारावास और जुर्माना।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-140-2', act: 'BNS', newSec: '140(2)', oldSec: '364A', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Kidnapping for ransom, etc.', p: 'Death, or imprisonment for life, and fine.', t: 'Court of Session', n: '' },
+          hi: { h: 'फिरौती आदि के लिए व्यपहरण', p: 'मृत्युदंड, या आजीवन कारावास, और जुर्माना।', t: 'सत्र न्यायालय', n: '' }
+        },
+        {
+          id: 'bns-152', act: 'BNS', newSec: '152', oldSec: '124A (Recast)', bail: 'NB', cog: 'C', isNew: true,
+          en: { h: 'Act endangering sovereignty, unity and integrity of India', p: 'Imprisonment for life, or up to 7 years, and fine.', t: 'Court of Session', n: 'Key Change: Replaces sedition (IPC 124A) with acts endangering sovereignty, unity & integrity of India.' },
+          hi: { h: 'भारत की संप्रभुता, एकता और अखंडता को खतरे में डालने वाला कार्य', p: 'आजीवन कारावास, या 7 वर्ष तक का कारावास, और जुर्माना।', t: 'सत्र न्यायालय', n: 'प्रमुख बदलाव: राजद्रोह (आईपीसी 124A) के स्थान पर संप्रभुता, एकता और अखंडता से संबंधित नया प्रावधान।' }
+        },
+        {
+          id: 'bns-189-2', act: 'BNS', newSec: '189(2)', oldSec: '143', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Punishment for being member of an unlawful assembly', p: 'Imprisonment up to 6 months, or fine, or both.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'विधिविरुद्ध जमाव का सदस्य होने के लिए दंड', p: '6 माह तक का कारावास, या जुर्माना, या दोनों।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-190', act: 'BNS', newSec: '190', oldSec: '149', bail: 'DEP', cog: 'DEP', isNew: false,
+          en: { h: 'Every member of unlawful assembly guilty of offence committed in prosecution of common object', p: 'Same liability as the offence committed by any member in prosecution of common object.', t: 'Court trying main offence', n: '' },
+          hi: { h: 'विधिविरुद्ध जमाव का हर सदस्य सामान्य उद्देश्य को अग्रसर करने में किए गए अपराध का दोषी', p: 'मुख्य अपराध के समान ही उत्तरदायित्व।', t: 'मुख्य अपराध का विचारण करने वाला न्यायालय', n: '' }
+        },
+        {
+          id: 'bns-191-2', act: 'BNS', newSec: '191(2)', oldSec: '147', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Punishment for rioting', p: 'Imprisonment up to 2 years, or fine, or both.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'बलवा (दंगा) करने के लिए दंड', p: '2 वर्ष तक का कारावास, या जुर्माना, या दोनों।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-191-3', act: 'BNS', newSec: '191(3)', oldSec: '148', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Rioting, armed with deadly weapon', p: 'Imprisonment up to 3 years, or fine, or both.', t: 'Magistrate of First Class', n: '' },
+          hi: { h: 'घातक आयुध से सज्जित होकर बलवा करना', p: '3 वर्ष तक का कारावास, या जुर्माना, या दोनों।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-223', act: 'BNS', newSec: '223', oldSec: '188', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Disobedience to order duly promulgated by public servant', p: 'SI up to 6 months or fine up to ₹2,500 or both (up to 1 yr / ₹5,000 if danger to human life).', t: 'Any Magistrate', n: '' },
+          hi: { h: 'लोक सेवक द्वारा सम्यक् रूप से प्रख्यापित आदेश की अवज्ञा', p: '6 माह तक सादा कारावास या ₹2,500 तक जुर्माना या दोनों (मानव जीवन को खतरा होने पर 1 वर्ष / ₹5,000)।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-281', act: 'BNS', newSec: '281', oldSec: '279', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Rash driving or riding on a public way', p: 'Imprisonment up to 6 months, or fine up to ₹1,000, or both.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'लोक मार्ग पर उतावलेपन से वाहन चलाना या हांकना', p: '6 माह तक का कारावास, या ₹1,000 तक जुर्माना, या दोनों।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-303-2', act: 'BNS', newSec: '303(2)', oldSec: '379', bail: 'NB', cog: 'C', isNew: true,
+          en: { h: 'Punishment for theft', p: 'Up to 3 years, or fine, or both (Community service for 1st-time theft < ₹5,000 on return; 1–5 yrs for repeat).', t: 'Any Magistrate', n: 'Key Change: Community Service allowed for first-time theft below ₹5,000 upon return of property.' },
+          hi: { h: 'चोरी के लिए दंड', p: '3 वर्ष तक का कारावास, या जुर्माना, या दोनों (₹5,000 से कम की प्रथम चोरी में संपत्ति लौटाने पर सामुदायिक सेवा)।', t: 'कोई भी मजिस्ट्रेट', n: 'बदलाव: ₹5,000 से कम की पहली बार चोरी में संपत्ति लौटाने पर सामुदायिक सेवा का प्रावधान।' }
+        },
+        {
+          id: 'bns-304', act: 'BNS', newSec: '304', oldSec: 'New', bail: 'NB', cog: 'C', isNew: true,
+          en: { h: 'Snatching', p: 'Imprisonment up to 3 years and fine.', t: 'Any Magistrate', n: 'New Offence: Distinct offence created for sudden, quick, or forcible grabbing/snatching.' },
+          hi: { h: 'झपटमारी (स्नैचिंग)', p: '3 वर्ष तक का कारावास और जुर्माना।', t: 'कोई भी मजिस्ट्रेट', n: 'नया अपराध: अचानक या बलपूर्वक चल संपत्ति छीनने (झपटमारी) के लिए पृथक धारा बनाई गई है।' }
+        },
+        {
+          id: 'bns-305', act: 'BNS', newSec: '305', oldSec: '380', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Theft in a dwelling house, or means of transportation or place of worship', p: 'Imprisonment up to 7 years and fine.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'निवास गृह, परिवहन के साधन या पूजा स्थल में चोरी', p: '7 वर्ष तक का कारावास और जुर्माना।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-308-2', act: 'BNS', newSec: '308(2)', oldSec: '384', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Punishment for extortion', p: 'Imprisonment up to 7 years, or fine, or both.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'उद्दापन (रंगदारी) के लिए दंड', p: '7 वर्ष तक का कारावास, या जुर्माना, या दोनों।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-309-4', act: 'BNS', newSec: '309(4)', oldSec: '392', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Punishment for robbery', p: 'RI up to 10 years and fine (up to 14 years if on highway between sunset and sunrise).', t: 'Magistrate of First Class', n: '' },
+          hi: { h: 'लूट के लिए दंड', p: '10 वर्ष तक का कठोर कारावास और जुर्माना (राजमार्ग पर सूर्यास्त से सूर्योदय के बीच होने पर 14 वर्ष तक)।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-310-2', act: 'BNS', newSec: '310(2)', oldSec: '395', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Punishment for dacoity', p: 'Life imprisonment, or RI up to 10 years, and fine.', t: 'Court of Session', n: '' },
+          hi: { h: 'डकैती के लिए दंड', p: 'आजीवन कारावास, या 10 वर्ष तक का कठोर कारावास, और जुर्माना।', t: 'सत्र न्यायालय', n: '' }
+        },
+        {
+          id: 'bns-316-2', act: 'BNS', newSec: '316(2)', oldSec: '406', bail: 'NB', cog: 'C', isNew: true,
+          en: { h: 'Punishment for criminal breach of trust', p: 'Imprisonment up to 5 years, or fine, or both.', t: 'Magistrate of First Class', n: 'Key Change: Maximum imprisonment increased from 3 years (IPC 406) to 5 years.' },
+          hi: { h: 'आपराधिक न्यास भंग के लिए दंड', p: '5 वर्ष तक का कारावास, या जुर्माना, या दोनों।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: 'बदलाव: अधिकतम कारावास 3 वर्ष (आईपीसी 406) से बढ़ाकर 5 वर्ष किया गया है।' }
+        },
+        {
+          id: 'bns-318-4', act: 'BNS', newSec: '318(4)', oldSec: '420', bail: 'NB', cog: 'C', isNew: false,
+          en: { h: 'Cheating and dishonestly inducing delivery of property', p: 'Imprisonment up to 7 years and fine.', t: 'Magistrate of First Class', n: '' },
+          hi: { h: 'छल (धोखाधड़ी) और संपत्ति परिदत्त करने के लिए बेईमानी से उत्प्रेरित करना', p: '7 वर्ष तक का कारावास और जुर्माना।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-324-2', act: 'BNS', newSec: '324(2)', oldSec: '426', bail: 'B', cog: 'NC', isNew: false,
+          en: { h: 'Punishment for mischief', p: 'Imprisonment up to 6 months, or fine, or both.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'रिष्टि (नुकसान पहुँचाना) के लिए दंड', p: '6 माह तक का कारावास, या जुर्माना, या दोनों।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-329-3', act: 'BNS', newSec: '329(3)', oldSec: '447', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Punishment for criminal trespass', p: 'Imprisonment up to 3 months, or fine up to ₹5,000, or both.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'आपराधिक अतिचार के लिए दंड', p: '3 माह तक का कारावास, या ₹5,000 तक जुर्माना, या दोनों।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-329-4', act: 'BNS', newSec: '329(4)', oldSec: '448', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Punishment for house-trespass', p: 'Imprisonment up to 1 year, or fine up to ₹5,000, or both.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'गृह-अतिचार के लिए दंड', p: '1 वर्ष तक का कारावास, या ₹5,000 तक जुर्माना, या दोनों।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-336-2', act: 'BNS', newSec: '336(2)', oldSec: '465', bail: 'B', cog: 'NC', isNew: false,
+          en: { h: 'Punishment for forgery', p: 'Imprisonment up to 2 years, or fine, or both.', t: 'Magistrate of First Class', n: '' },
+          hi: { h: 'कूटकरण (जालसाजी) के लिए दंड', p: '2 वर्ष तक का कारावास, या जुर्माना, या दोनों।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-338', act: 'BNS', newSec: '338', oldSec: '467', bail: 'NB', cog: 'NC', isNew: false,
+          en: { h: 'Forgery of valuable security, will, etc.', p: 'Life imprisonment, or up to 10 years, and fine.', t: 'Magistrate of First Class', n: '' },
+          hi: { h: 'मूल्यवान प्रतिभूति, वसीयत आदि की कूटरचना', p: 'आजीवन कारावास, या 10 वर्ष तक का कारावास, और जुर्माना।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-340-2', act: 'BNS', newSec: '340(2)', oldSec: '471', bail: 'B', cog: 'C', isNew: false,
+          en: { h: 'Using as genuine a forged document or electronic record', p: 'Same punishment as forgery of such document.', t: 'Magistrate of First Class', n: '' },
+          hi: { h: 'कूटरचित दस्तावेज़ या इलेक्ट्रॉनिक अभिलेख को असली के रूप में उपयोग में लाना', p: 'उस दस्तावेज़ की कूटरचना के समान दंड।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-351', act: 'BNS', newSec: '351(2) & (3)', oldSec: '506', bail: 'B', cog: 'NC', isNew: false,
+          en: { h: 'Punishment for criminal intimidation', p: 'Up to 2 years or fine or both [351(2)]; up to 7 years if threat of death/grievous hurt/fire [351(3)].', t: 'Any Magistrate', n: '' },
+          hi: { h: 'आपराधिक अभित्रास (धमकी) के लिए दंड', p: '2 वर्ष तक कारावास या जुर्माना [351(2)]; मृत्यु/घोर उपहति की धमकी पर 7 वर्ष तक [351(3)]।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-352', act: 'BNS', newSec: '352', oldSec: '504', bail: 'B', cog: 'NC', isNew: false,
+          en: { h: 'Intentional insult with intent to provoke breach of peace', p: 'Imprisonment up to 2 years, or fine, or both.', t: 'Any Magistrate', n: '' },
+          hi: { h: 'लोक शांति भंग करने को प्रकोपित करने के आशय से साशय अपमान', p: '2 वर्ष तक का कारावास, या जुर्माना, या दोनों।', t: 'कोई भी मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bns-356-2', act: 'BNS', newSec: '356(2)', oldSec: '500', bail: 'B', cog: 'NC', isNew: true,
+          en: { h: 'Punishment for defamation', p: 'Simple imprisonment up to 2 years, or fine, or both, or community service.', t: 'Magistrate of First Class', n: 'Key Change: Community service added as an alternative punishment for defamation.' },
+          hi: { h: 'मानहानि के लिए दंड', p: '2 वर्ष तक का सादा कारावास, या जुर्माना, या दोनों, या सामुदायिक सेवा।', t: 'प्रथम वर्ग मजिस्ट्रेट', n: 'बदलाव: मानहानि के लिए वैकल्पिक दंड के रूप में सामुदायिक सेवा जोड़ी गई है।' }
+        },
 
-        // -------------------- BNSS 2023 ↔ CrPC 1973 (32 Entries) --------------------
-        { id: 'bnss-35', act: 'BNSS', newSec: '35', oldSec: '41 & 41A', heading: 'When police may arrest without warrant & Notice of appearance', punishment: 'Merged CrPC 41 & 41A. Prior permission of DSP required before arresting an infirm person or person above 60 years in offences punishable with < 3 years.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Police / Magistrate', isNew: true, note: 'Key Change: Notice of appearance (old 41A) is now Sec 35(3) BNSS.' },
-        { id: 'bnss-38', act: 'BNSS', newSec: '38', oldSec: '41D', heading: 'Right of arrested person to meet an advocate of his choice during interrogation', punishment: 'Arrested person has statutory right to meet an advocate of choice during interrogation, though not throughout interrogation.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Police / Magistrate', isNew: false, note: '' },
-        { id: 'bnss-47', act: 'BNSS', newSec: '47', oldSec: '50', heading: 'Person arrested to be informed of grounds of arrest and of right to bail', punishment: 'Mandatory communication of full particulars of offence and grounds of arrest forthwith, plus right to bail in bailable offences.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Police', isNew: false, note: '' },
-        { id: 'bnss-58', act: 'BNSS', newSec: '58', oldSec: '57', heading: 'Person arrested not to be detained more than twenty-four hours', punishment: 'No police officer shall detain in custody a person arrested without warrant for > 24 hours without Magistrate special order under Sec 187 BNSS.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: false, note: '' },
-        { id: 'bnss-94', act: 'BNSS', newSec: '94', oldSec: '91', heading: 'Summons to produce document or other thing', punishment: 'Court or officer-in-charge may issue summons/written order to produce documents, explicitly including electronic communication & digital devices.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Court / Police', isNew: true, note: 'Key Change: Explicitly brings electronic communication and communication devices within Sec 94.' },
-        { id: 'bnss-107', act: 'BNSS', newSec: '107', oldSec: 'New', heading: 'Attachment, forfeiture or restoration of property (Proceeds of crime)', punishment: 'Empowers Court/Magistrate on police application to attach, forfeit, and distribute proceeds of crime to victims.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Court / Magistrate', isNew: true, note: 'New Provision: Major tool for victim restitution from proceeds of crime.' },
-        { id: 'bnss-126', act: 'BNSS', newSec: '126', oldSec: '107', heading: 'Security for keeping the peace in other cases', punishment: 'Executive Magistrate may require execution of bond/bail bond for keeping peace for up to 1 year.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Executive Magistrate', isNew: false, note: '' },
-        { id: 'bnss-144', act: 'BNSS', newSec: '144', oldSec: '125', heading: 'Order for maintenance of wives, children and parents', punishment: 'Magistrate of First Class may order monthly allowance for maintenance and interim maintenance.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate of First Class / Family Court', isNew: false, note: '' },
-        { id: 'bnss-163', act: 'BNSS', newSec: '163', oldSec: '144', heading: 'Power to issue order in urgent cases of nuisance or apprehended danger', punishment: 'DM / SDM / Executive Magistrate empowered to issue prohibitory orders in urgent cases.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Executive Magistrate', isNew: false, note: '' },
-        { id: 'bnss-173', act: 'BNSS', newSec: '173', oldSec: '154', heading: 'Information in cognizable cases (FIR)', punishment: 'Statutorily recognizes Zero FIR, e-FIR (signature within 3 days), and 14-day preliminary inquiry with DSP permission for offences punishable 3–7 years.', bailable: 'Procedural', cognizable: 'Cognizable', triable: 'Police', isNew: true, note: 'Key Change: Zero FIR & e-FIR codified; 14-day preliminary inquiry option for 3–7 year offences.' },
-        { id: 'bnss-174', act: 'BNSS', newSec: '174', oldSec: '155', heading: 'Information as to non-cognizable cases and investigation of such cases', punishment: 'Police to enter substance in book, refer informant to Magistrate, and forward fortnightly daily diary report to Magistrate.', bailable: 'Procedural', cognizable: 'Non-Cognizable', triable: 'Magistrate', isNew: false, note: '' },
-        { id: 'bnss-175', act: 'BNSS', newSec: '175', oldSec: '156', heading: 'Police officer\'s power to investigate cognizable case', punishment: 'Under Sec 175(3), Magistrate order for investigation requires an affidavit and prior application to SP under Sec 173(4).', bailable: 'Procedural', cognizable: 'Cognizable', triable: 'Magistrate', isNew: true, note: 'Key Change: Sec 175(3) codifies Priyanka Srivastava safeguards (affidavit + prior SP approach).' },
-        { id: 'bnss-180', act: 'BNSS', newSec: '180', oldSec: '161', heading: 'Examination of witnesses by police', punishment: 'Police officer may examine orally any person supposed to be acquainted with facts; audio-video recording permitted.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Police', isNew: false, note: '' },
-        { id: 'bnss-183', act: 'BNSS', newSec: '183', oldSec: '164', heading: 'Recording of confessions and statements by Magistrate', punishment: 'Magistrate may record confession/statement; audio-video electronic means enabled. Woman Magistrate preferred for sexual offences.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Judicial Magistrate', isNew: false, note: '' },
-        { id: 'bnss-187', act: 'BNSS', newSec: '187', oldSec: '167', heading: 'Procedure when investigation cannot be completed in 24 hours (Remand & Default Bail)', punishment: 'Default bail at 60/90 days retained. Police custody (max 15 days) can now be taken in parts within the initial 40 days (60-day cases) or 60 days (90-day cases).', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: true, note: 'Key Change: Split 15-day police custody allowed during first 40/60 days of detention.' },
-        { id: 'bnss-193', act: 'BNSS', newSec: '193', oldSec: '173', heading: 'Report of police officer on completion of investigation (Charge Sheet / Final Report)', punishment: 'Electronic forwarding permitted; police must inform informant/victim of investigation progress within 90 days.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: true, note: 'Key Change: Mandatory 90-day status update to victim/informant.' },
-        { id: 'bnss-210', act: 'BNSS', newSec: '210', oldSec: '190', heading: 'Cognizance of offences by Magistrates', punishment: 'Magistrate may take cognizance upon complaint, police report (including electronic mode), or own knowledge.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: false, note: '' },
-        { id: 'bnss-223', act: 'BNSS', newSec: '223', oldSec: '200', heading: 'Examination of complainant', punishment: 'Proviso to Sec 223(1): No cognizance of an offence on complaint shall be taken by Magistrate without giving the accused an opportunity of being heard.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: true, note: 'COURTROOM ALERT: Major procedural shift — accused must be heard BEFORE taking cognizance in private complaint cases!' },
-        { id: 'bnss-230', act: 'BNSS', newSec: '230', oldSec: '207', heading: 'Supply to accused of copy of police report and other documents', punishment: 'Magistrate shall supply copies without delay and in no case beyond 14 days from production/appearance; electronic supply permitted.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: true, note: 'Key Change: 14-day outer limit and electronic supply of charge-sheet documents.' },
-        { id: 'bnss-250', act: 'BNSS', newSec: '250', oldSec: '227', heading: 'Discharge in Sessions Case', punishment: 'Accused may prefer an application for discharge within 60 days from the date of commitment of the case.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Court of Session', isNew: true, note: 'Key Change: Introduces a 60-day timeline for filing discharge application.' },
-        { id: 'bnss-262', act: 'BNSS', newSec: '262', oldSec: '239', heading: 'When accused shall be discharged in Warrant Case', punishment: 'Accused may prefer discharge application within 60 days from date of supply of copies under Sec 230.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Magistrate', isNew: false, note: '' },
-        { id: 'bnss-348', act: 'BNSS', newSec: '348', oldSec: '311', heading: 'Power to summon material witness, or examine person present', punishment: 'Court may at any stage of inquiry/trial summon any person as witness or recall and re-examine any person already examined.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Any Court', isNew: false, note: '' },
-        { id: 'bnss-351', act: 'BNSS', newSec: '351', oldSec: '313', heading: 'Power to examine the accused', punishment: 'Court may question accused generally on the case to enable personal explanation of incriminating circumstances.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Any Court', isNew: false, note: '' },
-        { id: 'bnss-358', act: 'BNSS', newSec: '358', oldSec: '319', heading: 'Power to proceed against other persons appearing to be guilty of offence', punishment: 'Court may summon and try any person not being accused if evidence shows they committed the offence.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Any Court', isNew: false, note: '' },
-        { id: 'bnss-359', act: 'BNSS', newSec: '359', oldSec: '320', heading: 'Compounding of offences', punishment: 'Specifies BNS offences compoundable by victim with or without permission of the Court.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Any Court', isNew: false, note: '' },
-        { id: 'bnss-395', act: 'BNSS', newSec: '395', oldSec: '357', heading: 'Order to pay compensation', punishment: 'Court imposing fine or sentence may order payment of compensation to victim for loss or injury.', bailable: 'Procedural', cognizable: 'N/A', triable: 'Any Court', isNew: false, note: '' },
-        { id: 'bnss-478', act: 'BNSS', newSec: '478', oldSec: '436', heading: 'In what cases bail to be taken (Bailable Offences)', punishment: 'Absolute statutory right to be released on bail (or bond without sureties for indigent) in bailable offences.', bailable: 'Bailable', cognizable: 'N/A', triable: 'Police / Court', isNew: false, note: '' },
-        { id: 'bnss-479', act: 'BNSS', newSec: '479', oldSec: '436A', heading: 'Maximum period for which undertrial prisoner can be detained', punishment: 'Release on bail after 1/2 of maximum imprisonment; for first-time offenders, release on bond after 1/3rd of maximum imprisonment (except death/life offences).', bailable: 'Procedural', cognizable: 'N/A', triable: 'Court', isNew: true, note: 'Key Change: 1/3rd detention rule for first-time undertrial offenders.' },
-        { id: 'bnss-480', act: 'BNSS', newSec: '480', oldSec: '437', heading: 'When bail may be taken in case of non-bailable offence (Magistrate Court)', punishment: 'Regular bail before Magistrate in non-bailable offences; liberal proviso for child, woman, sick or infirm.', bailable: 'Non-Bailable', cognizable: 'N/A', triable: 'Magistrate', isNew: false, note: '' },
-        { id: 'bnss-482', act: 'BNSS', newSec: '482', oldSec: '438', heading: 'Direction for grant of bail to person apprehending arrest (Anticipatory Bail)', punishment: 'High Court or Court of Session may direct release on bail in event of arrest in non-bailable offence.', bailable: 'Procedural', cognizable: 'N/A', triable: 'High Court / Court of Session', isNew: true, note: 'COURTROOM ALERT: Section 482 BNSS is now ANTICIPATORY BAIL (old 438 CrPC), NOT Inherent Powers! Inherent Powers moved to Section 528 BNSS.' },
-        { id: 'bnss-483', act: 'BNSS', newSec: '483', oldSec: '439', heading: 'Special powers of High Court or Court of Session regarding bail (Regular Bail)', punishment: 'Wide discretionary power of Sessions Court & High Court to grant regular bail or cancel bail.', bailable: 'Procedural', cognizable: 'N/A', triable: 'High Court / Court of Session', isNew: false, note: '' },
-        { id: 'bnss-528', act: 'BNSS', newSec: '528', oldSec: '482', heading: 'Saving of inherent powers of High Court (Quashing of FIR / Proceedings)', punishment: 'Nothing in BNSS limits inherent power of High Court to prevent abuse of process of any Court or secure ends of justice.', bailable: 'Procedural', cognizable: 'N/A', triable: 'High Court', isNew: true, note: 'COURTROOM ALERT: Quashing petitions (old 482 CrPC) must now be filed under Section 528 BNSS.' },
+        // -------------------- BNSS 2023 ↔ CrPC 1973 (27 Entries) --------------------
+        {
+          id: 'bnss-35', act: 'BNSS', newSec: '35', oldSec: '41 & 41A', bail: 'PROC', cog: 'NA', isNew: true,
+          en: { h: 'When police may arrest without warrant & Notice of appearance', p: 'Merges CrPC 41 & 41A. Prior DSP permission needed before arresting infirm person or person > 60 yrs in offences punishable < 3 yrs.', t: 'Police / Magistrate', n: 'Key Change: Notice of appearance (old 41A CrPC) is now Section 35(3) BNSS.' },
+          hi: { h: 'पुलिस वारंट के बिना कब गिरफ्तार कर सकेगी एवं उपसंजाति का नोटिस', p: 'सीआरपीसी 41 व 41A को मिलाया गया। 3 वर्ष से कम दंड वाले अपराध में 60 वर्ष से अधिक या शिथिलांग व्यक्ति की गिरफ्तारी हेतु DSP की पूर्व अनुमति आवश्यक।', t: 'पुलिस / मजिस्ट्रेट', n: 'प्रमुख बदलाव: उपसंजाति का नोटिस (पुरानी धारा 41A) अब धारा 35(3) बीएनएसएस है।' }
+        },
+        {
+          id: 'bnss-38', act: 'BNSS', newSec: '38', oldSec: '41D', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Right of arrested person to meet an advocate of his choice during interrogation', p: 'Statutory right to meet an advocate of choice during interrogation, though not throughout interrogation.', t: 'Police / Magistrate', n: '' },
+          hi: { h: 'गिरफ्तार व्यक्ति का पूछताछ के दौरान अपनी पसंद के अधिवक्ता से मिलने का अधिकार', p: 'पूछताछ के दौरान अपनी पसंद के अधिवक्ता से मिलने का वैधानिक अधिकार (किंतु संपूर्ण पूछताछ के दौरान नहीं)।', t: 'पुलिस / मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bnss-47', act: 'BNSS', newSec: '47', oldSec: '50', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Person arrested to be informed of grounds of arrest and of right to bail', p: 'Mandatory immediate communication of full particulars of offence, grounds of arrest, and right to bail in bailable offences.', t: 'Police', n: '' },
+          hi: { h: 'गिरफ्तार किए गए व्यक्ति को गिरफ्तारी के आधारों और जमानत के अधिकार की सूचना दिया जाना', p: 'अपराध का पूर्ण विवरण, गिरफ्तारी के आधार और जमानती अपराध में जमानत के अधिकार की तत्काल सूचना अनिवार्य।', t: 'पुलिस', n: '' }
+        },
+        {
+          id: 'bnss-58', act: 'BNSS', newSec: '58', oldSec: '57', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Person arrested not to be detained more than twenty-four hours', p: 'No police officer shall detain a person arrested without warrant beyond 24 hours without Magistrate order under Sec 187 BNSS.', t: 'Magistrate', n: '' },
+          hi: { h: 'गिरफ्तार किए गए व्यक्ति का 24 घंटे से अधिक निरुद्ध न किया जाना', p: 'धारा 187 बीएनएसएस के तहत मजिस्ट्रेट के विशेष आदेश के बिना 24 घंटे से अधिक अभिरक्षा में नहीं रखा जा सकता।', t: 'मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bnss-94', act: 'BNSS', newSec: '94', oldSec: '91', bail: 'PROC', cog: 'NA', isNew: true,
+          en: { h: 'Summons to produce document or other thing', p: 'Empowers Court or police to summon documents, explicitly including electronic communication & digital devices.', t: 'Court / Police', n: 'Key Change: Explicitly covers electronic communication and digital devices.' },
+          hi: { h: 'दस्तावेज़ या अन्य चीज़ पेश करने के लिए समन', p: 'न्यायालय या पुलिस को दस्तावेज़, इलेक्ट्रॉनिक संसूचना व डिजिटल उपकरण मंगवाने की शक्ति।', t: 'न्यायालय / पुलिस', n: 'बदलाव: इलेक्ट्रॉनिक संसूचना व डिजिटल उपकरणों को स्पष्ट रूप से शामिल किया गया है।' }
+        },
+        {
+          id: 'bnss-107', act: 'BNSS', newSec: '107', oldSec: 'New', bail: 'PROC', cog: 'NA', isNew: true,
+          en: { h: 'Attachment, forfeiture or restoration of property (Proceeds of crime)', p: 'Empowers Court/Magistrate on police application to attach, forfeit, and distribute proceeds of crime to victims.', t: 'Court / Magistrate', n: 'New Provision: Major tool for victim restitution from proceeds of crime.' },
+          hi: { h: 'संपत्ति की कुर्की, समपहरण या प्रत्यावर्तन (अपराध से अर्जित संपत्ति)', p: 'पुलिस आवेदन पर न्यायालय को अपराध से अर्जित संपत्ति कुर्क कर पीड़ितों को वितरित करने की शक्ति।', t: 'न्यायालय / मजिस्ट्रेट', n: 'नया प्रावधान: अपराध से अर्जित संपत्ति से पीड़ित को मुआवजा/क्षतिपूर्ति दिलाने का सशक्त माध्यम।' }
+        },
+        {
+          id: 'bnss-144', act: 'BNSS', newSec: '144', oldSec: '125', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Order for maintenance of wives, children and parents', p: 'Magistrate of First Class / Family Court may order monthly allowance and interim maintenance.', t: 'Magistrate First Class / Family Court', n: '' },
+          hi: { h: 'पत्नी, संतान और माता-पिता के भरण-पोषण के लिए आदेश', p: 'प्रथम वर्ग मजिस्ट्रेट या पारिवारिक न्यायालय मासिक भरण-पोषण एवं अंतरिम भरण-पोषण का आदेश दे सकता है।', t: 'प्रथम वर्ग मजिस्ट्रेट / पारिवारिक न्यायालय', n: '' }
+        },
+        {
+          id: 'bnss-163', act: 'BNSS', newSec: '163', oldSec: '144', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Power to issue order in urgent cases of nuisance or apprehended danger', p: 'DM / SDM / Executive Magistrate empowered to issue prohibitory orders in urgent cases.', t: 'Executive Magistrate', n: '' },
+          hi: { h: 'न्यूसेंस या आशंकित खतरे के अर्जेंट मामलों में आदेश जारी करने की शक्ति', p: 'जिला मजिस्ट्रेट / उपखंड मजिस्ट्रेट को अत्यावश्यक मामलों में निषेधाज्ञा जारी करने की शक्ति।', t: 'कार्यपालक मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bnss-173', act: 'BNSS', newSec: '173', oldSec: '154', bail: 'PROC', cog: 'C', isNew: true,
+          en: { h: 'Information in cognizable cases (FIR / Zero FIR / e-FIR)', p: 'Statutorily recognizes Zero FIR, e-FIR (signature within 3 days), and 14-day preliminary inquiry with DSP permission for 3–7 yr offences.', t: 'Police', n: 'Key Change: Zero FIR & e-FIR codified; 14-day preliminary inquiry option for 3–7 year offences.' },
+          hi: { h: 'संज्ञेय मामलों में इत्तिला (प्रथम सूचना रिपोर्ट / एफआईआर / ज़ीरो एफआईआर / ई-एफआईआर)', p: 'ज़ीरो एफआईआर और ई-एफआईआर (3 दिन में हस्ताक्षर) को वैधानिक मान्यता; 3–7 वर्ष के अपराधों में DSP अनुमति से 14 दिन की प्रारंभिक जांच।', t: 'पुलिस', n: 'प्रमुख बदलाव: ज़ीरो एफआईआर व ई-एफआईआर को कानूनी दर्जा दिया गया है।' }
+        },
+        {
+          id: 'bnss-175', act: 'BNSS', newSec: '175', oldSec: '156', bail: 'PROC', cog: 'C', isNew: true,
+          en: { h: 'Police officer\'s power to investigate cognizable case (Sec 175(3) Magistrate order)', p: 'Under Sec 175(3), Magistrate order for investigation requires an affidavit and prior application to SP under Sec 173(4).', t: 'Magistrate', n: 'Key Change: Sec 175(3) codifies Priyanka Srivastava safeguards (affidavit + prior SP approach).' },
+          hi: { h: 'संज्ञेय मामले का अन्वेषण करने की पुलिस अधिकारी की शक्ति (धारा 175(3) मजिस्ट्रेट आदेश)', p: 'धारा 175(3) के तहत मजिस्ट्रेट द्वारा जांच आदेश हेतु शपथपत्र और धारा 173(4) के तहत एसपी को पूर्व आवेदन अनिवार्य।', t: 'मजिस्ट्रेट', n: 'प्रमुख बदलाव: प्रियंका श्रीवास्तव निर्णय के सुरक्षा उपायों (शपथपत्र + एसपी आवेदन) को संहिताबद्ध किया गया है।' }
+        },
+        {
+          id: 'bnss-180', act: 'BNSS', newSec: '180', oldSec: '161', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Examination of witnesses by police', p: 'Police officer may examine orally any person acquainted with facts; audio-video recording permitted.', t: 'Police', n: '' },
+          hi: { h: 'पुलिस द्वारा साक्षियों की परीक्षा', p: 'पुलिस अधिकारी तथ्यों से परिचित व्यक्ति से मौखिक परीक्षा कर सकता है; ऑडियो-वीडियो रिकॉर्डिंग की अनुमति।', t: 'पुलिस', n: '' }
+        },
+        {
+          id: 'bnss-183', act: 'BNSS', newSec: '183', oldSec: '164', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Recording of confessions and statements by Magistrate', p: 'Magistrate may record confession/statement; audio-video electronic means enabled. Woman Magistrate preferred for sexual offences.', t: 'Judicial Magistrate', n: '' },
+          hi: { h: 'मजिस्ट्रेट द्वारा संस्वीकृतियों और कथनों को अभिलिखित करना', p: 'मजिस्ट्रेट संस्वीकृति या कथन अभिलिखित कर सकता है; ऑडियो-वीडियो माध्यम अनुमत। लैंगिक अपराधों में महिला मजिस्ट्रेट को प्राथमिकता।', t: 'न्यायिक मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bnss-187', act: 'BNSS', newSec: '187', oldSec: '167', bail: 'PROC', cog: 'NA', isNew: true,
+          en: { h: 'Procedure when investigation cannot be completed in 24 hours (Remand & Default Bail)', p: 'Default bail at 60/90 days retained. Police custody (max 15 days) can be taken in parts within initial 40 days (60-day) or 60 days (90-day).', t: 'Magistrate', n: 'Key Change: Split 15-day police custody allowed during first 40/60 days of detention.' },
+          hi: { h: 'जब 24 घंटे में अन्वेषण पूरा न किया जा सके (रिमांड एवं डिफ़ॉल्ट जमानत)', p: '60/90 दिन पर डिफ़ॉल्ट जमानत यथावत। अधिकतम 15 दिन की पुलिस अभिरक्षा प्रथम 40/60 दिनों में टुकड़ों में ली जा सकती है।', t: 'मजिस्ट्रेट', n: 'प्रमुख बदलाव: 15 दिन की पुलिस रिमांड अब शुरुआती 40 या 60 दिनों के भीतर अलग-अलग अवधि में ली जा सकती है।' }
+        },
+        {
+          id: 'bnss-193', act: 'BNSS', newSec: '193', oldSec: '173', bail: 'PROC', cog: 'NA', isNew: true,
+          en: { h: 'Report of police officer on completion of investigation (Chargesheet / Final Report)', p: 'Electronic forwarding permitted; police must inform informant/victim of investigation progress within 90 days.', t: 'Magistrate', n: 'Key Change: Mandatory 90-day investigation progress update to victim/informant.' },
+          hi: { h: 'अन्वेषण के समाप्त हो जाने पर पुलिस अधिकारी की रिपोर्ट (आरोप पत्र / चालान)', p: 'इलेक्ट्रॉनिक माध्यम से प्रेषण अनुमत; पुलिस को 90 दिन के भीतर पीड़ित/सूचक को जांच की प्रगति बताना अनिवार्य।', t: 'मजिस्ट्रेट', n: 'बदलाव: 90 दिनों के भीतर पीड़ित/सूचक को जांच की स्थिति से अवगत कराना अनिवार्य।' }
+        },
+        {
+          id: 'bnss-210', act: 'BNSS', newSec: '210', oldSec: '190', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Cognizance of offences by Magistrates', p: 'Magistrate may take cognizance upon complaint, police report (including electronic mode), or own knowledge.', t: 'Magistrate', n: '' },
+          hi: { h: 'मजिस्ट्रेटों द्वारा अपराधों का संज्ञान', p: 'मजिस्ट्रेट परिवाद, पुलिस रिपोर्ट (इलेक्ट्रॉनिक सहित) या स्वयं की जानकारी पर अपराध का संज्ञान ले सकता है।', t: 'मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bnss-223', act: 'BNSS', newSec: '223', oldSec: '200', bail: 'PROC', cog: 'NA', isNew: true,
+          en: { h: 'Examination of complainant', p: 'Proviso to Sec 223(1): No cognizance on complaint shall be taken without giving the accused an opportunity of being heard.', t: 'Magistrate', n: 'COURT ALERT: Major shift — accused must be heard BEFORE taking cognizance in private complaint cases!' },
+          hi: { h: 'परिवादी की परीक्षा', p: 'धारा 223(1) का परंतुक: परिवाद पर अभियुक्त को सुनवाई का अवसर दिए बिना अपराध का संज्ञान नहीं लिया जाएगा।', t: 'मजिस्ट्रेट', n: 'कोर्ट अलर्ट: बड़ा प्रक्रियात्मक बदलाव — निजी परिवाद में संज्ञान लेने से पहले अभियुक्त को सुनना अनिवार्य है!' }
+        },
+        {
+          id: 'bnss-227', act: 'BNSS', newSec: '227', oldSec: '204', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Issue of process (Summons / Warrant)', p: 'If sufficient ground exists, Magistrate issues summons (in summons-case) or warrant/summons (in warrant-case); electronic mode permitted.', t: 'Magistrate', n: '' },
+          hi: { h: 'आदेशिका (समन / वारंट) का जारी किया जाना', p: 'पर्याप्त आधार होने पर मजिस्ट्रेट समन या वारंट जारी करेगा; इलेक्ट्रॉनिक माध्यम से तामील अनुमत।', t: 'मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bnss-250', act: 'BNSS', newSec: '250', oldSec: '227', bail: 'PROC', cog: 'NA', isNew: true,
+          en: { h: 'Discharge in Sessions Case', p: 'Accused may prefer an application for discharge within 60 days from the date of commitment.', t: 'Court of Session', n: 'Key Change: Introduces a 60-day timeline for filing discharge application.' },
+          hi: { h: 'सत्र मामले में उन्मोचन (डिस्चार्ज)', p: 'अभियुक्त सुपुर्दगी की तारीख से 60 दिन के भीतर उन्मोचन हेतु आवेदन कर सकता है।', t: 'सत्र न्यायालय', n: 'बदलाव: उन्मोचन (डिस्चार्ज) आवेदन के लिए 60 दिन की समय-सीमा निर्धारित की गई है।' }
+        },
+        {
+          id: 'bnss-348', act: 'BNSS', newSec: '348', oldSec: '311', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Power to summon material witness, or examine person present', p: 'Court may at any stage summon any material witness or recall and re-examine any person already examined.', t: 'Any Court', n: '' },
+          hi: { h: 'महत्वपूर्ण साक्षी को समन करने या उपस्थित व्यक्ति की परीक्षा करने की शक्ति', p: 'न्यायालय किसी भी प्रक्रम पर महत्वपूर्ण साक्षी को समन कर सकता है या पुनः परीक्षा हेतु बुला सकता है।', t: 'कोई भी न्यायालय', n: '' }
+        },
+        {
+          id: 'bnss-351', act: 'BNSS', newSec: '351', oldSec: '313', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Power to examine the accused', p: 'Court may question accused generally to enable personal explanation of incriminating circumstances.', t: 'Any Court', n: '' },
+          hi: { h: 'अभियुक्त की परीक्षा करने की शक्ति', p: 'न्यायालय अभियुक्त से उसके विरुद्ध साक्ष्य में आई परिस्थितियों के स्पष्टीकरण हेतु प्रश्न पूछ सकता है।', t: 'कोई भी न्यायालय', n: '' }
+        },
+        {
+          id: 'bnss-358', act: 'BNSS', newSec: '358', oldSec: '319', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Power to proceed against other persons appearing to be guilty of offence', p: 'Court may summon and try any person not being accused if evidence shows they committed the offence.', t: 'Any Court', n: '' },
+          hi: { h: 'अपराध के दोषी प्रतीत होने वाले अन्य व्यक्तियों के विरुद्ध कार्यवाही करने की शक्ति', p: 'यदि साक्ष्य से प्रतीत हो कि किसी अन्य व्यक्ति ने भी अपराध किया है, तो न्यायालय उसे अभियुक्त के रूप में समन कर सकता है।', t: 'कोई भी न्यायालय', n: '' }
+        },
+        {
+          id: 'bnss-359', act: 'BNSS', newSec: '359', oldSec: '320', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Compounding of offences', p: 'Specifies BNS offences compoundable by victim with or without permission of the Court.', t: 'Any Court', n: '' },
+          hi: { h: 'अपराधों का शमन (राजीनामा)', p: 'न्यायालय की अनुमति से या बिना अनुमति शमनीय बीएनएस अपराधों की सारणी।', t: 'कोई भी न्यायालय', n: '' }
+        },
+        {
+          id: 'bnss-438', act: 'BNSS', newSec: '438', oldSec: '397', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Calling for records to exercise powers of revision', p: 'High Court or Sessions Judge may call for and examine record of any inferior Criminal Court.', t: 'High Court / Sessions Judge', n: '' },
+          hi: { h: 'पुनरीक्षण (रिवीजन) की शक्तियों का प्रयोग करने के लिए अभिलेख मंगाना', p: 'उच्च न्यायालय या सत्र न्यायाधीश किसी अवर दंड न्यायालय का अभिलेख मंगाकर उसकी शुद्धता व वैधता की जांच कर सकता है।', t: 'उच्च न्यायालय / सत्र न्यायाधीश', n: '' }
+        },
+        {
+          id: 'bnss-478', act: 'BNSS', newSec: '478', oldSec: '436', bail: 'B', cog: 'NA', isNew: false,
+          en: { h: 'In what cases bail to be taken (Bailable Offences)', p: 'Absolute statutory right to be released on bail (or bond without sureties for indigent) in bailable offences.', t: 'Police / Court', n: '' },
+          hi: { h: 'किन मामलों में जमानत ली जाएगी (जमानती अपराध)', p: 'जमानती अपराध में जमानत पर छोड़े जाने का पूर्ण वैधानिक अधिकार (निर्धन व्यक्ति हेतु बिना प्रतिभू बंधपत्र)।', t: 'पुलिस / न्यायालय', n: '' }
+        },
+        {
+          id: 'bnss-480', act: 'BNSS', newSec: '480', oldSec: '437', bail: 'NB', cog: 'NA', isNew: false,
+          en: { h: 'When bail may be taken in case of non-bailable offence (Magistrate Court)', p: 'Regular bail before Magistrate in non-bailable offences; liberal proviso for child, woman, sick or infirm.', t: 'Magistrate', n: '' },
+          hi: { h: 'गैर-जमानती अपराध की दशा में कब जमानत ली जा सकेगी (मजिस्ट्रेट न्यायालय)', p: 'गैर-जमानती अपराध में मजिस्ट्रेट द्वारा नियमित जमानत; बालक, स्त्री, रोगी या शिथिलांग के लिए उदार परंतुक।', t: 'मजिस्ट्रेट', n: '' }
+        },
+        {
+          id: 'bnss-482', act: 'BNSS', newSec: '482', oldSec: '438', bail: 'PROC', cog: 'NA', isNew: true,
+          en: { h: 'Direction for grant of bail to person apprehending arrest (Anticipatory Bail)', p: 'High Court or Court of Session may direct release on bail in event of arrest in non-bailable offence.', t: 'High Court / Court of Session', n: 'COURT ALERT: Sec 482 BNSS is ANTICIPATORY BAIL (old 438 CrPC), NOT Inherent Powers! Inherent Powers moved to Sec 528 BNSS.' },
+          hi: { h: 'गिरफ्तारी की आशंका करने वाले व्यक्ति को जमानत मंजूर किए जाने के लिए निदेश (अग्रिम जमानत)', p: 'उच्च न्यायालय या सत्र न्यायालय गैर-जमानती अपराध में गिरफ्तारी की आशंका पर अग्रिम जमानत का निर्देश दे सकता है।', t: 'उच्च न्यायालय / सत्र न्यायालय', n: 'कोर्ट अलर्ट: धारा 482 बीएनएसएस अब अग्रिम जमानत (पुरानी 438 सीआरपीसी) है, अंतर्निहित शक्ति नहीं! अंतर्निहित शक्ति धारा 528 बीएनएसएस में है।' }
+        },
+        {
+          id: 'bnss-483', act: 'BNSS', newSec: '483', oldSec: '439', bail: 'PROC', cog: 'NA', isNew: false,
+          en: { h: 'Special powers of High Court or Court of Session regarding bail (Regular Bail)', p: 'Wide discretionary power of Sessions Court & High Court to grant regular bail or cancel bail.', t: 'High Court / Court of Session', n: '' },
+          hi: { h: 'जमानत के बारे में उच्च न्यायालय या सत्र न्यायालय की विशेष शक्तियाँ (नियमित जमानत)', p: 'उच्च न्यायालय व सत्र न्यायालय को नियमित जमानत देने या जमानत निरस्त करने की व्यापक शक्ति।', t: 'उच्च न्यायालय / सत्र न्यायालय', n: '' }
+        },
+        {
+          id: 'bnss-528', act: 'BNSS', newSec: '528', oldSec: '482', bail: 'PROC', cog: 'NA', isNew: true,
+          en: { h: 'Saving of inherent powers of High Court (Quashing of FIR / Proceedings)', p: 'Nothing in BNSS limits inherent power of High Court to prevent abuse of process of any Court or secure ends of justice.', t: 'High Court', n: 'COURT ALERT: Quashing petitions (old 482 CrPC) must now be filed under Section 528 BNSS.' },
+          hi: { h: 'उच्च न्यायालय की अंतर्निहित शक्तियों की व्यावृत्ति (एफआईआर / कार्यवाही निरस्त करना)', p: 'न्यायालय की प्रक्रिया के दुरुपयोग को रोकने या न्याय के उद्देश्यों की प्राप्ति हेतु उच्च न्यायालय की अंतर्निहित शक्तियाँ।', t: 'उच्च न्यायालय', n: 'कोर्ट अलर्ट: एफआईआर निरस्तीकरण याचिका (पुरानी 482 सीआरपीसी) अब धारा 528 बीएनएसएस में दायर होगी।' }
+        },
 
         // -------------------- BSA 2023 ↔ IEA 1872 (22 Entries) --------------------
-        { id: 'bsa-4', act: 'BSA', newSec: '4', oldSec: '6', heading: 'Relevancy of facts forming part of same transaction (Res Gestae)', punishment: 'Facts so connected with a fact in issue as to form part of the same transaction are relevant.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-6', act: 'BSA', newSec: '6', oldSec: '8', heading: 'Motive, preparation and previous or subsequent conduct', punishment: 'Any fact showing or constituting motive, preparation, or conduct influencing/influenced by any fact in issue is relevant.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-7', act: 'BSA', newSec: '7', oldSec: '9', heading: 'Facts necessary to explain or introduce relevant facts (Test Identification Parade)', punishment: 'Facts establishing identity of any thing or person (TIP) or fixing time/place are relevant.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-9', act: 'BSA', newSec: '9', oldSec: '11', heading: 'When facts not otherwise relevant become relevant (Plea of Alibi)', punishment: 'Facts inconsistent with any fact in issue or making its existence highly probable or improbable are relevant.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-15', act: 'BSA', newSec: '15', oldSec: '17', heading: 'Admission defined', punishment: 'A statement, oral or documentary or contained in electronic form, suggesting any inference as to any fact in issue or relevant fact.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-22', act: 'BSA', newSec: '22', oldSec: '24, 28, 29', heading: 'Confession caused by inducement, threat, coercion or promise', punishment: 'Irrelevant in criminal proceeding if caused by inducement, threat, coercion, or promise from person in authority.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: true, note: 'Key Change: Merges IEA 24, 28 & 29 and adds the word "coercion".' },
-        { id: 'bsa-23-1', act: 'BSA', newSec: '23(1)', oldSec: '25', heading: 'Confession to police officer not to be proved', punishment: 'No confession made to a police officer shall be proved as against a person accused of any offence.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-23-2', act: 'BSA', newSec: '23(2) & Proviso', oldSec: '26 & 27', heading: 'Confession in police custody & Discovery of fact', punishment: 'Confession in police custody inadmissible unless made in immediate presence of Magistrate; Proviso allows proof of discovery of fact.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: true, note: 'COURTROOM ALERT: Old Section 27 IEA (recovery/discovery memo) is now the Proviso to Section 23(2) BSA!' },
-        { id: 'bsa-24', act: 'BSA', newSec: '24', oldSec: '30', heading: 'Consideration of proved confession affecting person making it and others jointly under trial', punishment: 'Court may take into consideration proved confession of co-accused jointly tried for same offence (includes absconding co-accused explanation).', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-26-a', act: 'BSA', newSec: '26(a)', oldSec: '32(1)', heading: 'Dying Declaration (Statement of person who is dead or cannot be found)', punishment: 'Statement as to cause of death or circumstances of transaction resulting in death is relevant.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-39', act: 'BSA', newSec: '39', oldSec: '45 & 45A', heading: 'Opinions of experts (Includes Examiner of Electronic Evidence)', punishment: 'Expert opinions on foreign law, science, art, handwriting, finger impressions, and Examiner of Electronic Evidence (39(2)) are relevant.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-57', act: 'BSA', newSec: '57', oldSec: '62', heading: 'Primary evidence (Electronic & Digital Records)', punishment: 'Document itself produced for inspection. Explanations 4–7 explicitly include electronic/digital records, video recordings, and multi-device storage as primary evidence.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: true, note: 'Key Change: Explanations 4 to 7 treat properly stored electronic records and video recordings as Primary Evidence.' },
-        { id: 'bsa-58', act: 'BSA', newSec: '58', oldSec: '63', heading: 'Secondary evidence', punishment: 'Expanded to include oral admissions, written admissions, and evidence of a skilled person who has examined a document.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: true, note: 'Key Change: Clauses (vi), (vii) & (viii) expand categories of secondary evidence.' },
-        { id: 'bsa-61', act: 'BSA', newSec: '61', oldSec: 'New', heading: 'Electronic or digital record admissibility', punishment: 'Nothing in BSA shall apply to deny the admissibility of an electronic or digital record solely on the ground that it is an electronic or digital record; it has the same legal effect as paper.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: true, note: 'New Provision: Confers statutory parity on electronic/digital records with paper documents.' },
-        { id: 'bsa-63', act: 'BSA', newSec: '63', oldSec: '65B', heading: 'Admissibility of electronic records (Certificate under Sec 63(4) + Schedule)', punishment: 'Requires a certificate under Section 63(4) BSA in the prescribed Schedule format (Part A by person in charge + Part B by expert) with hash value.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: true, note: 'COURTROOM ALERT: Replaces Section 65B IEA! Mandatory Schedule format (Part A & Part B) for Section 63(4) BSA certificate.' },
-        { id: 'bsa-104', act: 'BSA', newSec: '104', oldSec: '101', heading: 'Burden of proof', punishment: 'Whoever desires any Court to give judgment as to any legal right or liability dependent on existence of facts must prove those facts.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-109', act: 'BSA', newSec: '109', oldSec: '106', heading: 'Burden of proving fact especially within knowledge', punishment: 'When any fact is especially within the knowledge of any person, the burden of proving that fact is upon him.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-117', act: 'BSA', newSec: '117', oldSec: '113A', heading: 'Presumption as to abetment of suicide by a married woman', punishment: 'Court may presume abetment of suicide if suicide occurs within 7 years of marriage and cruelty by husband/relatives is shown.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-118', act: 'BSA', newSec: '118', oldSec: '113B', heading: 'Presumption as to dowry death', punishment: 'Court shall presume dowry death if woman was subjected to cruelty/harassment for dowry soon before her death.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-121', act: 'BSA', newSec: '121', oldSec: '115', heading: 'Estoppel', punishment: 'Prevents a person from denying the truth of a thing intentionally caused to be believed and acted upon by another.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-140', act: 'BSA', newSec: '140', oldSec: '137', heading: 'Examination-in-chief, cross-examination and re-examination', punishment: 'Defines the three stages of witness examination in Court.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' },
-        { id: 'bsa-148', act: 'BSA', newSec: '148', oldSec: '145', heading: 'Cross-examination as to previous statements in writing', punishment: 'Witness may be cross-examined as to previous written statements; to contradict him, attention must be called to relevant parts before proving.', bailable: 'Evidentiary', cognizable: 'N/A', triable: 'All Courts', isNew: false, note: '' }
+        {
+          id: 'bsa-4', act: 'BSA', newSec: '4', oldSec: '6', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Relevancy of facts forming part of same transaction (Res Gestae)', p: 'Facts so connected with a fact in issue as to form part of the same transaction are relevant.', t: 'All Courts', n: '' },
+          hi: { h: 'एक ही संव्यवहार के भाग होने वाले तथ्यों की सुसंगति (रेस जेस्टे)', p: 'विवाद्यक तथ्य से इस प्रकार संसक्त तथ्य कि वे एक ही संव्यवहार के भाग हों, सुसंगत हैं।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-6', act: 'BSA', newSec: '6', oldSec: '8', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Motive, preparation and previous or subsequent conduct', p: 'Any fact showing motive, preparation, or conduct influencing/influenced by any fact in issue is relevant.', t: 'All Courts', n: '' },
+          hi: { h: 'हेतु, तैयारी और पूर्व का या पश्चात् का आचरण', p: 'विवाद्यक तथ्य के लिए हेतु, तैयारी या पूर्ववर्ती/पश्चात्वर्ती आचरण दर्शाने वाला कोई भी तथ्य सुसंगत है।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-7', act: 'BSA', newSec: '7', oldSec: '9', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Facts necessary to explain or introduce relevant facts (Test Identification Parade)', p: 'Facts establishing identity of any thing or person (TIP) or fixing time/place are relevant.', t: 'All Courts', n: '' },
+          hi: { h: 'सुसंगत तथ्यों के स्पष्टीकरण या पुरःस्थापन के लिए आवश्यक तथ्य (शिनाख्त परेड / TIP)', p: 'किसी वस्तु या व्यक्ति की पहचान (शिनाख्त परेड) या समय/स्थान निश्चित करने वाले तथ्य सुसंगत हैं।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-15', act: 'BSA', newSec: '15', oldSec: '17', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Admission defined', p: 'A statement, oral or documentary or contained in electronic form, suggesting any inference as to a fact in issue.', t: 'All Courts', n: '' },
+          hi: { h: 'स्वीकृति (एडमिशन) की परिभाषा', p: 'मौखिक, दस्तावेजी या इलेक्ट्रॉनिक रूप में किया गया कथन जो किसी विवाद्यक या सुसंगत तथ्य के बारे में अनुमान इंगित करे।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-22', act: 'BSA', newSec: '22', oldSec: '24, 28, 29', bail: 'EVID', cog: 'NA', isNew: true,
+          en: { h: 'Confession caused by inducement, threat, coercion or promise', p: 'Irrelevant in criminal proceeding if caused by inducement, threat, coercion, or promise from person in authority.', t: 'All Courts', n: 'Key Change: Merges IEA 24, 28 & 29 and adds "coercion".' },
+          hi: { h: 'उत्प्रेरणा, धमकी, प्रपीड़न या वचन द्वारा कराई गई संस्वीकृति', p: 'प्राधिकारवान व्यक्ति द्वारा उत्प्रेरणा, धमकी, प्रपीड़न या वचन से प्राप्त संस्वीकृति दांडिक कार्यवाही में विसंगत है।', t: 'सभी न्यायालय', n: 'बदलाव: साक्ष्य अधिनियम की धारा 24, 28 व 29 को मिलाकर "प्रपीड़न (coercion)" शब्द जोड़ा गया है।' }
+        },
+        {
+          id: 'bsa-23-1', act: 'BSA', newSec: '23(1)', oldSec: '25', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Confession to police officer not to be proved', p: 'No confession made to a police officer shall be proved as against a person accused of any offence.', t: 'All Courts', n: '' },
+          hi: { h: 'पुलिस अधिकारी से की गई संस्वीकृति का साबित न किया जाना', p: 'पुलिस अधिकारी से की गई कोई भी संस्वीकृति किसी अपराध के अभियुक्त के विरुद्ध साबित नहीं की जाएगी।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-23-2', act: 'BSA', newSec: '23(2) & Proviso', oldSec: '26 & 27', bail: 'EVID', cog: 'NA', isNew: true,
+          en: { h: 'Confession in police custody & Discovery of fact', p: 'Confession in police custody inadmissible unless in immediate presence of Magistrate; Proviso allows proof of discovery of fact.', t: 'All Courts', n: 'COURT ALERT: Old Section 27 IEA (recovery/discovery memo) is now the Proviso to Section 23(2) BSA!' },
+          hi: { h: 'पुलिस की अभिरक्षा में संस्वीकृति एवं तथ्य की बरामदगी (डिस्कवरी)', p: 'मजिस्ट्रेट की साक्षात् उपस्थिति के बिना पुलिस अभिरक्षा में संस्वीकृति अग्राह्य; परंतुक के तहत तथ्य की बरामदगी साबित की जा सकेगी।', t: 'सभी न्यायालय', n: 'कोर्ट अलर्ट: पुरानी धारा 27 साक्ष्य अधिनियम (बरामदगी मेमो) अब धारा 23(2) बीएसए का परंतुक है!' }
+        },
+        {
+          id: 'bsa-26-a', act: 'BSA', newSec: '26(a)', oldSec: '32(1)', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Dying Declaration (Statement of person who is dead or cannot be found)', p: 'Statement as to cause of death or circumstances of transaction resulting in death is relevant.', t: 'All Courts', n: '' },
+          hi: { h: 'मृत्यु पूर्व कथन (डाइंग डिक्लेरेशन)', p: 'मृत्यु के कारण या उस संव्यवहार की परिस्थितियों के बारे में कथन जिसके फलस्वरूप मृत्यु हुई, सुसंगत है।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-39', act: 'BSA', newSec: '39', oldSec: '45 & 45A', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Opinions of experts (Includes Examiner of Electronic Evidence)', p: 'Expert opinions on foreign law, science, art, handwriting, finger impressions, and Examiner of Electronic Evidence are relevant.', t: 'All Courts', n: '' },
+          hi: { h: 'विशेषज्ञों की राय (इलेक्ट्रॉनिक साक्ष्य परीक्षक सहित)', p: 'विदेशी विधि, विज्ञान, कला, हस्तलेख, अंगुलि-चिह्न और इलेक्ट्रॉनिक साक्ष्य परीक्षक की राय सुसंगत है।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-57', act: 'BSA', newSec: '57', oldSec: '62', bail: 'EVID', cog: 'NA', isNew: true,
+          en: { h: 'Primary evidence (Electronic & Digital Records)', p: 'Document itself produced for inspection. Explanations 4–7 recognize electronic/digital records & video recordings as primary evidence.', t: 'All Courts', n: 'Key Change: Explanations 4 to 7 explicitly include electronic/digital records as Primary Evidence.' },
+          hi: { h: 'प्राथमिक साक्ष्य (इलेक्ट्रॉनिक व डिजिटल अभिलेख सहित)', p: 'न्यायालय के निरीक्षण हेतु पेश मूल दस्तावेज़। स्पष्टीकरण 4 से 7 के तहत इलेक्ट्रॉनिक अभिलेख व वीडियो रिकॉर्डिंग प्राथमिक साक्ष्य हैं।', t: 'सभी न्यायालय', n: 'बदलाव: स्पष्टीकरण 4 से 7 इलेक्ट्रॉनिक व डिजिटल अभिलेखों को प्राथमिक साक्ष्य का दर्जा देते हैं।' }
+        },
+        {
+          id: 'bsa-58', act: 'BSA', newSec: '58', oldSec: '63', bail: 'EVID', cog: 'NA', isNew: true,
+          en: { h: 'Secondary evidence', p: 'Expanded to include oral admissions, written admissions, and evidence of a skilled person who has examined a document.', t: 'All Courts', n: 'Key Change: Expands categories of secondary evidence.' },
+          hi: { h: 'द्वितीयक साक्ष्य', p: 'मौखिक स्वीकृति, लिखित स्वीकृति तथा दस्तावेज़ की जांच करने वाले कुशल व्यक्ति के साक्ष्य को भी शामिल किया गया है।', t: 'सभी न्यायालय', n: 'बदलाव: द्वितीयक साक्ष्य की श्रेणियों का विस्तार किया गया है।' }
+        },
+        {
+          id: 'bsa-61', act: 'BSA', newSec: '61', oldSec: '65A (Recast)', bail: 'EVID', cog: 'NA', isNew: true,
+          en: { h: 'Electronic or digital record admissibility', p: 'Electronic or digital records cannot be denied admissibility solely because they are electronic; same legal effect as paper.', t: 'All Courts', n: 'New Provision: Confers statutory parity on electronic/digital records with paper documents.' },
+          hi: { h: 'इलेक्ट्रॉनिक या डिजिटल अभिलेख की ग्राह्यता', p: 'केवल इलेक्ट्रॉनिक या डिजिटल रूप में होने के कारण किसी अभिलेख की ग्राह्यता से इनकार नहीं किया जा सकता; इसका कागजी दस्तावेज़ के समान विधिक प्रभाव है।', t: 'सभी न्यायालय', n: 'नया प्रावधान: इलेक्ट्रॉनिक/डिजिटल अभिलेख को कागजी दस्तावेज़ के समतुल्य विधिक दर्जा।' }
+        },
+        {
+          id: 'bsa-63', act: 'BSA', newSec: '63', oldSec: '65B', bail: 'EVID', cog: 'NA', isNew: true,
+          en: { h: 'Admissibility of electronic records (Certificate under Sec 63(4) + Schedule)', p: 'Requires a certificate under Section 63(4) BSA in the prescribed Schedule format (Part A by person in charge + Part B by expert) with hash value.', t: 'All Courts', n: 'COURT ALERT: Replaces Section 65B IEA! Mandatory Schedule format (Part A & Part B) for Section 63(4) BSA certificate.' },
+          hi: { h: 'इलेक्ट्रॉनिक अभिलेखों की ग्राह्यता (धारा 63(4) प्रमाण-पत्र एवं अनुसूची)', p: 'धारा 63(4) बीएसए के अंतर्गत निर्धारित अनुसूची प्रारूप (भाग A व भाग B विशेषज्ञ द्वारा) एवं हैश वैल्यू सहित प्रमाण-पत्र आवश्यक।', t: 'सभी न्यायालय', n: 'कोर्ट अलर्ट: धारा 65B साक्ष्य अधिनियम के स्थान पर अब धारा 63(4) बीएसए का निर्धारित अनुसूची प्रारूप अनिवार्य है!' }
+        },
+        {
+          id: 'bsa-94', act: 'BSA', newSec: '94', oldSec: '91', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Evidence of terms of contracts, grants and other dispositions of property reduced to form of document', p: 'When terms of a contract/grant are reduced to a document, no other evidence shall be given except the document itself.', t: 'All Courts', n: '' },
+          hi: { h: 'दस्तावेज़ के रूप में लेखबद्ध संविदाओं, अनुदानों और संपत्ति के अन्य व्ययनों के निबंधनों का साक्ष्य', p: 'जब संविदा या अनुदान की शर्तें दस्तावेज़ के रूप में हों, तो स्वयं दस्तावेज़ के अतिरिक्त अन्य साक्ष्य नहीं दिया जाएगा।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-104', act: 'BSA', newSec: '104', oldSec: '101', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Burden of proof', p: 'Whoever desires any Court to give judgment as to any legal right or liability dependent on existence of facts must prove those facts.', t: 'All Courts', n: '' },
+          hi: { h: 'सबूत का भार (बर्डन ऑफ प्रूफ)', p: 'जो कोई किसी न्यायालय से किसी विधिक अधिकार या दायित्व के बारे में निर्णय चाहता है, उसे उन तथ्यों को साबित करना होगा।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-109', act: 'BSA', newSec: '109', oldSec: '106', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Burden of proving fact especially within knowledge', p: 'When any fact is especially within the knowledge of any person, the burden of proving that fact is upon him.', t: 'All Courts', n: '' },
+          hi: { h: 'विशेषतः ज्ञात तथ्य को साबित करने का भार', p: 'जब कोई तथ्य विशेषतः किसी व्यक्ति के ज्ञान में है, तब उस तथ्य को साबित करने का भार उसी व्यक्ति पर है।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-118', act: 'BSA', newSec: '118', oldSec: '113B', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Presumption as to dowry death', p: 'Court shall presume dowry death if woman was subjected to cruelty/harassment for dowry soon before her death.', t: 'All Courts', n: '' },
+          hi: { h: 'दहेज मृत्यु के बारे में उपधारणा', p: 'यदि मृत्यु से ठीक पूर्व स्त्री के साथ दहेज के लिए क्रूरता या उत्पीड़न किया गया था, तो न्यायालय दहेज मृत्यु की उपधारणा करेगा।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-121', act: 'BSA', newSec: '121', oldSec: '115', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Estoppel', p: 'Prevents a person from denying the truth of a thing intentionally caused to be believed and acted upon by another.', t: 'All Courts', n: '' },
+          hi: { h: 'विबंध (एस्टॉपेल)', p: 'जब किसी व्यक्ति ने किसी अन्य व्यक्ति को किसी बात के सत्य होने का विश्वास दिलाया हो और उस पर कार्य कराया हो, तो वह बाद में उससे मुकर नहीं सकता।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-140', act: 'BSA', newSec: '140', oldSec: '137', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Examination-in-chief, cross-examination and re-examination', p: 'Defines the three stages of witness examination in Court.', t: 'All Courts', n: '' },
+          hi: { h: 'मुख्य परीक्षा, प्रतिपरीक्षा और पुनः परीक्षा', p: 'न्यायालय में साक्षी की परीक्षा के तीनों चरणों को परिभाषित करती है।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-148', act: 'BSA', newSec: '148', oldSec: '145', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Cross-examination as to previous statements in writing', p: 'Witness may be cross-examined as to previous written statements; to contradict him, attention must be called to relevant parts before proving.', t: 'All Courts', n: '' },
+          hi: { h: 'लेखबद्ध पूर्वतन कथनों के बारे में प्रतिपरीक्षा (जिरह)', p: 'साक्षी से उसके पूर्व लिखित कथनों पर प्रतिपरीक्षा की जा सकती है; खंडन करने से पहले उसका ध्यान संबंधित भागों की ओर आकर्षित करना आवश्यक है।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-157', act: 'BSA', newSec: '157', oldSec: '154', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Question by party to his own witness (Hostile Witness)', p: 'Court may permit the person who calls a witness to put any questions to him which might be put in cross-examination.', t: 'All Courts', n: '' },
+          hi: { h: 'पक्षकार द्वारा अपने ही साक्षी से प्रश्न (पक्षद्रोही साक्षी / हॉस्टाइल विटनेस)', p: 'न्यायालय साक्षी को बुलाने वाले पक्षकार को प्रतिपरीक्षा जैसे प्रश्न पूछने की अनुमति दे सकता है।', t: 'सभी न्यायालय', n: '' }
+        },
+        {
+          id: 'bsa-168', act: 'BSA', newSec: '168', oldSec: '165', bail: 'EVID', cog: 'NA', isNew: false,
+          en: { h: 'Judge\'s power to put questions or order production', p: 'Judge may ask any question, in any form, at any time, of any witness or parties to discover or obtain proper proof of relevant facts.', t: 'All Courts', n: '' },
+          hi: { h: 'प्रश्न पूछने या पेश करने का आदेश देने की न्यायाधीश की शक्ति', p: 'सुसंगत तथ्यों का पता लगाने या समुचित सबूत प्राप्त करने हेतु न्यायाधीश किसी भी समय किसी भी साक्षी या पक्षकार से कोई भी प्रश्न पूछ सकता है।', t: 'सभी न्यायालय', n: '' }
+        }
       ];
 
       /* ========================================================================
-         2. STATE & LOCALSTORAGE PERSISTENCE
+         3. STATE & LOCALSTORAGE
          ======================================================================== */
       const STORAGE_KEYS = {
-        THEME: 'adv_ms_mapper_theme',
+        LANG: 'adv_ms_mapper_lang',
         BOOKMARKS: 'adv_ms_mapper_bookmarks',
         NOTES: 'adv_ms_mapper_notes',
         CUSTOM: 'adv_ms_mapper_custom_sections'
@@ -1191,11 +1756,12 @@
         try {
           localStorage.setItem(key, JSON.stringify(val));
         } catch (e) {
-          showToast('Storage full or unavailable on this browser.');
+          showToast('Storage unavailable.');
         }
       }
 
       const state = {
+        lang: localStorage.getItem(STORAGE_KEYS.LANG) === 'hi' ? 'hi' : 'en',
         search: '',
         act: 'ALL',
         status: 'ALL',
@@ -1205,19 +1771,34 @@
       };
 
       /* ========================================================================
-         3. DOM REFERENCES
+         4. DOM REFERENCES
          ======================================================================== */
       const els = {
+        uiAppTitle: document.getElementById('uiAppTitle'),
+        uiAdvocateName: document.getElementById('uiAdvocateName'),
+        uiOfflineBadge: document.getElementById('uiOfflineBadge'),
+        openAddModalBtn: document.getElementById('openAddModalBtn'),
+        openBackupModalBtn: document.getElementById('openBackupModalBtn'),
+        langBtnEn: document.getElementById('langBtnEn'),
+        langBtnHi: document.getElementById('langBtnHi'),
         searchInput: document.getElementById('searchInput'),
         clearSearchBtn: document.getElementById('clearSearchBtn'),
         actTabs: document.getElementById('actTabs'),
+        tabAll: document.getElementById('tabAll'),
+        tabBns: document.getElementById('tabBns'),
+        tabBnss: document.getElementById('tabBnss'),
+        tabBsa: document.getElementById('tabBsa'),
+        tabBookmarks: document.getElementById('tabBookmarks'),
         statusPills: document.getElementById('statusPills'),
+        pillAll: document.getElementById('pillAll'),
+        pillBailable: document.getElementById('pillBailable'),
+        pillNonBailable: document.getElementById('pillNonBailable'),
+        pillCognizable: document.getElementById('pillCognizable'),
+        pillNew: document.getElementById('pillNew'),
         cardsGrid: document.getElementById('cardsGrid'),
         resultCount: document.getElementById('resultCount'),
-        bookmarkCount: document.getElementById('bookmarkCount'),
-        themeToggleBtn: document.getElementById('themeToggleBtn'),
-        openAddModalBtn: document.getElementById('openAddModalBtn'),
-        openBackupModalBtn: document.getElementById('openBackupModalBtn'),
+        uiGoldenRule: document.getElementById('uiGoldenRule'),
+        uiFooterSub: document.getElementById('uiFooterSub'),
         addModal: document.getElementById('addModal'),
         backupModal: document.getElementById('backupModal'),
         customSectionForm: document.getElementById('customSectionForm'),
@@ -1227,7 +1808,7 @@
       };
 
       /* ========================================================================
-         4. HELPERS (Theme, Toast, Copy, Formatting)
+         5. HELPERS
          ======================================================================== */
       let toastTimer = null;
       function showToast(msg) {
@@ -1235,29 +1816,6 @@
         els.toast.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2400);
-      }
-
-      function initTheme() {
-        const saved = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
-        applyTheme(saved);
-      }
-
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        els.themeToggleBtn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
-        localStorage.setItem(STORAGE_KEYS.THEME, theme);
-      }
-
-      function getOldActName(act) {
-        if (act === 'BNS') return 'IPC';
-        if (act === 'BNSS') return 'CrPC';
-        return 'IEA';
-      }
-
-      function getActFullPair(act) {
-        if (act === 'BNS') return { newFull: 'BNS, 2023', oldFull: 'IPC, 1860', label: 'BNS ↔ IPC' };
-        if (act === 'BNSS') return { newFull: 'BNSS, 2023', oldFull: 'CrPC, 1973', label: 'BNSS ↔ CrPC' };
-        return { newFull: 'BSA, 2023', oldFull: 'IEA, 1872', label: 'BSA ↔ IEA' };
       }
 
       function escapeHtml(str) {
@@ -1269,33 +1827,99 @@
       }
 
       function copyTextToClipboard(text) {
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        textarea.setAttribute('readonly', '');
-        textarea.style.position = 'fixed';
-        textarea.style.opacity = '0';
-        document.body.appendChild(textarea);
-        textarea.select();
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
         try {
           document.execCommand('copy');
-          showToast('Citation copied to clipboard!');
+          showToast(UI[state.lang].toasts.copied);
         } catch (err) {
-          showToast('Unable to copy automatically.');
+          showToast(UI[state.lang].toasts.copyFail);
         }
-        document.body.removeChild(textarea);
+        document.body.removeChild(ta);
       }
 
-      function getBailableBadgeClass(val) {
-        const v = (val || '').toLowerCase();
-        if (v.includes('non-bailable') && v.includes('bailable (1st)')) return 'badge-amber';
-        if (v.includes('non-bailable')) return 'badge-red';
-        if (v.includes('bailable')) return 'badge-green';
-        if (v.includes('depends')) return 'badge-amber';
+      function getActMeta(act, lang) {
+        if (lang === 'hi') {
+          if (act === 'BNS') return { newShort: 'बीएनएस', oldShort: 'आईपीसी', newFull: 'भारतीय न्याय संहिता, 2023', oldFull: 'भारतीय दंड संहिता, 1860', pair: 'बीएनएस ↔ आईपीसी' };
+          if (act === 'BNSS') return { newShort: 'बीएनएसएस', oldShort: 'सीआरपीसी', newFull: 'भारतीय नागरिक सुरक्षा संहिता, 2023', oldFull: 'दंड प्रक्रिया संहिता, 1973', pair: 'बीएनएसएस ↔ सीआरपीसी' };
+          return { newShort: 'बीएसए', oldShort: 'साक्ष्य अधि.', newFull: 'भारतीय साक्ष्य अधिनियम, 2023', oldFull: 'भारतीय साक्ष्य अधिनियम, 1872', pair: 'बीएसए ↔ साक्ष्य अधिनियम' };
+        }
+        if (act === 'BNS') return { newShort: 'BNS', oldShort: 'IPC', newFull: 'BNS, 2023', oldFull: 'IPC, 1860', pair: 'BNS ↔ IPC' };
+        if (act === 'BNSS') return { newShort: 'BNSS', oldShort: 'CrPC', newFull: 'BNSS, 2023', oldFull: 'CrPC, 1973', pair: 'BNSS ↔ CrPC' };
+        return { newShort: 'BSA', oldShort: 'IEA', newFull: 'BSA, 2023', oldFull: 'IEA, 1872', pair: 'BSA ↔ IEA' };
+      }
+
+      function getBailBadgeClass(code) {
+        if (code === 'B') return 'badge-green';
+        if (code === 'NB') return 'badge-red';
+        if (code === 'DEP' || code === 'B_NB') return 'badge-amber';
         return 'badge-indigo';
       }
 
+      function getCogBadgeClass(code) {
+        if (code === 'C') return 'badge-amber';
+        return 'badge-slate';
+      }
+
       /* ========================================================================
-         5. ULTRA-FAST BI-DIRECTIONAL SEARCH & FILTER ENGINE
+         6. APPLY LANGUAGE TO STATIC UI
+         ======================================================================== */
+      function applyLanguageUI() {
+        const t = UI[state.lang];
+        document.documentElement.lang = state.lang === 'hi' ? 'hi' : 'en';
+        els.langBtnEn.classList.toggle('active', state.lang === 'en');
+        els.langBtnHi.classList.toggle('active', state.lang === 'hi');
+
+        els.uiAppTitle.textContent = t.title;
+        els.uiAdvocateName.textContent = t.advocate;
+        els.uiOfflineBadge.textContent = t.offline;
+        els.openAddModalBtn.textContent = t.addBtn;
+        els.openBackupModalBtn.textContent = t.backupBtn;
+        els.searchInput.placeholder = t.searchPlaceholder;
+
+        els.tabAll.textContent = t.tabs.ALL;
+        els.tabBns.textContent = t.tabs.BNS;
+        els.tabBnss.textContent = t.tabs.BNSS;
+        els.tabBsa.textContent = t.tabs.BSA;
+        els.tabBookmarks.innerHTML = `${t.tabs.BOOKMARKS} (<span id="bookmarkCount">${state.bookmarks.size}</span>)`;
+
+        els.pillAll.textContent = t.pills.ALL;
+        els.pillBailable.textContent = t.pills.BAILABLE;
+        els.pillNonBailable.textContent = t.pills['NON-BAILABLE'];
+        els.pillCognizable.textContent = t.pills.COGNIZABLE;
+        els.pillNew.textContent = t.pills.NEW;
+
+        els.uiGoldenRule.innerHTML = t.goldenRule;
+        els.uiFooterSub.textContent = t.footerSub;
+
+        // Modals
+        document.getElementById('addModalTitle').textContent = t.addModalTitle;
+        document.getElementById('lblCsAct').textContent = t.lblCsAct;
+        document.getElementById('lblCsNewSec').textContent = t.lblCsNewSec;
+        document.getElementById('lblCsOldSec').textContent = t.lblCsOldSec;
+        document.getElementById('lblCsHeadingEn').textContent = t.lblCsHeadingEn;
+        document.getElementById('lblCsHeadingHi').textContent = t.lblCsHeadingHi;
+        document.getElementById('lblCsPunishmentEn').textContent = t.lblCsPunishmentEn;
+        document.getElementById('lblCsPunishmentHi').textContent = t.lblCsPunishmentHi;
+        document.getElementById('lblCsBail').textContent = t.lblCsBail;
+        document.getElementById('lblCsCog').textContent = t.lblCsCog;
+        document.getElementById('lblCsTriable').textContent = t.lblCsTriable;
+        document.getElementById('lblCsNote').textContent = t.lblCsNote;
+        document.getElementById('btnSaveCustom').textContent = t.btnSaveCustom;
+
+        document.getElementById('backupModalTitle').textContent = t.backupModalTitle;
+        document.getElementById('uiBackupDesc').textContent = t.backupDesc;
+        els.exportJsonBtn.textContent = t.exportBtn;
+        document.getElementById('uiImportBtnLabel').textContent = t.importBtn;
+      }
+
+      /* ========================================================================
+         7. BI-DIRECTIONAL BILINGUAL SEARCH & FILTER ENGINE
          ======================================================================== */
       function getAllSections() {
         return [...state.customSections, ...BUILTIN_DATA];
@@ -1303,12 +1927,9 @@
 
       function matchesStatusFilter(item, status) {
         if (status === 'ALL') return true;
-        const b = (item.bailable || '').toLowerCase();
-        const c = (item.cognizable || '').toLowerCase();
-        if (status === 'BAILABLE') return b === 'bailable' || b.startsWith('bailable');
-        if (status === 'NON-BAILABLE') return b.includes('non-bailable');
-        if (status === 'COGNIZABLE') return c === 'cognizable';
-        if (status === 'NON-COGNIZABLE') return c === 'non-cognizable';
+        if (status === 'BAILABLE') return item.bail === 'B' || item.bail === 'B_NB';
+        if (status === 'NON-BAILABLE') return item.bail === 'NB' || item.bail === 'B_NB';
+        if (status === 'COGNIZABLE') return item.cog === 'C';
         if (status === 'NEW') return Boolean(item.isNew);
         return true;
       }
@@ -1316,44 +1937,50 @@
       function scoreSearchMatch(item, rawQuery) {
         if (!rawQuery) return 1;
         const q = rawQuery.toLowerCase().trim();
-        const oldAct = getOldActName(item.act).toLowerCase();
-        const newAct = item.act.toLowerCase();
-
-        // Strip common act prefixes like "ipc ", "bns ", "sec ", "section "
         const stripped = q
-          .replace(/\b(section|sec|s\.|ipc|bns|bnss|crpc|bsa|iea)\b/g, '')
+          .replace(/\b(section|sec|s\.|ipc|bns|bnss|crpc|bsa|iea|धारा|आईपीसी|बीएनएस|सीआरपीसी|बीएनएसएस|बीएसए)\b/g, '')
           .trim();
 
         const newSecLow = item.newSec.toLowerCase();
         const oldSecLow = item.oldSec.toLowerCase();
-        const newFull = `${newAct} ${newSecLow}`;
-        const oldFull = `${oldAct} ${oldSecLow}`;
 
-        // Exact section number match gets highest priority
         if (stripped && (newSecLow === stripped || oldSecLow === stripped)) return 100;
-        if (newFull === q || oldFull === q) return 100;
-
-        // Starts-with section match (e.g., "103" matches "103(1)", "302" matches "302")
         if (stripped && (newSecLow.startsWith(stripped) || oldSecLow.startsWith(stripped))) return 80;
 
-        // Multi-word token match across all fields
-        const haystack = `${newFull} ${oldFull} ${item.heading} ${item.punishment} ${item.bailable} ${item.cognizable} ${item.triable} ${item.note || ''}`.toLowerCase();
+        const enMeta = getActMeta(item.act, 'en');
+        const hiMeta = getActMeta(item.act, 'hi');
+        const bailEn = UI.en.bailMap[item.bail] || '';
+        const bailHi = UI.hi.bailMap[item.bail] || '';
+        const cogEn = UI.en.cogMap[item.cog] || '';
+        const cogHi = UI.hi.cogMap[item.cog] || '';
+
+        const haystack = [
+          enMeta.newShort, enMeta.oldShort, hiMeta.newShort, hiMeta.oldShort,
+          item.newSec, item.oldSec,
+          item.en.h, item.en.p, item.en.t, item.en.n,
+          item.hi.h, item.hi.p, item.hi.t, item.hi.n,
+          bailEn, bailHi, cogEn, cogHi
+        ].join(' ').toLowerCase();
+
         const tokens = q.split(/\s+/).filter(Boolean);
-        const allTokensMatch = tokens.every(t => haystack.includes(t));
-        if (allTokensMatch) {
-          return item.heading.toLowerCase().includes(q) ? 60 : 40;
+        if (tokens.every(tok => haystack.includes(tok))) {
+          if (item.en.h.toLowerCase().includes(q) || item.hi.h.toLowerCase().includes(q)) return 60;
+          return 40;
         }
         return 0;
       }
 
       /* ========================================================================
-         6. RENDER PIPELINE
+         8. RENDER CARDS
          ======================================================================== */
       function render() {
+        const t = UI[state.lang];
         const all = getAllSections();
-        els.bookmarkCount.textContent = state.bookmarks.size;
 
-        let filtered = [];
+        const bmCountEl = document.getElementById('bookmarkCount');
+        if (bmCountEl) bmCountEl.textContent = state.bookmarks.size;
+
+        const filtered = [];
         for (let i = 0; i < all.length; i++) {
           const item = all[i];
           if (state.act === 'BOOKMARKS') {
@@ -1361,50 +1988,50 @@
           } else if (state.act !== 'ALL' && item.act !== state.act) {
             continue;
           }
-
           if (!matchesStatusFilter(item, state.status)) continue;
 
           const score = scoreSearchMatch(item, state.search);
-          if (score > 0) {
-            filtered.push({ item, score });
-          }
+          if (score > 0) filtered.push({ item, score });
         }
 
         if (state.search.trim()) {
           filtered.sort((a, b) => b.score - a.score);
         }
 
-        els.resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'section' : 'sections'}`;
+        els.resultCount.textContent = t.secCount(filtered.length);
 
         if (filtered.length === 0) {
           els.cardsGrid.innerHTML = `
-            <div class="empty-state" style="grid-column: 1 / -1;">
-              <h3>No matching sections found</h3>
-              <p>Try searching by section number (e.g. <strong>302</strong>, <strong>103</strong>, <strong>482</strong>, <strong>65B</strong>) or clear active filters.</p>
+            <div class="empty-state">
+              <h3>${escapeHtml(t.emptyTitle)}</h3>
+              <p>${escapeHtml(t.emptyDesc)}</p>
             </div>
           `;
           return;
         }
 
-        const html = filtered.map(({ item }) => {
-          const pair = getActFullPair(item.act);
-          const oldAct = getOldActName(item.act);
+        els.cardsGrid.innerHTML = filtered.map(({ item }) => {
+          const meta = getActMeta(item.act, state.lang);
+          const content = state.lang === 'hi' ? (item.hi && item.hi.h ? item.hi : item.en) : item.en;
           const isBookmarked = state.bookmarks.has(item.id);
           const savedNote = state.notes[item.id] || '';
-          const oldDisplay = item.oldSec.toLowerCase() === 'new' ? 'New Provision' : `${oldAct} ${item.oldSec}`;
-          const boxLabel = item.act === 'BNS' ? 'Punishment' : (item.act === 'BNSS' ? 'Key Procedural Rule' : 'Key Evidentiary Rule');
+          const oldDisplay = item.oldSec.toLowerCase() === 'new'
+            ? t.newProvision
+            : `${meta.oldShort} ${item.oldSec}`;
+          const bailLabel = t.bailMap[item.bail] || '';
+          const cogLabel = t.cogMap[item.cog] || '';
 
           return `
             <article class="law-card" data-id="${escapeHtml(item.id)}">
               <div class="card-top">
                 <div class="card-top-left">
                   <div class="act-pair-tag">
-                    <span>${pair.label}</span>
-                    ${item.isNew ? '<span class="custom-tag">NEW / KEY CHANGE</span>' : ''}
-                    ${item.isCustom ? '<span class="custom-tag">CUSTOM</span>' : ''}
+                    <span>${escapeHtml(meta.pair)}</span>
+                    ${item.isNew ? `<span class="tag-new">${escapeHtml(t.newBadge)}</span>` : ''}
+                    ${item.isCustom ? `<span class="tag-new">${escapeHtml(t.customBadge)}</span>` : ''}
                   </div>
                   <div class="section-pill">
-                    <span>${escapeHtml(item.act)} ${escapeHtml(item.newSec)}</span>
+                    <span>${escapeHtml(meta.newShort)} ${escapeHtml(item.newSec)}</span>
                     <span class="arrow">↔</span>
                     <span class="old-sec">${escapeHtml(oldDisplay)}</span>
                   </div>
@@ -1414,36 +2041,35 @@
                   class="bookmark-btn ${isBookmarked ? 'bookmarked' : ''}"
                   data-action="bookmark"
                   data-id="${escapeHtml(item.id)}"
-                  aria-label="${isBookmarked ? 'Remove bookmark' : 'Bookmark section'}"
-                  title="${isBookmarked ? 'Bookmarked' : 'Bookmark for quick courtroom access'}"
+                  aria-label="Bookmark"
                 >${isBookmarked ? '★' : '☆'}</button>
               </div>
 
-              <h2 class="section-heading">${escapeHtml(item.heading)}</h2>
+              <h2 class="section-heading">${escapeHtml(content.h)}</h2>
 
               <div class="punishment-box">
-                <span class="punishment-label">${boxLabel}</span>
-                ${escapeHtml(item.punishment)}
+                <span class="punishment-label">${escapeHtml(t.boxLabel[item.act])}</span>
+                ${escapeHtml(content.p)}
               </div>
 
               <div class="badges-wrap">
-                <span class="badge ${getBailableBadgeClass(item.bailable)}">${escapeHtml(item.bailable)}</span>
-                ${item.cognizable && item.cognizable !== 'N/A' ? `<span class="badge badge-slate">${escapeHtml(item.cognizable)}</span>` : ''}
-                ${item.triable && item.triable !== 'N/A' ? `<span class="badge badge-slate">⚖ ${escapeHtml(item.triable)}</span>` : ''}
+                ${bailLabel ? `<span class="badge ${getBailBadgeClass(item.bail)}">${escapeHtml(bailLabel)}</span>` : ''}
+                ${cogLabel ? `<span class="badge ${getCogBadgeClass(item.cog)}">${escapeHtml(cogLabel)}</span>` : ''}
+                ${content.t && content.t !== 'N/A' && content.t !== 'लागू नहीं' ? `<span class="badge badge-slate">⚖ ${escapeHtml(content.t)}</span>` : ''}
               </div>
 
-              ${item.note ? `
+              ${content.n ? `
                 <div class="courtroom-note">
-                  <strong>Courtroom Note:</strong> ${escapeHtml(item.note)}
+                  <strong>${escapeHtml(t.courtAlert)}</strong> ${escapeHtml(content.n)}
                 </div>
               ` : ''}
 
               <div class="card-actions">
                 <button type="button" class="card-btn" data-action="copy" data-id="${escapeHtml(item.id)}">
-                  📋 Copy Citation
+                  ${escapeHtml(t.copyBtn)}
                 </button>
                 <button type="button" class="card-btn ${savedNote ? 'has-note' : ''}" data-action="toggle-note" data-id="${escapeHtml(item.id)}">
-                  📝 ${savedNote ? 'My Note ✓' : 'My Note'}
+                  ${escapeHtml(savedNote ? t.noteSavedBtn : t.noteBtn)}
                 </button>
               </div>
 
@@ -1451,22 +2077,30 @@
                 <textarea
                   class="note-textarea"
                   data-note-id="${escapeHtml(item.id)}"
-                  placeholder="Add your courtroom citation, local High Court judgment, or case reminder..."
+                  placeholder="${escapeHtml(t.notePlaceholder)}"
                 >${escapeHtml(savedNote)}</textarea>
-                <div class="note-hint">
-                  <span>Auto-saved privately on this device</span>
-                </div>
+                <div class="note-hint">${escapeHtml(t.noteHint)}</div>
               </div>
             </article>
           `;
         }).join('');
-
-        els.cardsGrid.innerHTML = html;
       }
 
       /* ========================================================================
-         7. EVENT LISTENERS
+         9. EVENT LISTENERS
          ======================================================================== */
+      function switchLanguage(newLang) {
+        if (state.lang === newLang) return;
+        state.lang = newLang;
+        localStorage.setItem(STORAGE_KEYS.LANG, newLang);
+        applyLanguageUI();
+        render();
+        showToast(UI[newLang].toasts.langSwitched);
+      }
+
+      els.langBtnEn.addEventListener('click', () => switchLanguage('en'));
+      els.langBtnHi.addEventListener('click', () => switchLanguage('hi'));
+
       els.searchInput.addEventListener('input', (e) => {
         state.search = e.target.value;
         els.clearSearchBtn.classList.toggle('visible', state.search.length > 0);
@@ -1506,20 +2140,25 @@
         if (action === 'bookmark') {
           if (state.bookmarks.has(id)) {
             state.bookmarks.delete(id);
-            showToast('Removed from Bookmarks');
+            showToast(UI[state.lang].toasts.bmRem);
           } else {
             state.bookmarks.add(id);
-            showToast('Added to Bookmarks ★');
+            showToast(UI[state.lang].toasts.bmAdd);
           }
           safeWriteJSON(STORAGE_KEYS.BOOKMARKS, Array.from(state.bookmarks));
           render();
         } else if (action === 'copy') {
           const item = getAllSections().find(x => x.id === id);
           if (!item) return;
-          const pair = getActFullPair(item.act);
-          const citation = item.oldSec.toLowerCase() === 'new'
-            ? `Section ${item.newSec} ${pair.newFull} (New Provision) — ${item.heading}`
-            : `Section ${item.newSec} ${pair.newFull} (corresponding to Section ${item.oldSec} ${pair.oldFull})`;
+          const meta = getActMeta(item.act, state.lang);
+          const content = state.lang === 'hi' ? (item.hi && item.hi.h ? item.hi : item.en) : item.en;
+          const citation = state.lang === 'hi'
+            ? (item.oldSec.toLowerCase() === 'new'
+                ? `धारा ${item.newSec} ${meta.newFull} (नया प्रावधान) — ${content.h}`
+                : `धारा ${item.newSec} ${meta.newFull} (तत्स्थानी धारा ${item.oldSec} ${meta.oldFull}) — ${content.h}`)
+            : (item.oldSec.toLowerCase() === 'new'
+                ? `Section ${item.newSec} ${meta.newFull} (New Provision) — ${content.h}`
+                : `Section ${item.newSec} ${meta.newFull} (corresponding to Section ${item.oldSec} ${meta.oldFull}) — ${content.h}`);
           copyTextToClipboard(citation);
         } else if (action === 'toggle-note') {
           const drawer = document.getElementById(`note-drawer-${id}`);
@@ -1537,8 +2176,7 @@
         const ta = e.target.closest('.note-textarea');
         if (!ta) return;
         const id = ta.dataset.noteId;
-        const val = ta.value.trim();
-        if (val) {
+        if (ta.value.trim()) {
           state.notes[id] = ta.value;
         } else {
           delete state.notes[id];
@@ -1546,19 +2184,12 @@
         safeWriteJSON(STORAGE_KEYS.NOTES, state.notes);
       });
 
-      els.themeToggleBtn.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme');
-        applyTheme(current === 'dark' ? 'light' : 'dark');
-      });
-
-      // Modal open/close
+      // Modals
       els.openAddModalBtn.addEventListener('click', () => els.addModal.classList.add('open'));
       els.openBackupModalBtn.addEventListener('click', () => els.backupModal.classList.add('open'));
 
       document.querySelectorAll('[data-close]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.getElementById(btn.dataset.close).classList.remove('open');
-        });
+        btn.addEventListener('click', () => document.getElementById(btn.dataset.close).classList.remove('open'));
       });
 
       [els.addModal, els.backupModal].forEach(modal => {
@@ -1570,29 +2201,36 @@
       // Add Custom Section
       els.customSectionForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const newEntry = {
+        const hEn = document.getElementById('csHeadingEn').value.trim();
+        const hHi = document.getElementById('csHeadingHi').value.trim() || hEn;
+        const pEn = document.getElementById('csPunishmentEn').value.trim();
+        const pHi = document.getElementById('csPunishmentHi').value.trim() || pEn;
+        const triable = document.getElementById('csTriable').value.trim() || 'N/A';
+        const note = document.getElementById('csNote').value.trim();
+        const oldSec = document.getElementById('csOldSec').value.trim();
+
+        const entry = {
           id: 'custom-' + Date.now(),
           act: document.getElementById('csAct').value,
           newSec: document.getElementById('csNewSec').value.trim(),
-          oldSec: document.getElementById('csOldSec').value.trim(),
-          heading: document.getElementById('csHeading').value.trim(),
-          punishment: document.getElementById('csPunishment').value.trim(),
-          bailable: document.getElementById('csBailable').value,
-          cognizable: document.getElementById('csCognizable').value,
-          triable: document.getElementById('csTriable').value.trim() || 'N/A',
-          note: document.getElementById('csNote').value.trim(),
-          isNew: document.getElementById('csOldSec').value.trim().toLowerCase() === 'new',
-          isCustom: true
+          oldSec: oldSec,
+          bail: document.getElementById('csBail').value,
+          cog: document.getElementById('csCog').value,
+          isNew: oldSec.toLowerCase() === 'new',
+          isCustom: true,
+          en: { h: hEn, p: pEn, t: triable, n: note },
+          hi: { h: hHi, p: pHi, t: triable, n: note }
         };
-        state.customSections.unshift(newEntry);
+
+        state.customSections.unshift(entry);
         safeWriteJSON(STORAGE_KEYS.CUSTOM, state.customSections);
         els.customSectionForm.reset();
         els.addModal.classList.remove('open');
-        showToast('Custom section added!');
+        showToast(UI[state.lang].toasts.customAdd);
         render();
       });
 
-      // Export Backup JSON
+      // Export Backup
       els.exportJsonBtn.addEventListener('click', () => {
         const payload = {
           app: 'BNS-BNSS-BSA-Mapper-Adv-Manish-Shakdvipi',
@@ -1610,10 +2248,10 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('Backup exported successfully!');
+        showToast(UI[state.lang].toasts.exported);
       });
 
-      // Import Backup JSON
+      // Import Backup
       els.importJsonInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (!file) return;
@@ -1634,18 +2272,18 @@
               safeWriteJSON(STORAGE_KEYS.CUSTOM, state.customSections);
             }
             els.backupModal.classList.remove('open');
-            showToast('Backup restored successfully!');
+            showToast(UI[state.lang].toasts.imported);
             render();
           } catch (err) {
-            showToast('Invalid backup JSON file.');
+            showToast(UI[state.lang].toasts.badJson);
           }
         };
         reader.readAsText(file);
         e.target.value = '';
       });
 
-      // Initialize App
-      initTheme();
+      // Initialize
+      applyLanguageUI();
       render();
     })();
   </script>
