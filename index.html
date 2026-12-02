@@ -3,25 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta name="theme-color" content="#0b132b">
+  <meta name="theme-color" content="#0a1324">
   <meta name="description" content="Offline BNS, BNSS, BSA to IPC, CrPC, IEA Mapper by Advocate Manish Shakdvipi">
   <title>BNS · BNSS · BSA ↔ Old Law Mapper | By Advocate Manish Shakdvipi</title>
   <style>
     /* ==========================================================================
-       1. NAVY & GOLD JUDICIAL DESIGN TOKENS (ZERO EXTERNAL DEPENDENCIES)
+       1. NAVY & JUDICIAL GOLD DESIGN TOKENS (100% OFFLINE, ZERO CDN)
        ========================================================================== */
     :root {
-      --bg-body: #0b132b;
-      --bg-header: #0e1836;
-      --bg-card: #131e38;
-      --bg-card-hover: #182647;
-      --bg-input: #091024;
-      --bg-subtle: #1c2a4d;
-      --border: #253661;
-      --gold: #eab308;
-      --gold-bright: #facc15;
-      --gold-soft: rgba(234, 179, 8, 0.14);
-      --gold-border: rgba(234, 179, 8, 0.42);
+      --bg-body: #0a1324;
+      --bg-header: #0d182e;
+      --bg-card: #111f38;
+      --bg-card-hover: #162745;
+      --bg-input: #08101f;
+      --bg-subtle: #1a2c4d;
+      --border: #23375c;
+      --gold: #e2b94c;
+      --gold-bright: #f3d06b;
+      --gold-soft: rgba(226, 185, 76, 0.14);
+      --gold-border: rgba(226, 185, 76, 0.42);
       --text-main: #f8fafc;
       --text-sub: #cbd5e1;
       --text-muted: #94a3b8;
@@ -68,7 +68,7 @@
     }
 
     /* ==========================================================================
-       2. GLOBAL ERROR BANNER
+       2. GLOBAL RUNTIME ERROR BANNER
        ========================================================================== */
     .error-banner {
       display: none;
@@ -90,7 +90,7 @@
        3. HEADER
        ========================================================================== */
     .app-header {
-      background: linear-gradient(180deg, #101c3d 0%, #0b132b 100%);
+      background: linear-gradient(180deg, #101f3a 0%, #0a1324 100%);
       border-bottom: 1.5px solid var(--gold-border);
       padding: 15px 14px 13px;
     }
@@ -124,7 +124,7 @@
 
     .brand-text h1 {
       margin: 0;
-      font-size: 1.16rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: #ffffff;
       letter-spacing: 0.2px;
@@ -188,12 +188,12 @@
 
     .lang-btn.active {
       background: var(--gold);
-      color: #0b132b;
+      color: #0a1324;
     }
 
     .btn-gold {
       background: var(--gold);
-      color: #0b132b;
+      color: #0a1324;
       border: none;
       border-radius: 10px;
       padding: 8px 13px;
@@ -225,7 +225,7 @@
 
     .btn-outline:hover, .btn-outline:active {
       border-color: var(--gold-border);
-      background: #233560;
+      background: #21375e;
     }
 
     /* ==========================================================================
@@ -235,7 +235,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 19, 43, 0.97);
+      background: rgba(10, 19, 36, 0.97);
       border-bottom: 1px solid var(--border);
       padding: 11px 14px 9px;
     }
@@ -283,7 +283,6 @@
       font-size: 0.88rem;
     }
 
-    /* Hide native browser search clear button */
     input[type="search"]::-webkit-search-decoration,
     input[type="search"]::-webkit-search-cancel-button,
     input[type="search"]::-webkit-search-results-button,
@@ -322,7 +321,7 @@
       border-radius: 9px;
       border: none;
       background: var(--gold);
-      color: #0b132b;
+      color: #0a1324;
       font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
@@ -355,7 +354,7 @@
 
     .act-tab.active {
       background: var(--gold);
-      color: #0b132b;
+      color: #0a1324;
       border-color: var(--gold);
     }
 
@@ -387,7 +386,7 @@
     }
 
     /* ==========================================================================
-       5. RESULTS LIST & SECTION CARDS
+       5. RESULTS CONTAINER & SECTION CARDS
        ========================================================================== */
     .main-container {
       max-width: 1120px;
@@ -461,6 +460,18 @@
       font-size: 0.66rem;
     }
 
+    .chapter-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--blue-text);
+      background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
     .section-pill {
       display: inline-flex;
       flex-wrap: wrap;
@@ -508,14 +519,14 @@
 
     .section-heading {
       margin: 0;
-      font-size: 1.03rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: #ffffff;
       line-height: 1.38;
     }
 
     .punishment-box {
-      background: rgba(9, 16, 36, 0.7);
+      background: rgba(8, 16, 31, 0.72);
       border-left: 3px solid var(--gold);
       border-radius: 0 8px 8px 0;
       padding: 9px 11px;
@@ -590,12 +601,12 @@
     .card-link {
       border-color: var(--gold-border);
       color: var(--gold-bright);
-      background: rgba(234, 179, 8, 0.08);
+      background: rgba(226, 185, 76, 0.08);
     }
 
     .card-btn:hover, .card-link:hover, .card-link:active {
       border-color: var(--gold);
-      color: #0b132b;
+      color: #0a1324;
       background: var(--gold-bright);
     }
 
@@ -668,7 +679,7 @@
 
     .load-more-btn:hover, .load-more-btn:active {
       background: var(--gold);
-      color: #0b132b;
+      color: #0a1324;
     }
 
     .empty-state {
@@ -718,7 +729,7 @@
     }
 
     /* ==========================================================================
-       7. MODALS, TOAST & FOOTER
+       7. MODALS, DIAGNOSTICS, TOAST & FOOTER
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -820,8 +831,43 @@
 
     .backup-section p {
       margin: 0;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-sub);
+    }
+
+    .diag-summary {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green-text);
+    }
+
+    .diag-error {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--red-text);
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: none;
+    }
+
+    .diag-error.visible {
+      display: block;
+    }
+
+    .diag-box {
+      background: #060b18;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      max-height: 130px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      line-height: 1.45;
     }
 
     .file-label {
@@ -873,8 +919,20 @@
   </style>
 </head>
 <body>
-  <!-- Global Error Banner -->
+  <!-- Global Runtime Error Banner -->
   <div id="errorBanner" class="error-banner" role="alert"></div>
+
+  <!-- Separate Early Error Handler -->
+  <script>
+    window.onerror = function (msg, url, line) {
+      var b = document.getElementById("errorBanner");
+      if (b) {
+        b.textContent = "App Error: " + msg + (line ? " (Line " + line + ")" : "");
+        b.className = "error-banner visible";
+      }
+      return false;
+    };
+  </script>
 
   <!-- Header -->
   <header class="app-header">
@@ -950,13 +1008,13 @@
       </div>
 
       <div class="meta-bar">
-        <span id="resultCount">Initializing...</span>
+        <span id="resultCount">Ready</span>
       </div>
     </div>
   </section>
 
-  <!-- Main Results List -->
-  <main class="main-container" id="resultsList">
+  <!-- Main Results Container -->
+  <main class="main-container" id="resultsContainer">
     <div class="cards-grid" id="cardsGrid"></div>
     <div class="load-more-wrap" id="loadMoreWrap">
       <button type="button" class="load-more-btn" id="loadMoreBtn">Load More</button>
@@ -1041,12 +1099,16 @@
       </div>
 
       <div class="backup-section">
-        <p>Upload <strong>bns_bnss_bsa_sections.json</strong> or <strong>sections.json</strong> next to <strong>index.html</strong> in your GitHub repo for automatic sync, or import a JSON file directly below (cached offline in IndexedDB).</p>
+        <p><strong>External Bare Act Dataset (All 1,059 Sections)</strong></p>
+        <div id="datasetSummaryText" class="diag-summary">Active: 105 sections · External Cached: 0</div>
+        <div id="datasetErrorBox" class="diag-error" role="alert"></div>
+        <div id="syncDiagLog" class="diag-box">Checking repository JSON files...</div>
+        <button type="button" id="syncRepoNowBtn" class="btn-gold" style="justify-content:center;">↻ Sync Repo JSON Now</button>
         <label class="file-label">
-          <span>📂 Import External JSON Dataset (.json)</span>
-          <input type="file" id="importDatasetInput" accept=".json,application/json" style="display:none;">
+          <span>📂 Import Local JSON / JSONL (1 or multiple files)</span>
+          <input type="file" id="importDatasetInput" accept=".json,.jsonl,application/json,text/plain" multiple style="display:none;">
         </label>
-        <button type="button" id="clearExtDatasetBtn" class="btn-outline" style="justify-content:center;">Clear Cached External Dataset</button>
+        <button type="button" id="clearExtDatasetBtn" class="btn-outline" style="justify-content:center;">Clear Imported External Data</button>
       </div>
 
       <div class="backup-section">
@@ -1060,245 +1122,233 @@
     </div>
   </div>
 
-  <!-- Toast -->
+  <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- Separate Early Error Handler Script -->
-  <script>
-    window.onerror = function (msg, url, line) {
-      var b = document.getElementById('errorBanner');
-      if (b) {
-        b.textContent = 'App Error: ' + msg + (line ? ' (Line ' + line + ')' : '');
-        b.className = 'error-banner visible';
-      }
-      return false;
-    };
-  </script>
 
   <!-- Main Application Script -->
   <script>
     (function () {
-      'use strict';
+      "use strict";
 
       /* ========================================================================
          1. BILINGUAL UI STRINGS
          ======================================================================== */
       var UI = {
         en: {
-          title: 'BNS · BNSS · BSA ↔ Old Law Mapper',
-          advocate: 'By Advocate Manish Shakdvipi',
-          offline: '100% Offline Courtroom Ready',
-          synced: function (n) { return 'Offline + ' + n + ' External Sections Cached'; },
-          addBtn: '+ Add Section',
-          backupBtn: '⇅ Data & Backup',
-          goBtn: 'Go',
-          searchPlaceholder: 'Search 302, 115 ipc, 482 crpc, 65B, murder, हत्या, जमानत...',
-          tabs: { ALL: 'All Laws', BNS: 'BNS ↔ IPC', BNSS: 'BNSS ↔ CrPC', BSA: 'BSA ↔ IEA', BOOKMARKS: '★ Bookmarks' },
-          pills: { ALL: 'All', BAILABLE: 'Bailable', 'NON-BAILABLE': 'Non-Bailable', COGNIZABLE: 'Cognizable', 'NON-COGNIZABLE': 'Non-Cognizable' },
-          secCount: function (n) { return n + (n === 1 ? ' section' : ' sections'); },
-          loadMoreBtn: function (shown, total) { return 'Load More (' + (total - shown) + ' remaining)'; },
-          boxLabel: { BNS: 'Punishment', BNSS: 'Procedural Rule', BSA: 'Evidentiary Rule' },
-          newProvision: 'New Provision',
-          newBadge: 'NEW',
-          customBadge: 'CUSTOM',
-          extBadge: 'EXT JSON',
-          courtAlert: '⚖ Courtroom Alert:',
-          copyBtn: '📋 Copy Citation',
-          noteBtn: '📝 Case Note',
-          noteSavedBtn: '📝 Note Saved',
-          bareActBtn: '📖 Bare Act',
-          bareActHideBtn: '📖 Hide Text',
-          advNewBtn: 'AdvocateKhoj (New) ↗',
-          advOldBtn: 'AdvocateKhoj (Old) ↗',
-          kanoonBtn: 'Indian Kanoon ↗',
-          notePlaceholder: 'Add private courtroom note, citation, or case number (saved offline)...',
-          noteHint: 'Auto-saved offline on this device.',
-          emptyTitle: 'No matching sections in local list',
-          emptySub: 'Look up this section online in 1 tap or add it permanently to your offline list:',
-          addLocalBtn: '+ Add This Section Locally',
-          footer: 'BNS · BNSS · BSA ↔ Old Law Mapper — By Advocate Manish Shakdvipi. For quick courtroom reference; always verify with official Gazette Bare Acts.',
-          bailMap: { 'Bailable': 'Bailable', 'Non-Bailable': 'Non-Bailable', 'Procedural': 'Procedural', 'Evidentiary': 'Evidentiary' },
-          cogMap: { 'Cognizable': 'Cognizable', 'Non-Cognizable': 'Non-Cognizable', 'As per offence': 'As per offence', 'N/A': '' },
+          title: "BNS · BNSS · BSA ↔ Old Law Mapper",
+          advocate: "By Advocate Manish Shakdvipi",
+          offline: "100% Offline Courtroom Ready",
+          synced: function (total) { return total.toLocaleString() + " Sections Ready (Offline)"; },
+          addBtn: "+ Add Section",
+          backupBtn: "⇅ Data & Backup",
+          goBtn: "Go",
+          searchPlaceholder: "Search 302, 115 ipc, 482 crpc, 65B, murder, हत्या, जमानत...",
+          tabs: { ALL: "All Laws", BNS: "BNS ↔ IPC", BNSS: "BNSS ↔ CrPC", BSA: "BSA ↔ IEA", BOOKMARKS: "★ Bookmarks" },
+          pills: { ALL: "All", BAILABLE: "Bailable", "NON-BAILABLE": "Non-Bailable", COGNIZABLE: "Cognizable", "NON-COGNIZABLE": "Non-Cognizable" },
+          secCount: function (n) { return n + (n === 1 ? " section" : " sections"); },
+          loadMoreBtn: function (shown, total) { return "Load More (" + (total - shown) + " remaining)"; },
+          boxLabel: { BNS: "Punishment", BNSS: "Procedural Rule", BSA: "Evidentiary Rule" },
+          newProvision: "New Provision",
+          newBadge: "NEW",
+          customBadge: "CUSTOM",
+          extBadge: "BARE ACT JSON",
+          courtAlert: "⚖ Courtroom Alert:",
+          copyBtn: "📋 Copy Citation",
+          noteBtn: "📝 Case Note",
+          noteSavedBtn: "📝 Note Saved",
+          bareActBtn: "📖 Bare Act",
+          bareActHideBtn: "📖 Hide Text",
+          advNewBtn: "AdvocateKhoj ↗",
+          kanoonBtn: "Indian Kanoon ↗",
+          notePlaceholder: "Add private courtroom note, citation, or case number (saved offline)...",
+          noteHint: "Auto-saved offline on this device.",
+          emptyTitle: "No matching sections in local list",
+          emptySub: "Look up this section online in 1 tap or add it permanently to your offline list:",
+          addLocalBtn: "+ Add This Section Locally",
+          footer: "BNS · BNSS · BSA ↔ Old Law Mapper — By Advocate Manish Shakdvipi. For quick courtroom reference; always verify with official Gazette Bare Acts.",
+          bailMap: { "Bailable": "Bailable", "Non-Bailable": "Non-Bailable", "Procedural": "Procedural", "Evidentiary": "Evidentiary" },
+          cogMap: { "Cognizable": "Cognizable", "Non-Cognizable": "Non-Cognizable", "As per offence": "As per offence", "N/A": "" },
           toasts: {
-            bmAdd: 'Added to Bookmarks ★',
-            bmRem: 'Removed from Bookmarks',
-            copied: 'Citation copied to clipboard',
-            added: 'Custom section saved offline',
-            exported: 'Personal backup downloaded',
-            restored: 'Personal backup restored',
-            datasetImported: function (n) { return 'Imported ' + n + ' sections offline!'; },
-            datasetCleared: 'Cleared cached external dataset',
-            badJson: 'Invalid or empty JSON file'
+            bmAdd: "Added to Bookmarks ★",
+            bmRem: "Removed from Bookmarks",
+            copied: "Citation copied to clipboard",
+            added: "Custom section saved offline",
+            exported: "Personal backup downloaded",
+            restored: "Personal backup restored",
+            datasetCleared: "Cleared imported external dataset",
+            badJson: "Invalid or empty JSON file"
           }
         },
         hi: {
-          title: 'बीएनएस · बीएनएसएस · बीएसए ↔ पुराना कानून मैपर',
-          advocate: 'अधिवक्ता मनीष शाकद्वीपी द्वारा',
-          offline: '100% ऑफलाइन न्यायालय उपयोग हेतु',
-          synced: function (n) { return 'ऑफलाइन + ' + n + ' बाहरी धाराएँ कैश की गईं'; },
-          addBtn: '+ नई धारा जोड़ें',
-          backupBtn: '⇅ डेटा व बैकअप',
-          goBtn: 'खोजें',
-          searchPlaceholder: 'खोजें: 302, 115 ipc, 482 crpc, 65B, हत्या, जमानत...',
-          tabs: { ALL: 'सभी कानून', BNS: 'बीएनएस ↔ आईपीसी', BNSS: 'बीएनएसएस ↔ सीआरपीसी', BSA: 'बीएसए ↔ साक्ष्य अधि.', BOOKMARKS: '★ बुकमार्क' },
-          pills: { ALL: 'सभी', BAILABLE: 'जमानती', 'NON-BAILABLE': 'गैर-जमानती', COGNIZABLE: 'संज्ञेय', 'NON-COGNIZABLE': 'असंज्ञेय' },
-          secCount: function (n) { return n + ' धाराएँ'; },
-          loadMoreBtn: function (shown, total) { return 'और देखें (' + (total - shown) + ' शेष)'; },
-          boxLabel: { BNS: 'दंड / सज़ा', BNSS: 'प्रक्रियात्मक नियम', BSA: 'साक्ष्य नियम' },
-          newProvision: 'नया प्रावधान',
-          newBadge: 'नया',
-          customBadge: 'कस्टम',
-          extBadge: 'बाहरी JSON',
-          courtAlert: '⚖ न्यायालय नोट:',
-          copyBtn: '📋 उद्धरण कॉपी करें',
-          noteBtn: '📝 केस नोट',
-          noteSavedBtn: '📝 नोट सहेजा गया',
-          bareActBtn: '📖 मूल धारा',
-          bareActHideBtn: '📖 छिपाएँ',
-          advNewBtn: 'AdvocateKhoj (नया) ↗',
-          advOldBtn: 'AdvocateKhoj (पुराना) ↗',
-          kanoonBtn: 'Indian Kanoon ↗',
-          notePlaceholder: 'अपना केस नोट या न्यायिक दृष्टांत लिखें (ऑफलाइन सहेजा जाएगा)...',
-          noteHint: 'इस डिवाइस पर स्वतः ऑफलाइन सहेजा जाता है।',
-          emptyTitle: 'स्थानीय सूची में कोई धारा नहीं मिली',
-          emptySub: '1 टैप में ऑनलाइन खोजें या इसे अपनी ऑफलाइन सूची में जोड़ें:',
-          addLocalBtn: '+ इस धारा को स्थानीय रूप से जोड़ें',
-          footer: 'बीएनएस · बीएनएसएस · बीएसए ↔ पुराना कानून मैपर — अधिवक्ता मनीष शाकद्वीपी द्वारा। त्वरित संदर्भ हेतु; आधिकारिक राजपत्र से मिलान अवश्य करें।',
-          bailMap: { 'Bailable': 'जमानती', 'Non-Bailable': 'गैर-जमानती', 'Procedural': 'प्रक्रियात्मक', 'Evidentiary': 'साक्ष्य संबंधी' },
-          cogMap: { 'Cognizable': 'संज्ञेय', 'Non-Cognizable': 'असंज्ञेय', 'As per offence': 'अपराध के अनुसार', 'N/A': '' },
+          title: "बीएनएस · बीएनएसएस · बीएसए ↔ पुराना कानून मैपर",
+          advocate: "अधिवक्ता मनीष शाकद्वीपी द्वारा",
+          offline: "100% ऑफलाइन न्यायालय उपयोग हेतु",
+          synced: function (total) { return total.toLocaleString() + " धाराएँ तैयार (ऑफलाइन)"; },
+          addBtn: "+ नई धारा जोड़ें",
+          backupBtn: "⇅ डेटा व बैकअप",
+          goBtn: "खोजें",
+          searchPlaceholder: "खोजें: 302, 115 ipc, 482 crpc, 65B, हत्या, जमानत...",
+          tabs: { ALL: "सभी कानून", BNS: "बीएनएस ↔ आईपीसी", BNSS: "बीएनएसएस ↔ सीआरपीसी", BSA: "बीएसए ↔ साक्ष्य अधि.", BOOKMARKS: "★ बुकमार्क" },
+          pills: { ALL: "सभी", BAILABLE: "जमानती", "NON-BAILABLE": "गैर-जमानती", COGNIZABLE: "संज्ञेय", "NON-COGNIZABLE": "असंज्ञेय" },
+          secCount: function (n) { return n + " धाराएँ"; },
+          loadMoreBtn: function (shown, total) { return "और देखें (" + (total - shown) + " शेष)"; },
+          boxLabel: { BNS: "दंड / सज़ा", BNSS: "प्रक्रियात्मक नियम", BSA: "साक्ष्य नियम" },
+          newProvision: "नया प्रावधान",
+          newBadge: "नया",
+          customBadge: "कस्टम",
+          extBadge: "मूल अधिनियम JSON",
+          courtAlert: "⚖ न्यायालय नोट:",
+          copyBtn: "📋 उद्धरण कॉपी करें",
+          noteBtn: "📝 केस नोट",
+          noteSavedBtn: "📝 नोट सहेजा गया",
+          bareActBtn: "📖 मूल धारा",
+          bareActHideBtn: "📖 छिपाएँ",
+          advNewBtn: "AdvocateKhoj ↗",
+          kanoonBtn: "Indian Kanoon ↗",
+          notePlaceholder: "अपना केस नोट या न्यायिक दृष्टांत लिखें (ऑफलाइन सहेजा जाएगा)...",
+          noteHint: "इस डिवाइस पर स्वतः ऑफलाइन सहेजा जाता है।",
+          emptyTitle: "स्थानीय सूची में कोई धारा नहीं मिली",
+          emptySub: "1 टैप में ऑनलाइन खोजें या इसे अपनी ऑफलाइन सूची में जोड़ें:",
+          addLocalBtn: "+ इस धारा को स्थानीय रूप से जोड़ें",
+          footer: "बीएनएस · बीएनएसएस · बीएसए ↔ पुराना कानून मैपर — अधिवक्ता मनीष शाकद्वीपी द्वारा। त्वरित संदर्भ हेतु; आधिकारिक राजपत्र से मिलान अवश्य करें।",
+          bailMap: { "Bailable": "जमानती", "Non-Bailable": "गैर-जमानती", "Procedural": "प्रक्रियात्मक", "Evidentiary": "साक्ष्य संबंधी" },
+          cogMap: { "Cognizable": "संज्ञेय", "Non-Cognizable": "असंज्ञेय", "As per offence": "अपराध के अनुसार", "N/A": "" },
           toasts: {
-            bmAdd: 'बुकमार्क में जोड़ा गया ★',
-            bmRem: 'बुकमार्क से हटाया गया',
-            copied: 'उद्धरण कॉपी किया गया',
-            added: 'नई धारा ऑफलाइन सहेजी गई',
-            exported: 'बैकअप डाउनलोड किया गया',
-            restored: 'बैकअप पुनः लोड किया गया',
-            datasetImported: function (n) { return n + ' धाराएँ ऑफलाइन आयात की गईं!'; },
-            datasetCleared: 'कैश किया गया बाहरी डेटा हटाया गया',
-            badJson: 'अमान्य या खाली JSON फ़ाइल'
+            bmAdd: "बुकमार्क में जोड़ा गया ★",
+            bmRem: "बुकमार्क से हटाया गया",
+            copied: "उद्धरण कॉपी किया गया",
+            added: "नई धारा ऑफलाइन सहेजी गई",
+            exported: "बैकअप डाउनलोड किया गया",
+            restored: "बैकअप पुनः लोड किया गया",
+            datasetCleared: "आयातित बाहरी डेटा हटाया गया",
+            badJson: "अमान्य या खाली JSON फ़ाइल"
           }
         }
       };
 
       /* ========================================================================
-         2. COMPACT VERIFIED BILINGUAL DATASET (101 CORE COURTROOM SECTIONS)
-            Format: [id, law, newSec, oldSec, titleEn, titleHi, punEn, punHi,
-                     bail, cog, courtEn, courtHi, alertEn, alertHi]
+         2. BUILT-IN VERIFIED BILINGUAL COURTROOM DATASET (105 CORE SECTIONS)
+            Format: [id, act, newSec, oldSec, headingEn, headingHi, punEn, punHi,
+                     bailable, cognizable, triableEn, triableHi, alertEn, alertHi]
          ======================================================================== */
       var RAW_SECTIONS = [
-        // --- BNS <-> IPC (57 Sections) ---
-        ['bns-3-5','BNS','3(5)','34','Acts done by several persons in furtherance of common intention','सामान्य आशय को अग्रसर करने में कई व्यक्तियों द्वारा किए गए कार्य','Each person is liable for the act as if done by him alone.','प्रत्येक व्यक्ति उसी प्रकार दायी है मानो वह कार्य अकेले उसी ने किया हो।','Procedural','N/A','Same as main offence','मूल अपराध के अनुसार','',''],
-        ['bns-49','BNS','49','109','Punishment of abetment if the act abetted is committed','दुष्प्रेरण का दंड यदि दुष्प्रेरित कार्य परिणामस्वरूप किया जाए','Punished with the punishment provided for the offence.','उस अपराध के लिए उपबंधित दंड से दंडित किया जाएगा।','Procedural','As per offence','Court trying offence','अपराध का विचारण न्यायालय','',''],
-        ['bns-55','BNS','55','115','Abetment of offence punishable with death or imprisonment for life','मृत्यु या आजीवन कारावास से दंडनीय अपराध का दुष्प्रेरण','If offence not committed: up to 7 years & fine; if hurt caused: up to 14 years & fine.','अपराध न होने पर 7 वर्ष तक व जुर्माना; उपहति होने पर 14 वर्ष तक व जुर्माना।','Non-Bailable','As per offence','Court trying offence','अपराध का विचारण न्यायालय','',''],
-        ['bns-61-2','BNS','61(2)','120B','Punishment of criminal conspiracy','आपराधिक षड्यंत्र का दंड','Same as abetment for serious offences; otherwise up to 6 months, or fine, or both.','गंभीर अपराध हेतु दुष्प्रेरण समान; अन्यथा 6 माह तक कारावास या जुर्माना।','Non-Bailable','Cognizable','Court trying main offence','मुख्य अपराध का न्यायालय','',''],
-        ['bns-62','BNS','62','511','Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment','आजीवन कारावास या अन्य कारावास से दंडनीय अपराध करने के प्रयत्न के लिए दंड','Up to one-half of the longest term of imprisonment provided for the offence, or fine, or both.','अपराध के अधिकतम कारावास का आधा भाग तक, या जुर्माना, या दोनों।','Non-Bailable','As per offence','Court trying offence','अपराध का विचारण न्यायालय','',''],
-        ['bns-64','BNS','64','376','Punishment for rape','बलात्संग के लिए दंड','Rigorous imprisonment not less than 10 years, up to life imprisonment, and fine.','कम से कम 10 वर्ष का कठोर कारावास, आजीवन कारावास तक, और जुर्माना।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','',''],
-        ['bns-69','BNS','69','New','Sexual intercourse by employing deceitful means, etc.','कपटपूर्ण साधनों आदि का प्रयोग कर मैथुन','Imprisonment up to 10 years and fine (false promise of marriage without intention to fulfil).','10 वर्ष तक का कारावास और जुर्माना (विवाह का झूठा वादा)।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','New independent offence introduced in BNS 2023.','बीएनएस 2023 में जोड़ा गया नया स्वतंत्र अपराध।'],
-        ['bns-70-1','BNS','70(1)','376D','Gang rape','सामूहिक बलात्संग','Rigorous imprisonment not less than 20 years, up to remainder of natural life, and fine.','कम से कम 20 वर्ष कठोर कारावास, शेष प्राकृत जीवन तक, और जुर्माना।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','',''],
-        ['bns-74','BNS','74','354','Assault or criminal force to woman with intent to outrage her modesty','स्त्री की लज्जा भंग करने के आशय से उस पर हमला या आपराधिक बल','Imprisonment 1 to 5 years and fine.','1 से 5 वर्ष का कारावास और जुर्माना।','Non-Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-75','BNS','75','354A','Sexual harassment and punishment for sexual harassment','लैंगिक उत्पीड़न और उसके लिए दंड','Rigorous imprisonment up to 3 years, or fine, or both.','3 वर्ष तक का कठोर कारावास या जुर्माना या दोनों।','Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-78','BNS','78','354D','Stalking','पीछा करना','First conviction: up to 3 years & fine (Bailable); second: up to 5 years & fine (Non-Bailable).','प्रथम दोषसिद्धि: 3 वर्ष तक व जुर्माना (जमानती); द्वितीय: 5 वर्ष तक (गैर-जमानती)।','Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-79','BNS','79','509','Word, gesture or act intended to insult the modesty of a woman','शब्द, अंगविक्षेप या कार्य जो किसी स्त्री की लज्जा का अनादर करने के लिए आशयित है','Simple imprisonment up to 3 years and fine.','3 वर्ष तक का सादा कारावास और जुर्माना।','Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-80','BNS','80','304B','Dowry death','दहेज मृत्यु','Imprisonment not less than 7 years, up to imprisonment for life.','कम से कम 7 वर्ष का कारावास, जो आजीवन कारावास तक हो सकेगा।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','',''],
-        ['bns-85','BNS','85','498A','Husband or relative of husband of a woman subjecting her to cruelty','किसी स्त्री के पति या पति के नातेदार द्वारा उसके प्रति क्रूरता करना','Imprisonment up to 3 years and fine.','3 वर्ष तक का कारावास और जुर्माना।','Non-Bailable','Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','Cruelty is defined separately in BNS Section 86.','क्रूरता की परिभाषा बीएनएस धारा 86 में अलग से दी गई है।'],
-        ['bns-103-1','BNS','103(1)','302','Punishment for murder','हत्या के लिए दंड','Death, or imprisonment for life, and fine.','मृत्युदंड या आजीवन कारावास, और जुर्माना।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','BNS 103(2) specifically penalizes mob lynching by 5 or more persons.','बीएनएस 103(2) में 5 या अधिक व्यक्तियों द्वारा मॉब लिंचिंग का विशेष प्रावधान है।'],
-        ['bns-105','BNS','105','304','Punishment for culpable homicide not amounting to murder','हत्या की कोटि में न आने वाले आपराधिक मानव वध के लिए दंड','Part I: Life or 5-10 years & fine; Part II: up to 10 years & fine.','भाग I: आजीवन या 5-10 वर्ष व जुर्माना; भाग II: 10 वर्ष तक व जुर्माना।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','',''],
-        ['bns-106-1','BNS','106(1)','304A','Causing death by negligence','उपेक्षा द्वारा मृत्यु कारित करना','Up to 5 years & fine (Registered Medical Practitioner: up to 2 years & fine).','5 वर्ष तक कारावास व जुर्माना (पंजीकृत चिकित्सक हेतु 2 वर्ष तक व जुर्माना)।','Bailable','Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','BNS 106(2) hit-and-run provision notification kept on hold.','बीएनएस 106(2) हिट-एंड-रन प्रावधान की अधिसूचना स्थगित है।'],
-        ['bns-108','BNS','108','306','Abetment of suicide','आत्महत्या का दुष्प्रेरण','Imprisonment up to 10 years and fine.','10 वर्ष तक का कारावास और जुर्माना।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','',''],
-        ['bns-109','BNS','109','307','Attempt to murder','हत्या करने का प्रयत्न','Up to 10 years & fine; if hurt is caused, up to imprisonment for life.','10 वर्ष तक कारावास व जुर्माना; यदि उपहति हो तो आजीवन कारावास तक।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','',''],
-        ['bns-111','BNS','111','New','Organised crime','संगठित अपराध','If death results: Death or life & min Rs 10L fine; otherwise 5 years to life & min Rs 5L fine.','मृत्यु पर मृत्युदंड या आजीवन व न्यून. ₹10 लाख जुर्माना; अन्यथा 5 वर्ष से आजीवन।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','',''],
-        ['bns-112','BNS','112','New','Petty organised crime','छोटा संगठित अपराध','Imprisonment 1 to 7 years and fine (snatching, pickpocketing, paper leak by gang).','1 से 7 वर्ष का कारावास व जुर्माना (गिरोह द्वारा छीना-झपटी, जेबकतरी, पेपर लीक)।','Non-Bailable','Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','',''],
-        ['bns-113','BNS','113','New','Terrorist act','आतंकवादी कृत्य','If death results: Death or life & fine; otherwise 5 years to life & fine.','मृत्यु पर मृत्युदंड या आजीवन कारावास; अन्यथा 5 वर्ष से आजीवन कारावास व जुर्माना।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','',''],
-        ['bns-115-2','BNS','115(2)','323','Punishment for voluntarily causing hurt','स्वेच्छया उपहति कारित करने के लिए दंड','Imprisonment up to 1 year, or fine up to Rs 10,000, or both.','1 वर्ष तक का कारावास या ₹10,000 तक जुर्माना या दोनों।','Bailable','Non-Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-117-2','BNS','117(2)','325','Punishment for voluntarily causing grievous hurt','स्वेच्छया घोर उपहति कारित करने के लिए दंड','Imprisonment up to 7 years and fine.','7 वर्ष तक का कारावास और जुर्माना।','Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-118-1','BNS','118(1)','324','Voluntarily causing hurt by dangerous weapons or means','खतरनाक आयुधों या साधनों द्वारा स्वेच्छया उपहति कारित करना','Imprisonment up to 3 years, or fine up to Rs 20,000, or both.','3 वर्ष तक का कारावास या ₹20,000 तक जुर्माना या दोनों।','Non-Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-118-2','BNS','118(2)','326','Voluntarily causing grievous hurt by dangerous weapons or means','खतरनाक आयुधों या साधनों द्वारा स्वेच्छया घोर उपहति','Imprisonment for life, or 1 to 10 years, and fine.','आजीवन कारावास या 1 से 10 वर्ष का कारावास और जुर्माना।','Non-Bailable','Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','',''],
-        ['bns-124-1','BNS','124(1)','326A','Voluntarily causing grievous hurt by use of acid, etc.','अम्ल आदि के प्रयोग द्वारा स्वेच्छया घोर उपहति','Imprisonment not less than 10 years, up to life, and fine for medical expenses.','कम से कम 10 वर्ष से आजीवन कारावास और चिकित्सा व्यय हेतु जुर्माना।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','',''],
-        ['bns-126-2','BNS','126(2)','341','Punishment for wrongful restraint','सदोष अवरोध के लिए दंड','Simple imprisonment up to 1 month, or fine up to Rs 5,000, or both.','1 माह तक का सादा कारावास या ₹5,000 तक जुर्माना या दोनों।','Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-127-2','BNS','127(2)','342','Punishment for wrongful confinement','सदोष परिरोध के लिए दंड','Imprisonment up to 1 year, or fine up to Rs 5,000, or both.','1 वर्ष तक का कारावास या ₹5,000 तक जुर्माना या दोनों।','Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-132','BNS','132','353','Assault or criminal force to deter public servant from discharge of his duty','लोक सेवक को अपने कर्तव्य के निर्वहन से भयभीत करने के लिए हमला','Imprisonment up to 2 years, or fine, or both.','2 वर्ष तक का कारावास या जुर्माना या दोनों।','Non-Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-137-2','BNS','137(2)','363','Punishment for kidnapping','व्यपहरण के लिए दंड','Imprisonment up to 7 years and fine.','7 वर्ष तक का कारावास और जुर्माना।','Bailable','Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','',''],
-        ['bns-140-1','BNS','140(1)','364','Kidnapping or abducting in order to murder','हत्या करने के लिए व्यपहरण या अपहरण','Imprisonment for life, or rigorous imprisonment up to 10 years, and fine.','आजीवन कारावास या 10 वर्ष तक कठोर कारावास और जुर्माना।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','',''],
-        ['bns-140-2','BNS','140(2)','364A','Kidnapping for ransom, etc.','फिरौती आदि के लिए व्यपहरण','Death, or imprisonment for life, and fine.','मृत्युदंड या आजीवन कारावास और जुर्माना।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','',''],
-        ['bns-147','BNS','147','121','Waging, or attempting to wage war, or abetting waging of war, against the Government of India','भारत सरकार के विरुद्ध युद्ध करना या करने का प्रयत्न करना','Death, or imprisonment for life, and fine.','मृत्युदंड या आजीवन कारावास और जुर्माना।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','',''],
-        ['bns-152','BNS','152','124A','Act endangering sovereignty, unity and integrity of India','भारत की संप्रभुता, एकता और अखंडता को खतरे में डालने वाला कार्य','Imprisonment for life, or up to 7 years, and fine.','आजीवन कारावास या 7 वर्ष तक का कारावास और जुर्माना।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','Replaces old IPC 124A (Sedition) with redefined sovereignty offence.','पुराने आईपीसी 124A (राजद्रोह) के स्थान पर नया प्रावधान।'],
-        ['bns-189','BNS','189','141','Unlawful assembly','विधिविरुद्ध जमाव','Assembly of 5 or more persons with common unlawful object; member punishable up to 6 months (189(2)).','5 या अधिक व्यक्तियों का विधिविरुद्ध जमाव; सदस्य को 6 माह तक दंड (धारा 189(2))।','Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-191-2','BNS','191(2)','147','Punishment for rioting','बलवा करने के लिए दंड','Imprisonment up to 2 years, or fine, or both.','2 वर्ष तक का कारावास या जुर्माना या दोनों।','Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-196','BNS','196','153A','Promoting enmity between different groups on grounds of religion, race, etc.','धर्म, मूलवंश आदि के आधार पर विभिन्न समूहों के बीच शत्रुता का संप्रवर्तन','Imprisonment up to 3 years, or fine, or both (up to 5 years at place of worship).','3 वर्ष तक कारावास या जुर्माना या दोनों (पूजा स्थल पर 5 वर्ष तक)।','Non-Bailable','Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','',''],
-        ['bns-221','BNS','221','186','Obstructing public servant in discharge of public functions','लोक सेवक के लोक कृत्यों के निर्वहन में बाधा डालना','Imprisonment up to 3 months, or fine up to Rs 2,500, or both.','3 माह तक का कारावास या ₹2,500 तक जुर्माना या दोनों।','Bailable','Non-Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-223','BNS','223','188','Disobedience to order duly promulgated by public servant','लोक सेवक द्वारा सम्यक् रूप से प्रख्यापित आदेश की अवज्ञा','Simple imprisonment up to 6 months or fine up to Rs 2,500 (1 year / Rs 5,000 if danger to life).','6 माह तक सादा कारावास या ₹2,500 जुर्माना (जीवन संकट पर 1 वर्ष / ₹5,000)।','Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-238','BNS','238','201','Causing disappearance of evidence of offence, or giving false information','अपराध के साक्ष्य का विलोपन या मिथ्या इत्तिला देना','Up to 7 years (capital), 3 years (life/10 yr), or 1/4th of longest term.','मृत्युदंड अपराध में 7 वर्ष तक, आजीवन में 3 वर्ष तक, अन्य में अधिकतम दंड का चौथाई।','Bailable','Cognizable','Court trying main offence','मुख्य अपराध का न्यायालय','',''],
-        ['bns-281','BNS','281','279','Rash driving or riding on a public way','लोक मार्ग पर उतावलेपन से वाहन चलाना या हांकना','Imprisonment up to 6 months, or fine up to Rs 1,000, or both.','6 माह तक का कारावास या ₹1,000 तक जुर्माना या दोनों।','Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-298','BNS','298','295','Injuring or defiling place of worship with intent to insult religion','किसी वर्ग के धर्म का अपमान करने के आशय से उपासना स्थान को क्षति या अपवित्र करना','Imprisonment up to 2 years, or fine, or both.','2 वर्ष तक का कारावास या जुर्माना या दोनों।','Non-Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-299','BNS','299','295A','Deliberate and malicious acts intended to outrage religious feelings','किसी वर्ग की धार्मिक भावनाओं को आहत करने के आशय से विद्वेषपूर्ण कार्य','Imprisonment up to 3 years, or fine, or both.','3 वर्ष तक का कारावास या जुर्माना या दोनों।','Non-Bailable','Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','',''],
-        ['bns-303-2','BNS','303(2)','379','Punishment for theft','चोरी के लिए दंड','Up to 3 years, or fine, or both (Community service if value < Rs 5,000 & returned on first conviction).','3 वर्ष तक कारावास या जुर्माना (₹5,000 से कम व वापसी पर सामुदायिक सेवा)।','Non-Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-304','BNS','304','New','Snatching','झपटमारी (छीना-झपटी)','Imprisonment up to 3 years and fine.','3 वर्ष तक का कारावास और जुर्माना।','Non-Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','New dedicated offence for chain/mobile snatching.','चेन/मोबाइल झपटमारी के लिए नया स्वतंत्र प्रावधान।'],
-        ['bns-305','BNS','305','380','Theft in a dwelling house, or means of transportation or place of worship','निवास गृह, परिवहन साधन या पूजा स्थल में चोरी','Imprisonment up to 7 years and fine.','7 वर्ष तक का कारावास और जुर्माना।','Non-Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-308-2','BNS','308(2)','384','Punishment for extortion','उद्यापन के लिए दंड','Imprisonment up to 7 years, or fine, or both.','7 वर्ष तक का कारावास या जुर्माना या दोनों।','Non-Bailable','Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','',''],
-        ['bns-309-4','BNS','309(4)','392','Punishment for robbery','लूट के लिए दंड','Rigorous imprisonment up to 10 years & fine (up to 14 years on highway at night).','10 वर्ष तक कठोर कारावास व जुर्माना (राजमार्ग पर रात्रि में 14 वर्ष तक)।','Non-Bailable','Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','',''],
-        ['bns-310-2','BNS','310(2)','395','Punishment for dacoity','डकैती के लिए दंड','Imprisonment for life, or rigorous imprisonment up to 10 years, and fine.','आजीवन कारावास या 10 वर्ष तक का कठोर कारावास और जुर्माना।','Non-Bailable','Cognizable','Court of Session','सत्र न्यायालय','',''],
-        ['bns-316-2','BNS','316(2)','406','Punishment for criminal breach of trust','आपराधिक न्यासभंग के लिए दंड','Imprisonment up to 5 years, or fine, or both.','5 वर्ष तक का कारावास या जुर्माना या दोनों।','Non-Bailable','Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','',''],
-        ['bns-318-4','BNS','318(4)','420','Cheating and dishonestly inducing delivery of property','छल करना और संपत्ति परिदत्त करने के लिए बेईमानी से उत्प्रेरित करना','Imprisonment up to 7 years and fine.','7 वर्ष तक का कारावास और जुर्माना।','Non-Bailable','Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','',''],
-        ['bns-324-2','BNS','324(2)','426','Punishment for mischief','रिष्टि के लिए दंड','Imprisonment up to 6 months, or fine, or both.','6 माह तक का कारावास या जुर्माना या दोनों।','Bailable','Non-Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-329-3','BNS','329(3)','447','Punishment for criminal trespass','आपराधिक अतिचार के लिए दंड','Imprisonment up to 3 months, or fine up to Rs 5,000, or both.','3 माह तक का कारावास या ₹5,000 तक जुर्माना या दोनों।','Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-331','BNS','331','453','Punishment for lurking house-trespass or house-breaking','प्रच्छन्न गृह-अतिचार या गृह-भेदन के लिए दंड','Up to 2 years & fine (331(1)); by night up to 3 years & fine (331(2)).','2 वर्ष तक व जुर्माना (331(1)); रात्रि में 3 वर्ष तक व जुर्माना (331(2))।','Non-Bailable','Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-336-2','BNS','336(2)','465','Punishment for forgery','कूटरचना के लिए दंड','Imprisonment up to 2 years, or fine, or both.','2 वर्ष तक का कारावास या जुर्माना या दोनों।','Bailable','Non-Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','',''],
-        ['bns-338','BNS','338','467','Forgery of valuable security, will, etc.','मूल्यवान प्रतिभूति, विल आदि की कूटरचना','Imprisonment for life, or up to 10 years, and fine.','आजीवन कारावास या 10 वर्ष तक का कारावास और जुर्माना।','Non-Bailable','Non-Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','',''],
-        ['bns-340-2','BNS','340(2)','471','Using as genuine a forged document or electronic record','कूटरचित दस्तावेज़ या इलेक्ट्रॉनिक अभिलेख को असली के रूप में उपयोग में लाना','Same punishment as if he had forged such document.','उसी दंड से दंडनीय मानो उसने वह कूटरचना की हो।','Bailable','Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','',''],
-        ['bns-351-2','BNS','351(2)','506','Punishment for criminal intimidation','आपराधिक अभित्रास के लिए दंड','Up to 2 years, or fine, or both (351(3): threat of death/grievous hurt up to 7 years).','2 वर्ष तक कारावास या जुर्माना (351(3): मृत्यु/घोर उपहति की धमकी पर 7 वर्ष तक)।','Bailable','Non-Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-352','BNS','352','504','Intentional insult with intent to provoke breach of peace','लोक शांति भंग कराने के आशय से साशय अपमान','Imprisonment up to 2 years, or fine, or both.','2 वर्ष तक का कारावास या जुर्माना या दोनों।','Bailable','Non-Cognizable','Any Magistrate','कोई भी मजिस्ट्रेट','',''],
-        ['bns-356-2','BNS','356(2)','500','Punishment for defamation','मानहानि के लिए दंड','Simple imprisonment up to 2 years, or fine, or both, or community service.','2 वर्ष तक का सादा कारावास या जुर्माना या दोनों, या सामुदायिक सेवा।','Bailable','Non-Cognizable','Magistrate of First Class','प्रथम वर्ग मजिस्ट्रेट','',''],
+        // --- BNS <-> IPC ---
+        ["bns-3-5","BNS","3(5)","34","Acts done by several persons in furtherance of common intention","सामान्य आशय को अग्रसर करने में कई व्यक्तियों द्वारा किए गए कार्य","Each person is liable for the act as if done by him alone.","प्रत्येक व्यक्ति उसी प्रकार दायी है मानो वह कार्य अकेले उसी ने किया हो।","Procedural","N/A","Same as main offence","मूल अपराध के अनुसार","",""],
+        ["bns-49","BNS","49","109","Punishment of abetment if the act abetted is committed","दुष्प्रेरण का दंड यदि दुष्प्रेरित कार्य परिणामस्वरूप किया जाए","Punished with the punishment provided for the offence.","उस अपराध के लिए उपबंधित दंड से दंडित किया जाएगा।","Procedural","As per offence","Court trying offence","अपराध का विचारण न्यायालय","",""],
+        ["bns-55","BNS","55","115","Abetment of offence punishable with death or imprisonment for life","मृत्यु या आजीवन कारावास से दंडनीय अपराध का दुष्प्रेरण","If offence not committed: up to 7 years & fine; if hurt caused: up to 14 years & fine.","अपराध न होने पर 7 वर्ष तक व जुर्माना; उपहति होने पर 14 वर्ष तक व जुर्माना।","Non-Bailable","As per offence","Court trying offence","अपराध का विचारण न्यायालय","",""],
+        ["bns-61-2","BNS","61(2)","120B","Punishment of criminal conspiracy","आपराधिक षड्यंत्र का दंड","Same as abetment for serious offences; otherwise up to 6 months, or fine, or both.","गंभीर अपराध हेतु दुष्प्रेरण समान; अन्यथा 6 माह तक कारावास या जुर्माना।","Non-Bailable","Cognizable","Court trying main offence","मुख्य अपराध का न्यायालय","",""],
+        ["bns-62","BNS","62","511","Punishment for attempting to commit offences punishable with imprisonment for life or other imprisonment","आजीवन कारावास या अन्य कारावास से दंडनीय अपराध करने के प्रयत्न के लिए दंड","Up to one-half of the longest term of imprisonment provided for the offence, or fine, or both.","अपराध के अधिकतम कारावास का आधा भाग तक, या जुर्माना, या दोनों।","Non-Bailable","As per offence","Court trying offence","अपराध का विचारण न्यायालय","",""],
+        ["bns-64","BNS","64","376","Punishment for rape","बलात्संग के लिए दंड","Rigorous imprisonment not less than 10 years, up to life imprisonment, and fine.","कम से कम 10 वर्ष का कठोर कारावास, आजीवन कारावास तक, और जुर्माना।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","",""],
+        ["bns-69","BNS","69","New","Sexual intercourse by employing deceitful means, etc.","कपटपूर्ण साधनों आदि का प्रयोग कर मैथुन","Imprisonment up to 10 years and fine (false promise of marriage without intention to fulfil).","10 वर्ष तक का कारावास और जुर्माना (विवाह का झूठा वादा)।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","New independent offence introduced in BNS 2023.","बीएनएस 2023 में जोड़ा गया नया स्वतंत्र अपराध।"],
+        ["bns-70-1","BNS","70(1)","376D","Gang rape","सामूहिक बलात्संग","Rigorous imprisonment not less than 20 years, up to remainder of natural life, and fine.","कम से कम 20 वर्ष कठोर कारावास, शेष प्राकृत जीवन तक, और जुर्माना।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","",""],
+        ["bns-74","BNS","74","354","Assault or criminal force to woman with intent to outrage her modesty","स्त्री की लज्जा भंग करने के आशय से उस पर हमला या आपराधिक बल","Imprisonment 1 to 5 years and fine.","1 से 5 वर्ष का कारावास और जुर्माना।","Non-Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-75","BNS","75","354A","Sexual harassment and punishment for sexual harassment","लैंगिक उत्पीड़न और उसके लिए दंड","Rigorous imprisonment up to 3 years, or fine, or both.","3 वर्ष तक का कठोर कारावास या जुर्माना या दोनों।","Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-78","BNS","78","354D","Stalking","पीछा करना","First conviction: up to 3 years & fine (Bailable); second: up to 5 years & fine (Non-Bailable).","प्रथम दोषसिद्धि: 3 वर्ष तक व जुर्माना (जमानती); द्वितीय: 5 वर्ष तक (गैर-जमानती)।","Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-79","BNS","79","509","Word, gesture or act intended to insult the modesty of a woman","शब्द, अंगविक्षेप या कार्य जो किसी स्त्री की लज्जा का अनादर करने के लिए आशयित है","Simple imprisonment up to 3 years and fine.","3 वर्ष तक का सादा कारावास और जुर्माना।","Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-80","BNS","80","304B","Dowry death","दहेज मृत्यु","Imprisonment not less than 7 years, up to imprisonment for life.","कम से कम 7 वर्ष का कारावास, जो आजीवन कारावास तक हो सकेगा।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","",""],
+        ["bns-85","BNS","85","498A","Husband or relative of husband of a woman subjecting her to cruelty","किसी स्त्री के पति या पति के नातेदार द्वारा उसके प्रति क्रूरता करना","Imprisonment up to 3 years and fine.","3 वर्ष तक का कारावास और जुर्माना।","Non-Bailable","Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","Cruelty is defined separately in BNS Section 86.","क्रूरता की परिभाषा बीएनएस धारा 86 में अलग से दी गई है।"],
+        ["bns-101","BNS","101","300","Murder (Definition)","हत्या (परिभाषा)","Defines when culpable homicide amounts to murder along with five exceptions.","परिभाषित करता है कि कब आपराधिक मानव वध हत्या की कोटि में आता है।","Procedural","N/A","Court of Session","सत्र न्यायालय","",""],
+        ["bns-103-1","BNS","103(1)","302","Punishment for murder","हत्या के लिए दंड","Death, or imprisonment for life, and fine.","मृत्युदंड या आजीवन कारावास, और जुर्माना।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","BNS 103(2) specifically penalizes mob lynching by 5 or more persons.","बीएनएस 103(2) में 5 या अधिक व्यक्तियों द्वारा मॉब लिंचिंग का विशेष प्रावधान है।"],
+        ["bns-105","BNS","105","304","Punishment for culpable homicide not amounting to murder","हत्या की कोटि में न आने वाले आपराधिक मानव वध के लिए दंड","Part I: Life or 5-10 years & fine; Part II: up to 10 years & fine.","भाग I: आजीवन या 5-10 वर्ष व जुर्माना; भाग II: 10 वर्ष तक व जुर्माना।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","",""],
+        ["bns-106-1","BNS","106(1)","304A","Causing death by negligence","उपेक्षा द्वारा मृत्यु कारित करना","Up to 5 years & fine (Registered Medical Practitioner: up to 2 years & fine).","5 वर्ष तक कारावास व जुर्माना (पंजीकृत चिकित्सक हेतु 2 वर्ष तक व जुर्माना)।","Bailable","Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","BNS 106(2) hit-and-run provision notification kept on hold.","बीएनएस 106(2) हिट-एंड-रन प्रावधान की अधिसूचना स्थगित है।"],
+        ["bns-108","BNS","108","306","Abetment of suicide","आत्महत्या का दुष्प्रेरण","Imprisonment up to 10 years and fine.","10 वर्ष तक का कारावास और जुर्माना।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","",""],
+        ["bns-109","BNS","109","307","Attempt to murder","हत्या करने का प्रयत्न","Up to 10 years & fine; if hurt is caused, up to imprisonment for life.","10 वर्ष तक कारावास व जुर्माना; यदि उपहति हो तो आजीवन कारावास तक।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","",""],
+        ["bns-111","BNS","111","New","Organised crime","संगठित अपराध","If death results: Death or life & min Rs 10L fine; otherwise 5 years to life & min Rs 5L fine.","मृत्यु पर मृत्युदंड या आजीवन व न्यून. ₹10 लाख जुर्माना; अन्यथा 5 वर्ष से आजीवन।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","",""],
+        ["bns-112","BNS","112","New","Petty organised crime","छोटा संगठित अपराध","Imprisonment 1 to 7 years and fine (snatching, pickpocketing, paper leak by gang).","1 से 7 वर्ष का कारावास व जुर्माना (गिरोह द्वारा छीना-झपटी, जेबकतरी, पेपर लीक)।","Non-Bailable","Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","",""],
+        ["bns-113","BNS","113","New","Terrorist act","आतंकवादी कृत्य","If death results: Death or life & fine; otherwise 5 years to life & fine.","मृत्यु पर मृत्युदंड या आजीवन कारावास; अन्यथा 5 वर्ष से आजीवन कारावास व जुर्माना।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","",""],
+        ["bns-115-2","BNS","115(2)","323","Punishment for voluntarily causing hurt","स्वेच्छया उपहति कारित करने के लिए दंड","Imprisonment up to 1 year, or fine up to Rs 10,000, or both.","1 वर्ष तक का कारावास या ₹10,000 तक जुर्माना या दोनों।","Bailable","Non-Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-117-2","BNS","117(2)","325","Punishment for voluntarily causing grievous hurt","स्वेच्छया घोर उपहति कारित करने के लिए दंड","Imprisonment up to 7 years and fine.","7 वर्ष तक का कारावास और जुर्माना।","Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-118-1","BNS","118(1)","324","Voluntarily causing hurt by dangerous weapons or means","खतरनाक आयुधों या साधनों द्वारा स्वेच्छया उपहति कारित करना","Imprisonment up to 3 years, or fine up to Rs 20,000, or both.","3 वर्ष तक का कारावास या ₹20,000 तक जुर्माना या दोनों।","Non-Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-118-2","BNS","118(2)","326","Voluntarily causing grievous hurt by dangerous weapons or means","खतरनाक आयुधों या साधनों द्वारा स्वेच्छया घोर उपहति","Imprisonment for life, or 1 to 10 years, and fine.","आजीवन कारावास या 1 से 10 वर्ष का कारावास और जुर्माना।","Non-Bailable","Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","",""],
+        ["bns-124-1","BNS","124(1)","326A","Voluntarily causing grievous hurt by use of acid, etc.","अम्ल आदि के प्रयोग द्वारा स्वेच्छया घोर उपहति","Imprisonment not less than 10 years, up to life, and fine for medical expenses.","कम से कम 10 वर्ष से आजीवन कारावास और चिकित्सा व्यय हेतु जुर्माना।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","",""],
+        ["bns-126-2","BNS","126(2)","341","Punishment for wrongful restraint","सदोष अवरोध के लिए दंड","Simple imprisonment up to 1 month, or fine up to Rs 5,000, or both.","1 माह तक का सादा कारावास या ₹5,000 तक जुर्माना या दोनों।","Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-127-2","BNS","127(2)","342","Punishment for wrongful confinement","सदोष परिरोध के लिए दंड","Imprisonment up to 1 year, or fine up to Rs 5,000, or both.","1 वर्ष तक का कारावास या ₹5,000 तक जुर्माना या दोनों।","Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-132","BNS","132","353","Assault or criminal force to deter public servant from discharge of his duty","लोक सेवक को अपने कर्तव्य के निर्वहन से भयभीत करने के लिए हमला","Imprisonment up to 2 years, or fine, or both.","2 वर्ष तक का कारावास या जुर्माना या दोनों।","Non-Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-137-2","BNS","137(2)","363","Punishment for kidnapping","व्यपहरण के लिए दंड","Imprisonment up to 7 years and fine.","7 वर्ष तक का कारावास और जुर्माना।","Bailable","Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","",""],
+        ["bns-140-1","BNS","140(1)","364","Kidnapping or abducting in order to murder","हत्या करने के लिए व्यपहरण या अपहरण","Imprisonment for life, or rigorous imprisonment up to 10 years, and fine.","आजीवन कारावास या 10 वर्ष तक कठोर कारावास और जुर्माना।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","",""],
+        ["bns-140-2","BNS","140(2)","364A","Kidnapping for ransom, etc.","फिरौती आदि के लिए व्यपहरण","Death, or imprisonment for life, and fine.","मृत्युदंड या आजीवन कारावास और जुर्माना।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","",""],
+        ["bns-147","BNS","147","121","Waging, or attempting to wage war, or abetting waging of war, against the Government of India","भारत सरकार के विरुद्ध युद्ध करना या करने का प्रयत्न करना","Death, or imprisonment for life, and fine.","मृत्युदंड या आजीवन कारावास और जुर्माना।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","",""],
+        ["bns-152","BNS","152","124A","Act endangering sovereignty, unity and integrity of India","भारत की संप्रभुता, एकता और अखंडता को खतरे में डालने वाला कार्य","Imprisonment for life, or up to 7 years, and fine.","आजीवन कारावास या 7 वर्ष तक का कारावास और जुर्माना।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","Replaces old IPC 124A (Sedition) with redefined sovereignty offence.","पुराने आईपीसी 124A (राजद्रोह) के स्थान पर नया प्रावधान।"],
+        ["bns-189","BNS","189","141","Unlawful assembly","विधिविरुद्ध जमाव","Assembly of 5 or more persons with common unlawful object; member punishable up to 6 months (189(2)).","5 या अधिक व्यक्तियों का विधिविरुद्ध जमाव; सदस्य को 6 माह तक दंड (धारा 189(2))।","Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-191-2","BNS","191(2)","147","Punishment for rioting","बलवा करने के लिए दंड","Imprisonment up to 2 years, or fine, or both.","2 वर्ष तक का कारावास या जुर्माना या दोनों।","Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-196","BNS","196","153A","Promoting enmity between different groups on grounds of religion, race, etc.","धर्म, मूलवंश आदि के आधार पर विभिन्न समूहों के बीच शत्रुता का संप्रवर्तन","Imprisonment up to 3 years, or fine, or both (up to 5 years at place of worship).","3 वर्ष तक कारावास या जुर्माना या दोनों (पूजा स्थल पर 5 वर्ष तक)।","Non-Bailable","Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","",""],
+        ["bns-221","BNS","221","186","Obstructing public servant in discharge of public functions","लोक सेवक के लोक कृत्यों के निर्वहन में बाधा डालना","Imprisonment up to 3 months, or fine up to Rs 2,500, or both.","3 माह तक का कारावास या ₹2,500 तक जुर्माना या दोनों।","Bailable","Non-Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-223","BNS","223","188","Disobedience to order duly promulgated by public servant","लोक सेवक द्वारा सम्यक् रूप से प्रख्यापित आदेश की अवज्ञा","Simple imprisonment up to 6 months or fine up to Rs 2,500 (1 year / Rs 5,000 if danger to life).","6 माह तक सादा कारावास या ₹2,500 जुर्माना (जीवन संकट पर 1 वर्ष / ₹5,000)।","Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-238","BNS","238","201","Causing disappearance of evidence of offence, or giving false information","अपराध के साक्ष्य का विलोपन या मिथ्या इत्तिला देना","Up to 7 years (capital), 3 years (life/10 yr), or 1/4th of longest term.","मृत्युदंड अपराध में 7 वर्ष तक, आजीवन में 3 वर्ष तक, अन्य में अधिकतम दंड का चौथाई।","Bailable","Cognizable","Court trying main offence","मुख्य अपराध का न्यायालय","",""],
+        ["bns-281","BNS","281","279","Rash driving or riding on a public way","लोक मार्ग पर उतावलेपन से वाहन चलाना या हांकना","Imprisonment up to 6 months, or fine up to Rs 1,000, or both.","6 माह तक का कारावास या ₹1,000 तक जुर्माना या दोनों।","Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-298","BNS","298","295","Injuring or defiling place of worship with intent to insult religion","किसी वर्ग के धर्म का अपमान करने के आशय से उपासना स्थान को क्षति या अपवित्र करना","Imprisonment up to 2 years, or fine, or both.","2 वर्ष तक का कारावास या जुर्माना या दोनों।","Non-Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-299","BNS","299","295A","Deliberate and malicious acts intended to outrage religious feelings","किसी वर्ग की धार्मिक भावनाओं को आहत करने के आशय से विद्वेषपूर्ण कार्य","Imprisonment up to 3 years, or fine, or both.","3 वर्ष तक का कारावास या जुर्माना या दोनों।","Non-Bailable","Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","",""],
+        ["bns-303-2","BNS","303(2)","379","Punishment for theft","चोरी के लिए दंड","Up to 3 years, or fine, or both (Community service if value < Rs 5,000 & returned on first conviction).","3 वर्ष तक कारावास या जुर्माना (₹5,000 से कम व वापसी पर सामुदायिक सेवा)।","Non-Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-304","BNS","304","New","Snatching","झपटमारी (छीना-झपटी)","Imprisonment up to 3 years and fine.","3 वर्ष तक का कारावास और जुर्माना।","Non-Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","New dedicated offence for chain/mobile snatching.","चेन/मोबाइल झपटमारी के लिए नया स्वतंत्र प्रावधान।"],
+        ["bns-305","BNS","305","380","Theft in a dwelling house, or means of transportation or place of worship","निवास गृह, परिवहन साधन या पूजा स्थल में चोरी","Imprisonment up to 7 years and fine.","7 वर्ष तक का कारावास और जुर्माना।","Non-Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-308-2","BNS","308(2)","384","Punishment for extortion","उद्यापन के लिए दंड","Imprisonment up to 7 years, or fine, or both.","7 वर्ष तक का कारावास या जुर्माना या दोनों।","Non-Bailable","Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","",""],
+        ["bns-309-4","BNS","309(4)","390 / 392","Robbery & Punishment for robbery","लूट एवं लूट के लिए दंड","Rigorous imprisonment up to 10 years & fine (up to 14 years on highway at night).","10 वर्ष तक कठोर कारावास व जुर्माना (राजमार्ग पर रात्रि में 14 वर्ष तक)।","Non-Bailable","Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","",""],
+        ["bns-310-2","BNS","310(2)","395","Punishment for dacoity","डकैती के लिए दंड","Imprisonment for life, or rigorous imprisonment up to 10 years, and fine.","आजीवन कारावास या 10 वर्ष तक का कठोर कारावास और जुर्माना।","Non-Bailable","Cognizable","Court of Session","सत्र न्यायालय","",""],
+        ["bns-316-2","BNS","316(2)","406","Punishment for criminal breach of trust","आपराधिक न्यासभंग के लिए दंड","Imprisonment up to 5 years, or fine, or both.","5 वर्ष तक का कारावास या जुर्माना या दोनों।","Non-Bailable","Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","",""],
+        ["bns-318-4","BNS","318(4)","420","Cheating and dishonestly inducing delivery of property","छल करना और संपत्ति परिदत्त करने के लिए बेईमानी से उत्प्रेरित करना","Imprisonment up to 7 years and fine.","7 वर्ष तक का कारावास और जुर्माना।","Non-Bailable","Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","",""],
+        ["bns-324-2","BNS","324(2)","426","Punishment for mischief","रिष्टि के लिए दंड","Imprisonment up to 6 months, or fine, or both.","6 माह तक का कारावास या जुर्माना या दोनों।","Bailable","Non-Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-329-3","BNS","329(3)","447 / 448","Punishment for criminal trespass & house-trespass","आपराधिक अतिचार एवं गृह-अतिचार के लिए दंड","Criminal trespass: up to 3 months or Rs 5,000 fine; House-trespass (329(4)): up to 1 year or Rs 5,000 fine.","आपराधिक अतिचार: 3 माह तक या ₹5,000 जुर्माना; गृह-अतिचार (329(4)): 1 वर्ष तक।","Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-331","BNS","331","453","Punishment for lurking house-trespass or house-breaking","प्रच्छन्न गृह-अतिचार या गृह-भेदन के लिए दंड","Up to 2 years & fine (331(1)); by night up to 3 years & fine (331(2)).","2 वर्ष तक व जुर्माना (331(1)); रात्रि में 3 वर्ष तक व जुर्माना (331(2))।","Non-Bailable","Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-336-2","BNS","336(2)","465","Punishment for forgery","कूटरचना के लिए दंड","Imprisonment up to 2 years, or fine, or both.","2 वर्ष तक का कारावास या जुर्माना या दोनों।","Bailable","Non-Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","",""],
+        ["bns-338","BNS","338","467","Forgery of valuable security, will, etc.","मूल्यवान प्रतिभूति, विल आदि की कूटरचना","Imprisonment for life, or up to 10 years, and fine.","आजीवन कारावास या 10 वर्ष तक का कारावास और जुर्माना।","Non-Bailable","Non-Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","",""],
+        ["bns-340-2","BNS","340(2)","471","Using as genuine a forged document or electronic record","कूटरचित दस्तावेज़ या इलेक्ट्रॉनिक अभिलेख को असली के रूप में उपयोग में लाना","Same punishment as if he had forged such document.","उसी दंड से दंडनीय मानो उसने वह कूटरचना की हो।","Bailable","Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","",""],
+        ["bns-351-2","BNS","351(2)","506","Punishment for criminal intimidation","आपराधिक अभित्रास के लिए दंड","Up to 2 years, or fine, or both (351(3): threat of death/grievous hurt up to 7 years).","2 वर्ष तक कारावास या जुर्माना (351(3): मृत्यु/घोर उपहति की धमकी पर 7 वर्ष तक)।","Bailable","Non-Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-352","BNS","352","504","Intentional insult with intent to provoke breach of peace","लोक शांति भंग कराने के आशय से साशय अपमान","Imprisonment up to 2 years, or fine, or both.","2 वर्ष तक का कारावास या जुर्माना या दोनों।","Bailable","Non-Cognizable","Any Magistrate","कोई भी मजिस्ट्रेट","",""],
+        ["bns-356-2","BNS","356(2)","499 / 500","Defamation & Punishment for defamation","मानहानि एवं मानहानि के लिए दंड","Simple imprisonment up to 2 years, or fine, or both, or community service.","2 वर्ष तक का सादा कारावास या जुर्माना या दोनों, या सामुदायिक सेवा।","Bailable","Non-Cognizable","Magistrate of First Class","प्रथम वर्ग मजिस्ट्रेट","",""],
 
-        // --- BNSS <-> CrPC (26 Sections) ---
-        ['bnss-35','BNSS','35','41 & 41A','When police may arrest without warrant & Notice of appearance','पुलिस वारंट के बिना कब गिरफ्तार कर सकेगी और हाजिरी की सूचना','Consolidates arrest conditions (41) and mandatory notice for offences up to 7 years (41A).','बिना वारंट गिरफ्तारी (41) और 7 वर्ष तक के अपराधों में अनिवार्य नोटिस (41A) एकीकृत।','Procedural','N/A','Police / Magistrate','पुलिस / मजिस्ट्रेट','BNSS 35(3) corresponds to CrPC 41A notice; Arnesh Kumar guidelines continue.','बीएनएसएस 35(3) पुराने सीआरपीसी 41A नोटिस के अनुरूप है।'],
-        ['bnss-144','BNSS','144','125','Order for maintenance of wives, children and parents','पत्नी, संतान और माता-पिता के भरण-पोषण के लिए आदेश','Monthly maintenance allowance; interim maintenance application disposed within 60 days.','मासिक भरण-पोषण भत्ता; अंतरिम आवेदन का निस्तारण 60 दिनों में।','Procedural','N/A','Family Court / JMFC','पारिवारिक न्यायालय / प्रथम वर्ग मजिस्ट्रेट','',''],
-        ['bnss-163','BNSS','163','144','Power to issue order in urgent cases of nuisance or apprehended danger','न्यूसेंस या आशंकित खतरे के अर्जेंट मामलों में आदेश जारी करने की शक्ति','DM/SDM/Executive Magistrate may issue prohibitory orders up to 2 months.','डीएम/एसडीएम/कार्यपालक मजिस्ट्रेट 2 माह तक निषेधाज्ञा जारी कर सकते हैं।','Procedural','N/A','Executive Magistrate','कार्यपालक मजिस्ट्रेट','',''],
-        ['bnss-173','BNSS','173','154','Information in cognizable cases (FIR / Zero FIR / e-FIR)','संज्ञेय मामलों में इत्तिला (एफआईआर / जीरो एफआईआर / ई-एफआईआर)','Mandates Zero FIR irrespective of jurisdiction; e-FIR signed within 3 days; preliminary enquiry for 3-7 yr offences.','जीरो एफआईआर अनिवार्य; ई-एफआईआर (3 दिन में हस्ताक्षर); 3-7 वर्ष अपराधों में प्रारंभिक जांच।','Procedural','Cognizable','Police Station','पुलिस थाना','',''],
-        ['bnss-175-3','BNSS','175(3)','156(3)','Magistrate power to order police investigation','मजिस्ट्रेट की पुलिस अन्वेषण का आदेश देने की शक्ति','Magistrate may order investigation after affidavit and considering police officer submissions.','शपथपत्र और पुलिस अधिकारी के अभिवचन पर विचार कर मजिस्ट्रेट अन्वेषण आदेश दे सकता है।','Procedural','Cognizable','Magistrate','मजिस्ट्रेट','Must first approach SP under BNSS 173(4) and file supported affidavit.','पहले बीएनएसएस 173(4) के तहत एसपी को आवेदन व शपथपत्र अनिवार्य।'],
-        ['bnss-180','BNSS','180','161','Examination of witnesses by police','पुलिस द्वारा साक्षियों की परीक्षा','Police officer may examine witnesses orally; statements may be recorded via audio-video means.','पुलिस साक्षियों से पूछताछ कर सकती है; ऑडियो-वीडियो माध्यम से भी बयान दर्ज हो सकते हैं।','Procedural','N/A','Investigating Officer','अनुसंधान अधिकारी','',''],
-        ['bnss-183','BNSS','183','164','Recording of confessions and statements by Magistrate','मजिस्ट्रेट द्वारा संस्वीकृतियों और कथनों का अभिलिखित किया जाना','Mandatory Magistrate recording for offences punishable with 10+ years, life, or death.','10 वर्ष या अधिक, आजीवन या मृत्युदंड वाले अपराधों में मजिस्ट्रेट द्वारा बयान अनिवार्य।','Procedural','N/A','Judicial Magistrate','न्यायिक मजिस्ट्रेट','',''],
-        ['bnss-187','BNSS','187','167','Procedure when investigation cannot be completed in 24 hours (Remand / Default Bail)','जब 24 घंटे में अन्वेषण पूरा न हो सके तब प्रक्रिया (रिमांड / डिफ़ॉल्ट जमानत)','15 days police custody in parts within initial 40/60 days; default bail at 60/90 days.','प्रारंभिक 40/60 दिनों में टुकड़ों में 15 दिन पुलिस रिमांड; 60/90 दिन पर डिफ़ॉल्ट जमानत।','Procedural','N/A','Magistrate','मजिस्ट्रेट','',''],
-        ['bnss-193','BNSS','193','173','Report of police officer on completion of investigation (Chargesheet)','अन्वेषण के समाप्त हो जाने पर पुलिस अधिकारी की रिपोर्ट (आरोप-पत्र)','Electronic submission allowed; police must update victim/informant within 90 days.','इलेक्ट्रॉनिक चालान अनुमत; पुलिस को 90 दिनों में पीड़ित/सूचनादाता को प्रगति बतानी होगी।','Procedural','N/A','Magistrate','मजिस्ट्रेट','',''],
-        ['bnss-210','BNSS','210','190','Cognizance of offences by Magistrates','मजिस्ट्रेटों द्वारा अपराधों का संज्ञान','Upon complaint, police report (including electronic mode), or own knowledge.','परिवाद, पुलिस रिपोर्ट (इलेक्ट्रॉनिक सहित) या स्वयं के ज्ञान पर संज्ञान।','Procedural','N/A','Magistrate','मजिस्ट्रेट','',''],
-        ['bnss-223','BNSS','223','200','Examination of complainant (Pre-cognizance hearing)','परिवादी की परीक्षा (संज्ञान-पूर्व सुनवाई)','No cognizance of a complaint shall be taken without giving accused an opportunity of being heard.','अभियुक्त को सुनवाई का अवसर दिए बिना परिवाद पर संज्ञान नहीं लिया जाएगा।','Procedural','N/A','Magistrate','मजिस्ट्रेट','Mandatory pre-cognizance hearing of accused under BNSS 223(1) Proviso.','बीएनएसएस 223(1) परंतुक के तहत संज्ञान से पूर्व अभियुक्त की सुनवाई अनिवार्य।'],
-        ['bnss-225','BNSS','225','202','Postponement of issue of process','आदेशिका के जारी किए जाने को मुल्तवी करना','Magistrate may inquire into case himself or direct police investigation before issuing process.','आदेशिका जारी करने से पूर्व मजिस्ट्रेट स्वयं जांच या पुलिस अन्वेषण का निर्देश दे सकता है।','Procedural','N/A','Magistrate','मजिस्ट्रेट','',''],
-        ['bnss-227','BNSS','227','204','Issue of process','आदेशिका का जारी किया जाना','Issue of summons or warrant (including electronic mode) if sufficient ground exists.','पर्याप्त आधार होने पर समन या वारंट (इलेक्ट्रॉनिक माध्यम सहित) जारी किया जाएगा।','Procedural','N/A','Magistrate','मजिस्ट्रेट','',''],
-        ['bnss-250','BNSS','250','227','Discharge (Sessions Trial)','उन्मोचन / डिस्चार्ज (सत्र विचारण)','Accused may apply for discharge within 60 days from date of commitment.','अभियुक्त सुपुर्दगी की तारीख से 60 दिनों के भीतर उन्मोचन आवेदन कर सकता है।','Procedural','N/A','Court of Session','सत्र न्यायालय','',''],
-        ['bnss-348','BNSS','348','311','Power to summon material witness, or examine person present','महत्वपूर्ण साक्षी को समन करने या उपस्थित व्यक्ति की परीक्षा करने की शक्ति','Court may summon or recall any witness at any stage if essential to just decision.','न्यायालय न्यायसंगत निर्णय हेतु किसी भी स्तर पर किसी साक्षी को पुनः बुला सकता है।','Procedural','N/A','Trial Court','विचारण न्यायालय','',''],
-        ['bnss-351','BNSS','351','313','Power to examine the accused','अभियुक्त की परीक्षा करने की शक्ति','Court questions accused personally to explain incriminating circumstances in evidence.','न्यायालय साक्ष्य में आए प्रतिकूल तथ्यों के स्पष्टीकरण हेतु अभियुक्त से प्रश्न पूछता है।','Procedural','N/A','Trial Court','विचारण न्यायालय','',''],
-        ['bnss-356','BNSS','356','New','Inquiry, trial or judgment in absentia of proclaimed offender','उद्घोषित अपराधी की अनुपस्थिति में जांच, विचारण या निर्णय','Allows trial and judgment in absence of proclaimed offender after 90 days from charge.','आरोप विरचना के 90 दिन बाद उद्घोषित अपराधी की अनुपस्थिति में विचारण व निर्णय।','Procedural','N/A','Trial Court','विचारण न्यायालय','',''],
-        ['bnss-358','BNSS','358','319','Power to proceed against other persons appearing to be guilty','अपराध के दोषी प्रतीत होने वाले अन्य व्यक्तियों के विरुद्ध कार्यवाही की शक्ति','Court may summon any person not being accused if evidence shows they committed offence.','साक्ष्य में अपराध कारित करना प्रतीत होने पर न्यायालय अन्य व्यक्ति को अभियुक्त बना सकता है।','Procedural','N/A','Trial Court','विचारण न्यायालय','',''],
-        ['bnss-359','BNSS','359','320','Compounding of offences','अपराधों का शमन (समझौता)','Lists offences compoundable with or without permission of the Court.','न्यायालय की अनुमति के साथ या बिना शमनीय अपराधों की सूची।','Procedural','N/A','Trial Court','विचारण न्यायालय','',''],
-        ['bnss-438','BNSS','438','397','Calling for records to exercise powers of revision','पुनरीक्षण की शक्तियों का प्रयोग करने के लिए अभिलेख मंगाना','High Court or Sessions Judge may examine legality/propriety of subordinate court orders.','उच्च न्यायालय या सत्र न्यायाधीश अधीनस्थ न्यायालय के आदेश की वैधता जांच सकते हैं।','Procedural','N/A','High Court / Sessions','उच्च न्यायालय / सत्र न्यायालय','',''],
-        ['bnss-478','BNSS','478','436','In what cases bail to be taken (Bailable offences)','किन मामलों में जमानत ली जाएगी (जमानती अपराध)','Right to bail in bailable offences; indigent person released on personal bond.','जमानती अपराध में जमानत का अधिकार; निर्धन व्यक्ति को व्यक्तिगत मुचलके पर रिहाई।','Bailable','N/A','Police / Court','पुलिस / न्यायालय','',''],
-        ['bnss-479','BNSS','479','436A','Maximum period for which undertrial prisoner can be detained','अधिकतम अवधि जिसके लिए विचाराधीन बंदी निरुद्ध रखा जा सकता है','First-time offender released on bond after serving 1/3rd of max sentence (others: 1/2).','प्रथम बार के अपराधी को अधिकतम सजा का 1/3 भाग पूरा होने पर बांड पर रिहाई (अन्य: 1/2)।','Procedural','N/A','Trial Court','विचारण न्यायालय','',''],
-        ['bnss-480','BNSS','480','437','When bail may be taken in case of non-bailable offence (Magistrate)','गैर-जमानती अपराध की दशा में कब जमानत ली जा सकेगी','Magistrate bail power; special proviso for under 18, woman, sick or infirm.','मजिस्ट्रेट की जमानत शक्ति; 18 वर्ष से कम, महिला, बीमार या अशक्त हेतु विशेष परंतुक।','Non-Bailable','N/A','Magistrate','मजिस्ट्रेट','',''],
-        ['bnss-482','BNSS','482','438','Direction for grant of bail to person apprehending arrest (Anticipatory Bail)','गिरफ्तारी की आशंका करने वाले व्यक्ति को जमानत निदेश (अग्रिम जमानत)','High Court or Court of Session may grant anticipatory bail.','उच्च न्यायालय या सत्र न्यायालय अग्रिम जमानत प्रदान कर सकता है।','Procedural','N/A','High Court / Sessions','उच्च न्यायालय / सत्र न्यायालय','CRITICAL: BNSS 482 is Anticipatory Bail (Old CrPC 438) — CrPC 482 Quashing is now BNSS 528!','सावधान: बीएनएसएस 482 अग्रिम जमानत (पुराना 438) है — सीआरपीसी 482 क्वैशिंग अब बीएनएसएस 528 में है!'],
-        ['bnss-483','BNSS','483','439','Special powers of High Court or Court of Session regarding bail','जमानत के बारे में उच्च न्यायालय या सत्र न्यायालय की विशेष शक्तियाँ','Regular bail power of Sessions Court and High Court; also power to cancel bail.','सत्र न्यायालय व उच्च न्यायालय की नियमित जमानत व जमानत निरस्तीकरण की शक्ति।','Procedural','N/A','High Court / Sessions','उच्च न्यायालय / सत्र न्यायालय','',''],
-        ['bnss-528','BNSS','528','482','Saving of inherent powers of High Court (Quashing)','उच्च न्यायालय की अंतर्निहित शक्तियों की व्यावृत्ति (क्वैशिंग)','High Court inherent power to prevent abuse of process of court or secure ends of justice.','न्यायालय की प्रक्रिया के दुरुपयोग को रोकने या न्याय हेतु उच्च न्यायालय की शक्ति।','Procedural','N/A','High Court','उच्च न्यायालय','Replaces CrPC 482 for FIR/Chargesheet Quashing petitions.','एफआईआर/आरोप-पत्र निरस्तीकरण (क्वैशिंग) हेतु पुराने सीआरपीसी 482 का स्थान लेता है।'],
+        // --- BNSS <-> CrPC ---
+        ["bnss-35","BNSS","35","41 / 41A","When police may arrest without warrant & Notice of appearance","पुलिस वारंट के बिना कब गिरफ्तार कर सकेगी और हाजिरी की सूचना","Consolidates arrest conditions (41) and mandatory notice for offences up to 7 years (41A).","बिना वारंट गिरफ्तारी (41) और 7 वर्ष तक के अपराधों में अनिवार्य नोटिस (41A) एकीकृत।","Procedural","N/A","Police / Magistrate","पुलिस / मजिस्ट्रेट","BNSS 35(3) corresponds to CrPC 41A notice; Arnesh Kumar guidelines continue.","बीएनएसएस 35(3) पुराने सीआरपीसी 41A नोटिस के अनुरूप है।"],
+        ["bnss-144","BNSS","144","125","Order for maintenance of wives, children and parents","पत्नी, संतान और माता-पिता के भरण-पोषण के लिए आदेश","Monthly maintenance allowance; interim maintenance application disposed within 60 days.","मासिक भरण-पोषण भत्ता; अंतरिम आवेदन का निस्तारण 60 दिनों में।","Procedural","N/A","Family Court / JMFC","पारिवारिक न्यायालय / प्रथम वर्ग मजिस्ट्रेट","",""],
+        ["bnss-163","BNSS","163","144","Power to issue order in urgent cases of nuisance or apprehended danger","न्यूसेंस या आशंकित खतरे के अर्जेंट मामलों में आदेश जारी करने की शक्ति","DM/SDM/Executive Magistrate may issue prohibitory orders up to 2 months.","डीएम/एसडीएम/कार्यपालक मजिस्ट्रेट 2 माह तक निषेधाज्ञा जारी कर सकते हैं।","Procedural","N/A","Executive Magistrate","कार्यपालक मजिस्ट्रेट","",""],
+        ["bnss-173","BNSS","173","154","Information in cognizable cases (FIR / Zero FIR / e-FIR)","संज्ञेय मामलों में इत्तिला (एफआईआर / जीरो एफआईआर / ई-एफआईआर)","Mandates Zero FIR irrespective of jurisdiction; e-FIR signed within 3 days; preliminary enquiry for 3-7 yr offences.","जीरो एफआईआर अनिवार्य; ई-एफआईआर (3 दिन में हस्ताक्षर); 3-7 वर्ष अपराधों में प्रारंभिक जांच।","Procedural","Cognizable","Police Station","पुलिस थाना","",""],
+        ["bnss-175-3","BNSS","175(3)","156(3)","Magistrate power to order police investigation","मजिस्ट्रेट की पुलिस अन्वेषण का आदेश देने की शक्ति","Magistrate may order investigation after affidavit and considering police officer submissions.","शपथपत्र और पुलिस अधिकारी के अभिवचन पर विचार कर मजिस्ट्रेट अन्वेषण आदेश दे सकता है।","Procedural","Cognizable","Magistrate","मजिस्ट्रेट","Must first approach SP under BNSS 173(4) and file supported affidavit.","पहले बीएनएसएस 173(4) के तहत एसपी को आवेदन व शपथपत्र अनिवार्य।"],
+        ["bnss-180","BNSS","180","161","Examination of witnesses by police","पुलिस द्वारा साक्षियों की परीक्षा","Police officer may examine witnesses orally; statements may be recorded via audio-video means.","पुलिस साक्षियों से पूछताछ कर सकती है; ऑडियो-वीडियो माध्यम से भी बयान दर्ज हो सकते हैं।","Procedural","N/A","Investigating Officer","अनुसंधान अधिकारी","",""],
+        ["bnss-183","BNSS","183","164","Recording of confessions and statements by Magistrate","मजिस्ट्रेट द्वारा संस्वीकृतियों और कथनों का अभिलिखित किया जाना","Mandatory Magistrate recording for offences punishable with 10+ years, life, or death.","10 वर्ष या अधिक, आजीवन या मृत्युदंड वाले अपराधों में मजिस्ट्रेट द्वारा बयान अनिवार्य।","Procedural","N/A","Judicial Magistrate","न्यायिक मजिस्ट्रेट","",""],
+        ["bnss-187","BNSS","187","167","Procedure when investigation cannot be completed in 24 hours (Remand / Default Bail)","जब 24 घंटे में अन्वेषण पूरा न हो सके तब प्रक्रिया (रिमांड / डिफ़ॉल्ट जमानत)","15 days police custody in parts within initial 40/60 days; default bail at 60/90 days.","प्रारंभिक 40/60 दिनों में टुकड़ों में 15 दिन पुलिस रिमांड; 60/90 दिन पर डिफ़ॉल्ट जमानत।","Procedural","N/A","Magistrate","मजिस्ट्रेट","",""],
+        ["bnss-193","BNSS","193","173","Report of police officer on completion of investigation (Chargesheet)","अन्वेषण के समाप्त हो जाने पर पुलिस अधिकारी की रिपोर्ट (आरोप-पत्र)","Electronic submission allowed; police must update victim/informant within 90 days.","इलेक्ट्रॉनिक चालान अनुमत; पुलिस को 90 दिनों में पीड़ित/सूचनादाता को प्रगति बतानी होगी।","Procedural","N/A","Magistrate","मजिस्ट्रेट","",""],
+        ["bnss-210","BNSS","210","190","Cognizance of offences by Magistrates","मजिस्ट्रेटों द्वारा अपराधों का संज्ञान","Upon complaint, police report (including electronic mode), or own knowledge.","परिवाद, पुलिस रिपोर्ट (इलेक्ट्रॉनिक सहित) या स्वयं के ज्ञान पर संज्ञान।","Procedural","N/A","Magistrate","मजिस्ट्रेट","",""],
+        ["bnss-223","BNSS","223","200","Examination of complainant (Pre-cognizance hearing)","परिवादी की परीक्षा (संज्ञान-पूर्व सुनवाई)","No cognizance of a complaint shall be taken without giving accused an opportunity of being heard.","अभियुक्त को सुनवाई का अवसर दिए बिना परिवाद पर संज्ञान नहीं लिया जाएगा।","Procedural","N/A","Magistrate","मजिस्ट्रेट","Mandatory pre-cognizance hearing of accused under BNSS 223(1) Proviso.","बीएनएसएस 223(1) परंतुक के तहत संज्ञान से पूर्व अभियुक्त की सुनवाई अनिवार्य।"],
+        ["bnss-225","BNSS","225","202","Postponement of issue of process","आदेशिका के जारी किए जाने को मुल्तवी करना","Magistrate may inquire into case himself or direct police investigation before issuing process.","आदेशिका जारी करने से पूर्व मजिस्ट्रेट स्वयं जांच या पुलिस अन्वेषण का निर्देश दे सकता है।","Procedural","N/A","Magistrate","मजिस्ट्रेट","",""],
+        ["bnss-227","BNSS","227","204","Issue of process","आदेशिका का जारी किया जाना","Issue of summons or warrant (including electronic mode) if sufficient ground exists.","पर्याप्त आधार होने पर समन या वारंट (इलेक्ट्रॉनिक माध्यम सहित) जारी किया जाएगा।","Procedural","N/A","Magistrate","मजिस्ट्रेट","",""],
+        ["bnss-250","BNSS","250","227","Discharge (Sessions Trial)","उन्मोचन / डिस्चार्ज (सत्र विचारण)","Accused may apply for discharge within 60 days from date of commitment.","अभियुक्त सुपुर्दगी की तारीख से 60 दिनों के भीतर उन्मोचन आवेदन कर सकता है।","Procedural","N/A","Court of Session","सत्र न्यायालय","",""],
+        ["bnss-348","BNSS","348","311","Power to summon material witness, or examine person present","महत्वपूर्ण साक्षी को समन करने या उपस्थित व्यक्ति की परीक्षा करने की शक्ति","Court may summon or recall any witness at any stage if essential to just decision.","न्यायालय न्यायसंगत निर्णय हेतु किसी भी स्तर पर किसी साक्षी को पुनः बुला सकता है।","Procedural","N/A","Trial Court","विचारण न्यायालय","",""],
+        ["bnss-351","BNSS","351","313","Power to examine the accused","अभियुक्त की परीक्षा करने की शक्ति","Court questions accused personally to explain incriminating circumstances in evidence.","न्यायालय साक्ष्य में आए प्रतिकूल तथ्यों के स्पष्टीकरण हेतु अभियुक्त से प्रश्न पूछता है।","Procedural","N/A","Trial Court","विचारण न्यायालय","",""],
+        ["bnss-356","BNSS","356","New","Inquiry, trial or judgment in absentia of proclaimed offender","उद्घोषित अपराधी की अनुपस्थिति में जांच, विचारण या निर्णय","Allows trial and judgment in absence of proclaimed offender after 90 days from charge.","आरोप विरचना के 90 दिन बाद उद्घोषित अपराधी की अनुपस्थिति में विचारण व निर्णय।","Procedural","N/A","Trial Court","विचारण न्यायालय","",""],
+        ["bnss-358","BNSS","358","319","Power to proceed against other persons appearing to be guilty","अपराध के दोषी प्रतीत होने वाले अन्य व्यक्तियों के विरुद्ध कार्यवाही की शक्ति","Court may summon any person not being accused if evidence shows they committed offence.","साक्ष्य में अपराध कारित करना प्रतीत होने पर न्यायालय अन्य व्यक्ति को अभियुक्त बना सकता है।","Procedural","N/A","Trial Court","विचारण न्यायालय","",""],
+        ["bnss-359","BNSS","359","320","Compounding of offences","अपराधों का शमन (समझौता)","Lists offences compoundable with or without permission of the Court.","न्यायालय की अनुमति के साथ या बिना शमनीय अपराधों की सूची।","Procedural","N/A","Trial Court","विचारण न्यायालय","",""],
+        ["bnss-395","BNSS","395","357","Order to pay compensation","प्रतिकर (मुआवजा) देने का आदेश","Court may order fine or compensation to be paid to victim for loss or injury caused by offence.","न्यायालय अपराध से हुई हानि या क्षति के लिए पीड़ित को प्रतिकर देने का आदेश दे सकता है।","Procedural","N/A","Trial Court","विचारण न्यायालय","",""],
+        ["bnss-438","BNSS","438","397","Calling for records to exercise powers of revision","पुनरीक्षण की शक्तियों का प्रयोग करने के लिए अभिलेख मंगाना","High Court or Sessions Judge may examine legality/propriety of subordinate court orders.","उच्च न्यायालय या सत्र न्यायाधीश अधीनस्थ न्यायालय के आदेश की वैधता जांच सकते हैं।","Procedural","N/A","High Court / Sessions","उच्च न्यायालय / सत्र न्यायालय","",""],
+        ["bnss-478","BNSS","478","436","In what cases bail to be taken (Bailable offences)","किन मामलों में जमानत ली जाएगी (जमानती अपराध)","Right to bail in bailable offences; indigent person released on personal bond.","जमानती अपराध में जमानत का अधिकार; निर्धन व्यक्ति को व्यक्तिगत मुचलके पर रिहाई।","Bailable","N/A","Police / Court","पुलिस / न्यायालय","",""],
+        ["bnss-479","BNSS","479","436A","Maximum period for which undertrial prisoner can be detained","अधिकतम अवधि जिसके लिए विचाराधीन बंदी निरुद्ध रखा जा सकता है","First-time offender released on bond after serving 1/3rd of max sentence (others: 1/2).","प्रथम बार के अपराधी को अधिकतम सजा का 1/3 भाग पूरा होने पर बांड पर रिहाई (अन्य: 1/2)।","Procedural","N/A","Trial Court","विचारण न्यायालय","",""],
+        ["bnss-480","BNSS","480","437","When bail may be taken in case of non-bailable offence (Magistrate)","गैर-जमानती अपराध की दशा में कब जमानत ली जा सकेगी","Magistrate bail power; special proviso for under 18, woman, sick or infirm.","मजिस्ट्रेट की जमानत शक्ति; 18 वर्ष से कम, महिला, बीमार या अशक्त हेतु विशेष परंतुक।","Non-Bailable","N/A","Magistrate","मजिस्ट्रेट","",""],
+        ["bnss-482","BNSS","482","438","Direction for grant of bail to person apprehending arrest (Anticipatory Bail)","गिरफ्तारी की आशंका करने वाले व्यक्ति को जमानत निदेश (अग्रिम जमानत)","High Court or Court of Session may grant anticipatory bail.","उच्च न्यायालय या सत्र न्यायालय अग्रिम जमानत प्रदान कर सकता है।","Procedural","N/A","High Court / Sessions","उच्च न्यायालय / सत्र न्यायालय","CRITICAL: BNSS 482 is Anticipatory Bail (Old CrPC 438) — CrPC 482 Quashing is now BNSS 528!","सावधान: बीएनएसएस 482 अग्रिम जमानत (पुराना 438) है — सीआरपीसी 482 क्वैशिंग अब बीएनएसएस 528 में है!"],
+        ["bnss-483","BNSS","483","439","Special powers of High Court or Court of Session regarding bail","जमानत के बारे में उच्च न्यायालय या सत्र न्यायालय की विशेष शक्तियाँ","Regular bail power of Sessions Court and High Court; also power to cancel bail.","सत्र न्यायालय व उच्च न्यायालय की नियमित जमानत व जमानत निरस्तीकरण की शक्ति।","Procedural","N/A","High Court / Sessions","उच्च न्यायालय / सत्र न्यायालय","",""],
+        ["bnss-528","BNSS","528","482","Saving of inherent powers of High Court (Quashing)","उच्च न्यायालय की अंतर्निहित शक्तियों की व्यावृत्ति (क्वैशिंग)","High Court inherent power to prevent abuse of process of court or secure ends of justice.","न्यायालय की प्रक्रिया के दुरुपयोग को रोकने या न्याय हेतु उच्च न्यायालय की शक्ति।","Procedural","N/A","High Court","उच्च न्यायालय","Replaces CrPC 482 for FIR/Chargesheet Quashing petitions.","एफआईआर/आरोप-पत्र निरस्तीकरण (क्वैशिंग) हेतु पुराने सीआरपीसी 482 का स्थान लेता है।"],
 
-        // --- BSA <-> IEA (21 Sections) ---
-        ['bsa-4','BSA','4','6','Relevancy of facts forming part of same transaction (Res Gestae)','एक ही संव्यवहार के भाग होने वाले तथ्यों की सुसंगति (रेस जेस्टे)','Facts so connected with a fact in issue as to form part of same transaction are relevant.','विवाद्यक तथ्य से इस प्रकार जुड़े तथ्य कि वे एक ही संव्यवहार के भाग हों, सुसंगत हैं।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-6','BSA','6','8','Motive, preparation and previous or subsequent conduct','हेतु, तैयारी और पूर्व का या पश्चात् का आचरण','Any fact showing motive, preparation, or conduct of a party/accused is relevant.','हेतु, तैयारी या पक्षकार/अभियुक्त का आचरण दर्शाने वाला कोई भी तथ्य सुसंगत है।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-15','BSA','15','17','Admission defined','स्वीकृति की परिभाषा','Statement (oral, documentary, or electronic) suggesting inference as to any fact in issue.','मौखिक, दस्तावेज़ी या इलेक्ट्रॉनिक कथन जो किसी विवाद्यक तथ्य का अनुमान इंगित करे।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-22','BSA','22','24','Confession caused by inducement, threat, coercion or promise','उत्प्रेरणा, धमकी, प्रपीड़न या वचन द्वारा कराई गई संस्वीकृति','Irrelevant in criminal proceedings if obtained by inducement, threat, coercion, or promise.','उत्प्रेरणा, धमकी, प्रपीड़न या वचन से प्राप्त संस्वीकृति आपराधिक कार्यवाही में विसंगत है।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-23-1','BSA','23(1)','25','Confession to police officer not to be proved','पुलिस अधिकारी से की गई संस्वीकृति का साबित न किया जाना','No confession made to a police officer shall be proved as against a person accused of any offence.','पुलिस अधिकारी से की गई कोई संस्वीकृति किसी अपराध के अभियुक्त के विरुद्ध साबित नहीं की जाएगी।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-23-2','BSA','23(2)','26 & 27','Confession by accused while in custody of police & Discovery Proviso','पुलिस अभिरक्षा में अभियुक्त की संस्वीकृति एवं बरामदगी परंतुक','Inadmissible unless before Magistrate; Proviso allows proving fact discovered in consequence of information.','मजिस्ट्रेट के समक्ष न होने पर अग्राह्य; परंतुक के तहत बरामदगी से जुड़ा भाग ग्राह्य।','Evidentiary','N/A','All Courts','सभी न्यायालय','Merges IEA 26 & 27 discovery proviso into BSA 23(2).','पुराने साक्ष्य अधिनियम की धारा 26 व 27 का बरामदगी परंतुक बीएसए 23(2) में शामिल।'],
-        ['bsa-26-a','BSA','26(a)','32(1)','Statement relating to cause of death (Dying Declaration)','मृत्यु के कारण से संबंधित कथन (मृत्युकालिक कथन)','Statement by person who is dead as to cause of death or circumstances of transaction.','मृत व्यक्ति द्वारा मृत्यु के कारण या संव्यवहार की परिस्थितियों के बारे में किया गया कथन।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-39','BSA','39','45','Opinions of experts','विशेषज्ञों की राय','Opinions of experts in science, art, handwriting, fingerprints, or digital evidence are relevant.','विज्ञान, कला, हस्तलेख, अंगुलिचिह्न या डिजिटल साक्ष्य विशेषज्ञों की राय सुसंगत है।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-57','BSA','57','62','Primary evidence','प्राथमिक साक्ष्य','Original document; adds explanations treating properly stored electronic/digital records as primary evidence.','मूल दस्तावेज़; उचित रूप से संग्रहीत इलेक्ट्रॉनिक/डिजिटल अभिलेख भी प्राथमिक साक्ष्य।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-58','BSA','58','63','Secondary evidence','द्वितीयक साक्ष्य','Certified copies, mechanical/electronic copies, oral/written admissions, and expert examination of voluminous docs.','प्रमाणित प्रतियाँ, यांत्रिक/इलेक्ट्रॉनिक प्रतियाँ, मौखिक/लिखित स्वीकृतियाँ।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-61','BSA','61','New','Electronic or digital record','इलेक्ट्रॉनिक या डिजिटल अभिलेख','No electronic/digital record shall be denied admissibility solely because it is in electronic form.','किसी इलेक्ट्रॉनिक/डिजिटल अभिलेख की ग्राह्यता केवल इलेक्ट्रॉनिक रूप के कारण अस्वीकार नहीं होगी।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-63','BSA','63','65B','Admissibility of electronic records (Certificate)','इलेक्ट्रॉनिक अभिलेखों की ग्राह्यता (प्रमाण-पत्र)','Requires Schedule certificate (Part A by person in charge of device, Part B by expert) with hash value.','अनुसूची प्रारूप में प्रमाण-पत्र (भाग A उपकरण प्रभारी, भाग B विशेषज्ञ) हैश वैल्यू सहित आवश्यक।','Evidentiary','N/A','All Courts','सभी न्यायालय','Replaces IEA 65B with mandatory standardized Schedule certificate.','पुराने 65B के स्थान पर हैश वैल्यू सहित निर्धारित अनुसूची प्रमाण-पत्र अनिवार्य।'],
-        ['bsa-104','BSA','104','101','Burden of proof','सबूत का भार','Whoever desires any Court to give judgment as to any legal right or liability must prove those facts.','जो कोई न्यायालय से विधिक अधिकार या दायित्व पर निर्णय चाहता है, उसे वे तथ्य साबित करने होंगे।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-105','BSA','105','102','On whom burden of proof lies','सबूत का भार किस पर होता है','Lies on that person who would fail if no evidence at all were given on either side.','उस व्यक्ति पर होता है जो दोनों ओर से कोई साक्ष्य न दिए जाने पर असफल हो जाएगा।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-109','BSA','109','106','Burden of proving fact especially within knowledge','विशेषतः ज्ञात तथ्य को साबित करने का भार','When any fact is especially within the knowledge of any person, burden of proving it is upon him.','जब कोई तथ्य किसी व्यक्ति के विशेष ज्ञान में हो, तो उसे साबित करने का भार उसी पर है।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-117','BSA','117','113A','Presumption as to abetment of suicide by a married woman','विवाहित स्त्री द्वारा आत्महत्या के दुष्प्रेरण के बारे में उपधारणा','Court may presume abetment if suicide occurs within 7 years of marriage and cruelty is shown.','विवाह के 7 वर्ष के भीतर आत्महत्या व क्रूरता साबित होने पर न्यायालय दुष्प्रेरण उपधारित कर सकेगा।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-118','BSA','118','113B','Presumption as to dowry death','दहेज मृत्यु के बारे में उपधारणा','Court shall presume dowry death if woman was subjected to cruelty/harassment soon before death.','मृत्यु से ठीक पूर्व क्रूरता/उत्पीड़न होने पर न्यायालय दहेज मृत्यु की उपधारणा करेगा।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-121','BSA','121','115','Estoppel','विबंध (एस्टोपेल)','Prevents a person from denying the truth of a thing intentionally caused another to believe and act upon.','किसी व्यक्ति को उस बात की सत्यता से मुकरने से रोकता है जिस पर दूसरे ने विश्वास कर कार्य किया।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-140','BSA','140','137','Examination-in-chief, Cross-examination, Re-examination','मुख्य परीक्षा, प्रतिपरीक्षा और पुनः परीक्षा','Defines the three stages of witness examination in court.','न्यायालय में साक्षी की परीक्षा के तीन चरणों को परिभाषित करता है।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-148','BSA','148','145','Cross-examination as to previous statements in writing','लेखबद्ध पूर्वतन कथनों के बारे में प्रतिपरीक्षा','To contradict witness by prior written statement, attention must be drawn to the specific parts.','पूर्व लिखित कथन से खंडन हेतु साक्षी का ध्यान उन विशिष्ट भागों की ओर आकर्षित करना आवश्यक।','Evidentiary','N/A','All Courts','सभी न्यायालय','',''],
-        ['bsa-157','BSA','157','154','Question by party to his own witness (Hostile Witness)','पक्षकार द्वारा अपने ही साक्षी से प्रश्न (पक्षद्रोही साक्षी)','Court may permit party calling a witness to put cross-examination questions.','न्यायालय साक्षी बुलाने वाले पक्षकार को प्रतिपरीक्षा जैसे प्रश्न पूछने की अनुमति दे सकता है।','Evidentiary','N/A','All Courts','सभी न्यायालय','','']
+        // --- BSA <-> IEA ---
+        ["bsa-2","BSA","2","3","Definitions (Document, Evidence, Fact, Proved)","परिभाषाएँ (दस्तावेज़, साक्ष्य, तथ्य, साबित)","Defines key terms; expands Document and Evidence to explicitly include electronic/digital records.","प्रमुख परिभाषाएँ; दस्तावेज़ व साक्ष्य में इलेक्ट्रॉनिक/डिजिटल अभिलेख स्पष्ट रूप से शामिल।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-4","BSA","4","6","Relevancy of facts forming part of same transaction (Res Gestae)","एक ही संव्यवहार के भाग होने वाले तथ्यों की सुसंगति (रेस जेस्टे)","Facts so connected with a fact in issue as to form part of same transaction are relevant.","विवाद्यक तथ्य से इस प्रकार जुड़े तथ्य कि वे एक ही संव्यवहार के भाग हों, सुसंगत हैं।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-6","BSA","6","8","Motive, preparation and previous or subsequent conduct","हेतु, तैयारी और पूर्व का या पश्चात् का आचरण","Any fact showing motive, preparation, or conduct of a party/accused is relevant.","हेतु, तैयारी या पक्षकार/अभियुक्त का आचरण दर्शाने वाला कोई भी तथ्य सुसंगत है।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-15","BSA","15","17","Admission defined","स्वीकृति की परिभाषा","Statement (oral, documentary, or electronic) suggesting inference as to any fact in issue.","मौखिक, दस्तावेज़ी या इलेक्ट्रॉनिक कथन जो किसी विवाद्यक तथ्य का अनुमान इंगित करे।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-22","BSA","22","24","Confession caused by inducement, threat, coercion or promise","उत्प्रेरणा, धमकी, प्रपीड़न या वचन द्वारा कराई गई संस्वीकृति","Irrelevant in criminal proceedings if obtained by inducement, threat, coercion, or promise.","उत्प्रेरणा, धमकी, प्रपीड़न या वचन से प्राप्त संस्वीकृति आपराधिक कार्यवाही में विसंगत है।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-23-1","BSA","23(1)","25","Confession to police officer not to be proved","पुलिस अधिकारी से की गई संस्वीकृति का साबित न किया जाना","No confession made to a police officer shall be proved as against a person accused of any offence.","पुलिस अधिकारी से की गई कोई संस्वीकृति किसी अपराध के अभियुक्त के विरुद्ध साबित नहीं की जाएगी।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-23-2","BSA","23(2)","26 / 27","Confession by accused while in custody of police & Discovery Proviso","पुलिस अभिरक्षा में अभियुक्त की संस्वीकृति एवं बरामदगी परंतुक","Inadmissible unless before Magistrate; Proviso allows proving fact discovered in consequence of information.","मजिस्ट्रेट के समक्ष न होने पर अग्राह्य; परंतुक के तहत बरामदगी से जुड़ा भाग ग्राह्य।","Evidentiary","N/A","All Courts","सभी न्यायालय","Merges IEA 26 & 27 discovery proviso into BSA 23(2).","पुराने साक्ष्य अधिनियम की धारा 26 व 27 का बरामदगी परंतुक बीएसए 23(2) में शामिल।"],
+        ["bsa-26-a","BSA","26(a)","32(1)","Statement relating to cause of death (Dying Declaration)","मृत्यु के कारण से संबंधित कथन (मृत्युकालिक कथन)","Statement by person who is dead as to cause of death or circumstances of transaction.","मृत व्यक्ति द्वारा मृत्यु के कारण या संव्यवहार की परिस्थितियों के बारे में किया गया कथन।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-39","BSA","39","45","Opinions of experts","विशेषज्ञों की राय","Opinions of experts in science, art, handwriting, fingerprints, or digital evidence are relevant.","विज्ञान, कला, हस्तलेख, अंगुलिचिह्न या डिजिटल साक्ष्य विशेषज्ञों की राय सुसंगत है।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-57","BSA","57","62","Primary evidence","प्राथमिक साक्ष्य","Original document; adds explanations treating properly stored electronic/digital records as primary evidence.","मूल दस्तावेज़; उचित रूप से संग्रहीत इलेक्ट्रॉनिक/डिजिटल अभिलेख भी प्राथमिक साक्ष्य।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-58","BSA","58","63","Secondary evidence","द्वितीयक साक्ष्य","Certified copies, mechanical/electronic copies, oral/written admissions, and expert examination of voluminous docs.","प्रमाणित प्रतियाँ, यांत्रिक/इलेक्ट्रॉनिक प्रतियाँ, मौखिक/लिखित स्वीकृतियाँ।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-61","BSA","61","New","Electronic or digital record","इलेक्ट्रॉनिक या डिजिटल अभिलेख","No electronic/digital record shall be denied admissibility solely because it is in electronic form.","किसी इलेक्ट्रॉनिक/डिजिटल अभिलेख की ग्राह्यता केवल इलेक्ट्रॉनिक रूप के कारण अस्वीकार नहीं होगी।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-63","BSA","63","65B","Admissibility of electronic records (Certificate)","इलेक्ट्रॉनिक अभिलेखों की ग्राह्यता (प्रमाण-पत्र)","Requires Schedule certificate (Part A by person in charge of device, Part B by expert) with hash value.","अनुसूची प्रारूप में प्रमाण-पत्र (भाग A उपकरण प्रभारी, भाग B विशेषज्ञ) हैश वैल्यू सहित आवश्यक।","Evidentiary","N/A","All Courts","सभी न्यायालय","Replaces IEA 65B with mandatory standardized Schedule certificate.","पुराने 65B के स्थान पर हैश वैल्यू सहित निर्धारित अनुसूची प्रमाण-पत्र अनिवार्य।"],
+        ["bsa-104","BSA","104","101","Burden of proof","सबूत का भार","Whoever desires any Court to give judgment as to any legal right or liability must prove those facts.","जो कोई न्यायालय से विधिक अधिकार या दायित्व पर निर्णय चाहता है, उसे वे तथ्य साबित करने होंगे।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-105","BSA","105","102","On whom burden of proof lies","सबूत का भार किस पर होता है","Lies on that person who would fail if no evidence at all were given on either side.","उस व्यक्ति पर होता है जो दोनों ओर से कोई साक्ष्य न दिए जाने पर असफल हो जाएगा।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-109","BSA","109","106","Burden of proving fact especially within knowledge","विशेषतः ज्ञात तथ्य को साबित करने का भार","When any fact is especially within the knowledge of any person, burden of proving it is upon him.","जब कोई तथ्य किसी व्यक्ति के विशेष ज्ञान में हो, तो उसे साबित करने का भार उसी पर है।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-117","BSA","117","113A","Presumption as to abetment of suicide by a married woman","विवाहित स्त्री द्वारा आत्महत्या के दुष्प्रेरण के बारे में उपधारणा","Court may presume abetment if suicide occurs within 7 years of marriage and cruelty is shown.","विवाह के 7 वर्ष के भीतर आत्महत्या व क्रूरता साबित होने पर न्यायालय दुष्प्रेरण उपधारित कर सकेगा।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-118","BSA","118","113B","Presumption as to dowry death","दहेज मृत्यु के बारे में उपधारणा","Court shall presume dowry death if woman was subjected to cruelty/harassment soon before death.","मृत्यु से ठीक पूर्व क्रूरता/उत्पीड़न होने पर न्यायालय दहेज मृत्यु की उपधारणा करेगा।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-121","BSA","121","115","Estoppel","विबंध (एस्टोपेल)","Prevents a person from denying the truth of a thing intentionally caused another to believe and act upon.","किसी व्यक्ति को उस बात की सत्यता से मुकरने से रोकता है जिस पर दूसरे ने विश्वास कर कार्य किया।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-142","BSA","142","137","Examination-in-chief, Cross-examination, Re-examination","मुख्य परीक्षा, प्रतिपरीक्षा और पुनः परीक्षा","Defines the three stages of witness examination in court.","न्यायालय में साक्षी की परीक्षा के तीन चरणों को परिभाषित करता है।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-148","BSA","148","145","Cross-examination as to previous statements in writing","लेखबद्ध पूर्वतन कथनों के बारे में प्रतिपरीक्षा","To contradict witness by prior written statement, attention must be drawn to the specific parts.","पूर्व लिखित कथन से खंडन हेतु साक्षी का ध्यान उन विशिष्ट भागों की ओर आकर्षित करना आवश्यक।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-157","BSA","157","154","Question by party to his own witness (Hostile Witness)","पक्षकार द्वारा अपने ही साक्षी से प्रश्न (पक्षद्रोही साक्षी)","Court may permit party calling a witness to put cross-examination questions.","न्यायालय साक्षी बुलाने वाले पक्षकार को प्रतिपरीक्षा जैसे प्रश्न पूछने की अनुमति दे सकता है।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""],
+        ["bsa-168","BSA","168","165","Judge's power to put questions or order production","न्यायाधीश की प्रश्न पूछने या पेश करने का आदेश देने की शक्ति","Judge may ask any question in any form at any time to discover or obtain proper proof of relevant facts.","न्यायाधीश सुसंगत तथ्यों का उचित सबूत प्राप्त करने हेतु किसी भी समय कोई भी प्रश्न पूछ सकता है।","Evidentiary","N/A","All Courts","सभी न्यायालय","",""]
       ];
 
       function hydrateBuiltin() {
@@ -1320,15 +1370,15 @@
       var BUILTIN_DATA = hydrateBuiltin();
 
       /* ========================================================================
-         3. SAFE STORAGE & STATE
+         3. SAFE STORAGE & APPLICATION STATE
          ======================================================================== */
       var PAGE_SIZE = 40;
       var KEYS = {
-        LANG: 'adv_ms_mapper_lang',
-        BOOKMARKS: 'adv_ms_mapper_bookmarks',
-        NOTES: 'adv_ms_mapper_notes',
-        CUSTOM: 'adv_ms_mapper_custom_sections',
-        EXT_CACHE: 'adv_ms_mapper_ext_json_cache'
+        LANG: "adv_ms_mapper_lang",
+        BOOKMARKS: "adv_ms_mapper_bookmarks",
+        NOTES: "adv_ms_mapper_notes",
+        CUSTOM: "adv_ms_mapper_custom_sections",
+        EXT_CACHE: "adv_ms_mapper_ext_json_cache"
       };
 
       function safeGetLS(key, fallback) {
@@ -1344,7 +1394,7 @@
 
       function safeReadJSON(key, fallback) {
         try {
-          var raw = safeGetLS(key, '');
+          var raw = safeGetLS(key, "");
           return raw ? JSON.parse(raw) : fallback;
         } catch (e) { return fallback; }
       }
@@ -1354,135 +1404,143 @@
       }
 
       var state = {
-        lang: safeGetLS(KEYS.LANG, 'en') === 'hi' ? 'hi' : 'en',
-        search: '',
-        act: 'ALL',
-        status: 'ALL',
+        lang: safeGetLS(KEYS.LANG, "en") === "hi" ? "hi" : "en",
+        search: "",
+        act: "ALL",
+        status: "ALL",
         visibleLimit: PAGE_SIZE,
         bookmarks: new Set(safeReadJSON(KEYS.BOOKMARKS, [])),
         notes: safeReadJSON(KEYS.NOTES, {}),
         customSections: safeReadJSON(KEYS.CUSTOM, []),
-        externalSections: []
+        externalSections: [],
+        syncLog: []
       };
 
       var els = {};
       var toastTimer = null;
 
       /* ========================================================================
-         4. HELPER UTILITIES
+         4. UTILITY HELPERS
          ======================================================================== */
       function showToast(msg) {
         if (!els.toast) return;
         els.toast.textContent = msg;
-        els.toast.classList.add('show');
+        els.toast.classList.add("show");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () {
-          els.toast.classList.remove('show');
-        }, 2500);
+          els.toast.classList.remove("show");
+        }, 2600);
+      }
+
+      function dismissKeyboard() {
+        if (els.searchInput && document.activeElement === els.searchInput) {
+          els.searchInput.blur();
+        }
       }
 
       function escapeHtml(str) {
-        return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
       function escapeRegExp(str) {
-        return String(str).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       }
 
       function getBaseSecNum(sec) {
-        var m = String(sec || '').trim().match(/^\d+[A-Za-z]?/);
-        return m ? m[0] : String(sec || '').trim();
+        var m = String(sec || "").trim().match(/^\d+[A-Za-z]?/);
+        return m ? m[0] : String(sec || "").trim();
       }
 
       function getActMeta(act, lang) {
-        var isHi = lang === 'hi';
-        if (act === 'BNSS') {
+        var isHi = lang === "hi";
+        if (act === "BNSS") {
           return {
-            pair: isHi ? 'बीएनएसएस ↔ सीआरपीसी' : 'BNSS ↔ CrPC',
-            newShort: isHi ? 'बीएनएसएस' : 'BNSS',
-            oldShort: isHi ? 'सीआरपीसी' : 'CrPC',
-            newShortEn: 'BNSS',
-            oldShortEn: 'CrPC',
-            newFullEn: 'Bharatiya Nagarik Suraksha Sanhita',
-            oldFullEn: 'Code of Criminal Procedure',
-            newFull: isHi ? 'भारतीय नागरिक सुरक्षा संहिता, 2023' : 'BNSS, 2023',
-            oldFull: isHi ? 'दंड प्रक्रिया संहिता, 1973' : 'CrPC, 1973'
+            pair: isHi ? "बीएनएसएस ↔ सीआरपीसी" : "BNSS ↔ CrPC",
+            newShort: isHi ? "बीएनएसएस" : "BNSS",
+            oldShort: isHi ? "सीआरपीसी" : "CrPC",
+            newShortEn: "BNSS",
+            oldShortEn: "CrPC",
+            newFullEn: "Bharatiya Nagarik Suraksha Sanhita",
+            oldFullEn: "Code of Criminal Procedure",
+            newFull: isHi ? "भारतीय नागरिक सुरक्षा संहिता, 2023" : "BNSS, 2023",
+            oldFull: isHi ? "दंड प्रक्रिया संहिता, 1973" : "CrPC, 1973"
           };
         }
-        if (act === 'BSA') {
+        if (act === "BSA") {
           return {
-            pair: isHi ? 'बीएसए ↔ साक्ष्य अधिनियम' : 'BSA ↔ IEA',
-            newShort: isHi ? 'बीएसए' : 'BSA',
-            oldShort: isHi ? 'साक्ष्य अधि.' : 'IEA',
-            newShortEn: 'BSA',
-            oldShortEn: 'IEA',
-            newFullEn: 'Bharatiya Sakshya Adhiniyam',
-            oldFullEn: 'Indian Evidence Act',
-            newFull: isHi ? 'भारतीय साक्ष्य अधिनियम, 2023' : 'BSA, 2023',
-            oldFull: isHi ? 'भारतीय साक्ष्य अधिनियम, 1872' : 'IEA, 1872'
+            pair: isHi ? "बीएसए ↔ साक्ष्य अधिनियम" : "BSA ↔ IEA",
+            newShort: isHi ? "बीएसए" : "BSA",
+            oldShort: isHi ? "साक्ष्य अधि." : "IEA",
+            newShortEn: "BSA",
+            oldShortEn: "IEA",
+            newFullEn: "Bharatiya Sakshya Adhiniyam",
+            oldFullEn: "Indian Evidence Act",
+            newFull: isHi ? "भारतीय साक्ष्य अधिनियम, 2023" : "BSA, 2023",
+            oldFull: isHi ? "भारतीय साक्ष्य अधिनियम, 1872" : "IEA, 1872"
           };
         }
         return {
-          pair: isHi ? 'बीएनएस ↔ आईपीसी' : 'BNS ↔ IPC',
-          newShort: isHi ? 'बीएनएस' : 'BNS',
-          oldShort: isHi ? 'आईपीसी' : 'IPC',
-          newShortEn: 'BNS',
-          oldShortEn: 'IPC',
-          newFullEn: 'Bharatiya Nyaya Sanhita',
-          oldFullEn: 'Indian Penal Code',
-          newFull: isHi ? 'भारतीय न्याय संहिता, 2023' : 'BNS, 2023',
-          oldFull: isHi ? 'भारतीय दंड संहिता, 1860' : 'IPC, 1860'
+          pair: isHi ? "बीएनएस ↔ आईपीसी" : "BNS ↔ IPC",
+          newShort: isHi ? "बीएनएस" : "BNS",
+          oldShort: isHi ? "आईपीसी" : "IPC",
+          newShortEn: "BNS",
+          oldShortEn: "IPC",
+          newFullEn: "Bharatiya Nyaya Sanhita",
+          oldFullEn: "Indian Penal Code",
+          newFull: isHi ? "भारतीय न्याय संहिता, 2023" : "BNS, 2023",
+          oldFull: isHi ? "भारतीय दंड संहिता, 1860" : "IPC, 1860"
         };
       }
 
       function getBailBadgeClass(val) {
-        if (val === 'Bailable') return 'badge-green';
-        if (val === 'Non-Bailable') return 'badge-red';
-        if (val === 'Evidentiary') return 'badge-blue';
-        return 'badge-amber';
+        if (val === "Bailable") return "badge-green";
+        if (val === "Non-Bailable") return "badge-red";
+        if (val === "Evidentiary") return "badge-blue";
+        return "badge-amber";
       }
 
       function getCogBadgeClass(val) {
-        if (val === 'Cognizable') return 'badge-red';
-        if (val === 'Non-Cognizable') return 'badge-green';
-        return 'badge-slate';
+        if (val === "Cognizable") return "badge-red";
+        if (val === "Non-Cognizable") return "badge-green";
+        return "badge-slate";
       }
 
       function copyText(text) {
         try {
-          var ta = document.createElement('textarea');
+          var ta = document.createElement("textarea");
           ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.left = '-9999px';
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
           document.body.appendChild(ta);
           ta.select();
-          document.execCommand('copy');
+          document.execCommand("copy");
           document.body.removeChild(ta);
         } catch (e) {}
         showToast(UI[state.lang].toasts.copied);
       }
 
       function buildExternalUrls(sec) {
-        var meta = getActMeta(sec.act, 'en');
+        var meta = getActMeta(sec.act, "en");
         var baseNew = getBaseSecNum(sec.newSec);
-        var rawOld = String(sec.oldSec || '').trim();
-        var hasOld = rawOld && rawOld.toLowerCase() !== 'new' && rawOld !== '—';
-        var baseOld = hasOld ? getBaseSecNum(rawOld) : '';
+        var rawOld = String(sec.oldSec || "").trim();
+        var hasOld = rawOld && rawOld.toLowerCase() !== "new" && rawOld !== "—";
+        var baseOld = hasOld ? getBaseSecNum(rawOld) : "";
 
-        var advNewUrl = 'https://www.google.com/search?q=' + encodeURIComponent('site:advocatekhoj.com "' + meta.newFullEn + '" "Section ' + baseNew + '"');
+        var advNewUrl = "https://www.google.com/search?q=" + encodeURIComponent("site:advocatekhoj.com \"" + meta.newFullEn + "\" \"Section " + baseNew + "\"");
         var advOldUrl = hasOld
-          ? ('https://www.google.com/search?q=' + encodeURIComponent('site:advocatekhoj.com "' + meta.oldFullEn + '" "Section ' + baseOld + '"'))
-          : '';
-        var kanoonQuery = meta.newShortEn + ' ' + baseNew + (hasOld ? (' ' + meta.oldShortEn + ' ' + baseOld) : '');
-        var kanoonUrl = 'https://indiankanoon.org/search/?formInput=' + encodeURIComponent(kanoonQuery);
+          ? ("https://www.google.com/search?q=" + encodeURIComponent("site:advocatekhoj.com \"" + meta.oldFullEn + "\" \"Section " + baseOld + "\""))
+          : "";
+        var advOldLabel = hasOld ? (meta.oldShortEn + " " + baseOld + " on AdvocateKhoj ↗") : "";
+        var kanoonQuery = meta.newShortEn + " " + baseNew + (hasOld ? (" " + meta.oldShortEn + " " + baseOld) : "");
+        var kanoonUrl = "https://indiankanoon.org/search/?formInput=" + encodeURIComponent(kanoonQuery);
 
-        return { advNewUrl: advNewUrl, advOldUrl: advOldUrl, kanoonUrl: kanoonUrl };
+        return { advNewUrl: advNewUrl, advOldUrl: advOldUrl, advOldLabel: advOldLabel, kanoonUrl: kanoonUrl };
       }
 
       function getAllSections() {
@@ -1492,8 +1550,8 @@
 
         for (i = 0; i < state.externalSections.length; i++) {
           item = state.externalSections[i];
-          ek = item.act + ':' + String(item.newSec).toLowerCase().replace(/\s+/g, '');
-          bk = item.act + ':' + getBaseSecNum(item.newSec).toLowerCase();
+          ek = item.act + ":" + String(item.newSec).toLowerCase().replace(/\s+/g, "");
+          bk = item.act + ":" + getBaseSecNum(item.newSec).toLowerCase();
           if (!extByExact[ek]) extByExact[ek] = item;
           if (!extByBase[bk]) extByBase[bk] = item;
         }
@@ -1505,16 +1563,19 @@
         function pushCore(arr) {
           for (var j = 0; j < arr.length; j++) {
             var c = arr[j];
-            var cek = c.act + ':' + String(c.newSec).toLowerCase().replace(/\s+/g, '');
-            var cbk = c.act + ':' + getBaseSecNum(c.newSec).toLowerCase();
+            var cek = c.act + ":" + String(c.newSec).toLowerCase().replace(/\s+/g, "");
+            var cbk = c.act + ":" + getBaseSecNum(c.newSec).toLowerCase();
             if (!seenExact[cek]) {
               seenExact[cek] = true;
               seenBaseBuiltin[cbk] = true;
               var match = extByExact[cek] || extByBase[cbk];
-              if (match && match.fullText) {
+              if (match) {
                 var copyObj = {};
-                for (var k in c) { if (Object.prototype.hasOwnProperty.call(c, k)) copyObj[k] = c[k]; }
-                copyObj.fullText = c.fullText || match.fullText;
+                for (var k in c) {
+                  if (Object.prototype.hasOwnProperty.call(c, k)) copyObj[k] = c[k];
+                }
+                if (match.fullText) copyObj.fullText = c.fullText || match.fullText;
+                if (match.chapter) copyObj.chapter = c.chapter || match.chapter;
                 combined.push(copyObj);
               } else {
                 combined.push(c);
@@ -1528,8 +1589,8 @@
 
         for (i = 0; i < state.externalSections.length; i++) {
           item = state.externalSections[i];
-          ek = item.act + ':' + String(item.newSec).toLowerCase().replace(/\s+/g, '');
-          bk = item.act + ':' + getBaseSecNum(item.newSec).toLowerCase();
+          ek = item.act + ":" + String(item.newSec).toLowerCase().replace(/\s+/g, "");
+          bk = item.act + ":" + getBaseSecNum(item.newSec).toLowerCase();
           if (!seenExact[ek] && !seenBaseBuiltin[bk]) {
             seenExact[ek] = true;
             combined.push(item);
@@ -1538,45 +1599,55 @@
         return combined;
       }
 
+      function getActBreakdown(list) {
+        var bns = 0, bnss = 0, bsa = 0;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].act === "BNS") bns++;
+          else if (list[i].act === "BNSS") bnss++;
+          else if (list[i].act === "BSA") bsa++;
+        }
+        return { total: list.length, bns: bns, bnss: bnss, bsa: bsa };
+      }
+
       /* ========================================================================
          5. STRICT ACT-SCOPED SEARCH ENGINE
          ======================================================================== */
       function matchesSectionToken(fieldVal, numToken) {
-        var val = String(fieldVal || '').trim().toLowerCase();
-        var tok = String(numToken || '').trim().toLowerCase();
-        if (!val || !tok || val === 'new' || val === '—') return 0;
+        var val = String(fieldVal || "").trim().toLowerCase();
+        var tok = String(numToken || "").trim().toLowerCase();
+        if (!val || !tok || val === "new" || val === "—") return 0;
         if (val === tok) return 200;
         var esc = escapeRegExp(tok);
         var endsWithLetter = /[a-z]$/.test(tok);
-        var re = new RegExp('(?:^|[^0-9a-zA-Z])' + esc + (endsWithLetter ? '(?=$|[^0-9a-zA-Z])' : '(?=$|[^0-9])'), 'i');
+        var re = new RegExp("(?:^|[^0-9a-zA-Z])" + esc + (endsWithLetter ? "(?=$|[^0-9a-zA-Z])" : "(?=$|[^0-9])"), "i");
         return re.test(val) ? 120 : 0;
       }
 
       function parseSearchQuery(rawQuery) {
-        var cleaned = String(rawQuery || '')
+        var cleaned = String(rawQuery || "")
           .toLowerCase()
-          .replace(/\b(?:sec\.?|section|s\.)\s*/gi, ' ')
-          .replace(/धारा\s*/g, ' ')
-          .replace(/cr\.p\.c\.?/gi, 'crpc')
-          .replace(/i\.p\.c\.?/gi, 'ipc')
-          .replace(/i\.e\.a\.?/gi, 'iea')
+          .replace(/\b(?:sec\.?|section|s\.)\s*/gi, " ")
+          .replace(/धारा\s*/g, " ")
+          .replace(/cr\.p\.c\.?/gi, "crpc")
+          .replace(/i\.p\.c\.?/gi, "ipc")
+          .replace(/i\.e\.a\.?/gi, "iea")
           .trim();
 
         var tokens = cleaned.split(/\s+/).filter(Boolean);
         var actMap = {
-          ipc: { act: 'BNS', field: 'oldSec' },
-          'आईपीसी': { act: 'BNS', field: 'oldSec' },
-          crpc: { act: 'BNSS', field: 'oldSec' },
-          'सीआरपीसी': { act: 'BNSS', field: 'oldSec' },
-          iea: { act: 'BSA', field: 'oldSec' },
-          evidence: { act: 'BSA', field: 'oldSec' },
-          'साक्ष्य': { act: 'BSA', field: 'oldSec' },
-          bns: { act: 'BNS', field: 'newSec' },
-          'बीएनएस': { act: 'BNS', field: 'newSec' },
-          bnss: { act: 'BNSS', field: 'newSec' },
-          'बीएनएसएस': { act: 'BNSS', field: 'newSec' },
-          bsa: { act: 'BSA', field: 'newSec' },
-          'बीएसए': { act: 'BSA', field: 'newSec' }
+          ipc: { act: "BNS", field: "oldSec" },
+          "आईपीसी": { act: "BNS", field: "oldSec" },
+          crpc: { act: "BNSS", field: "oldSec" },
+          "सीआरपीसी": { act: "BNSS", field: "oldSec" },
+          iea: { act: "BSA", field: "oldSec" },
+          evidence: { act: "BSA", field: "oldSec" },
+          "साक्ष्य": { act: "BSA", field: "oldSec" },
+          bns: { act: "BNS", field: "newSec" },
+          "बीएनएस": { act: "BNS", field: "newSec" },
+          bnss: { act: "BNSS", field: "newSec" },
+          "बीएनएसएस": { act: "BNSS", field: "newSec" },
+          bsa: { act: "BSA", field: "newSec" },
+          "बीएसए": { act: "BSA", field: "newSec" }
         };
 
         var actSpec = null;
@@ -1584,7 +1655,7 @@
         var keywordTokens = [];
 
         for (var i = 0; i < tokens.length; i++) {
-          var tok = tokens[i].replace(/^[^a-z0-9\u0900-\u097f]+|[^a-z0-9\u0900-\u097f()]+$/g, '');
+          var tok = tokens[i].replace(/^[^a-z0-9\u0900-\u097f]+|[^a-z0-9\u0900-\u097f()]+$/g, "");
           if (!tok) continue;
           if (!actSpec && actMap[tok]) {
             actSpec = actMap[tok];
@@ -1629,8 +1700,9 @@
             item.heading, item.headingHi,
             item.punishment, item.punishmentHi,
             item.alert, item.alertHi,
+            item.chapter, item.fullText,
             item.bailable, item.cognizable
-          ].join(' ').toLowerCase();
+          ].join(" ").toLowerCase();
 
           for (var k = 0; k < parsed.keywordTokens.length; k++) {
             if (hay.indexOf(parsed.keywordTokens[k]) !== -1) {
@@ -1648,16 +1720,43 @@
       /* ========================================================================
          6. RENDERING & UI UPDATES
          ======================================================================== */
+      function updateDatasetDiagnosticsUI() {
+        var allStats = getActBreakdown(getAllSections());
+        if (els.datasetSummaryText) {
+          els.datasetSummaryText.textContent =
+            "Active: " + allStats.total + " sections (" +
+            allStats.bns + " BNS, " + allStats.bnss + " BNSS, " + allStats.bsa + " BSA) · External Cached: " +
+            state.externalSections.length;
+        }
+        if (els.syncDiagLog) {
+          els.syncDiagLog.textContent = state.syncLog.length
+            ? state.syncLog.join("\n")
+            : "No external sync run yet.";
+        }
+      }
+
+      function showDatasetError(msg) {
+        if (!els.datasetErrorBox) return;
+        if (msg) {
+          els.datasetErrorBox.textContent = msg;
+          els.datasetErrorBox.classList.add("visible");
+        } else {
+          els.datasetErrorBox.textContent = "";
+          els.datasetErrorBox.classList.remove("visible");
+        }
+      }
+
       function updateSyncBadge() {
         var t = UI[state.lang];
-        els.uiSyncStatus.textContent = state.externalSections.length > 0
-          ? t.synced(state.externalSections.length)
-          : t.offline;
+        var extCount = state.externalSections.length;
+        var totalActive = getAllSections().length;
+        els.uiSyncStatus.textContent = extCount > 0 ? t.synced(totalActive) : t.offline;
+        updateDatasetDiagnosticsUI();
       }
 
       function updateBookmarkTabCount() {
         var t = UI[state.lang];
-        els.tabBookmarks.textContent = t.tabs.BOOKMARKS + ' (' + state.bookmarks.size + ')';
+        els.tabBookmarks.textContent = t.tabs.BOOKMARKS + " (" + state.bookmarks.size + ")";
       }
 
       function applyLanguageUI() {
@@ -1676,13 +1775,34 @@
         updateBookmarkTabCount();
         els.pillAll.textContent = t.pills.ALL;
         els.pillBailable.textContent = t.pills.BAILABLE;
-        els.pillNonBailable.textContent = t.pills['NON-BAILABLE'];
+        els.pillNonBailable.textContent = t.pills["NON-BAILABLE"];
         els.pillCognizable.textContent = t.pills.COGNIZABLE;
-        els.pillNonCognizable.textContent = t.pills['NON-COGNIZABLE'];
+        els.pillNonCognizable.textContent = t.pills["NON-COGNIZABLE"];
         els.uiFooterText.textContent = t.footer;
-        els.langBtnEn.classList.toggle('active', state.lang === 'en');
-        els.langBtnHi.classList.toggle('active', state.lang === 'hi');
+        els.langBtnEn.classList.toggle("active", state.lang === "en");
+        els.langBtnHi.classList.toggle("active", state.lang === "hi");
         updateSyncBadge();
+      }
+
+      function openAddModalPrefilled(q) {
+        dismissKeyboard();
+        els.addSectionForm.reset();
+        if (q) {
+          var parsed = parseSearchQuery(q);
+          if (parsed.actSpec) {
+            document.getElementById("fAct").value = parsed.actSpec.act;
+            if (parsed.sectionTokens[0]) {
+              if (parsed.actSpec.field === "oldSec") {
+                document.getElementById("fOldSec").value = parsed.sectionTokens[0];
+              } else {
+                document.getElementById("fNewSec").value = parsed.sectionTokens[0];
+              }
+            }
+          } else if (parsed.sectionTokens[0]) {
+            document.getElementById("fNewSec").value = parsed.sectionTokens[0];
+          }
+        }
+        els.addModal.classList.add("open");
       }
 
       function render() {
@@ -1692,16 +1812,16 @@
 
         for (var i = 0; i < all.length; i++) {
           var item = all[i];
-          if (state.act === 'BOOKMARKS') {
+          if (state.act === "BOOKMARKS") {
             if (!state.bookmarks.has(item.id)) continue;
-          } else if (state.act !== 'ALL' && item.act !== state.act) {
+          } else if (state.act !== "ALL" && item.act !== state.act) {
             continue;
           }
 
-          if (state.status === 'BAILABLE' && item.bailable !== 'Bailable') continue;
-          if (state.status === 'NON-BAILABLE' && item.bailable !== 'Non-Bailable') continue;
-          if (state.status === 'COGNIZABLE' && item.cognizable !== 'Cognizable') continue;
-          if (state.status === 'NON-COGNIZABLE' && item.cognizable !== 'Non-Cognizable') continue;
+          if (state.status === "BAILABLE" && item.bailable !== "Bailable") continue;
+          if (state.status === "NON-BAILABLE" && item.bailable !== "Non-Bailable") continue;
+          if (state.status === "COGNIZABLE" && item.cognizable !== "Cognizable") continue;
+          if (state.status === "NON-COGNIZABLE" && item.cognizable !== "Non-Cognizable") continue;
 
           var sc = scoreMatch(item, state.search);
           if (sc > 0) filtered.push({ item: item, score: sc });
@@ -1715,152 +1835,129 @@
         updateBookmarkTabCount();
 
         if (filtered.length === 0) {
-          els.loadMoreWrap.style.display = 'none';
+          els.loadMoreWrap.style.display = "none";
           var q = state.search.trim();
-          var fq = q || 'BNS BNSS BSA bare act';
-          var advUrl = 'https://www.google.com/search?q=' + encodeURIComponent('site:advocatekhoj.com ' + fq);
-          var icUrl = 'https://www.google.com/search?q=' + encodeURIComponent('site:indiacode.nic.in ' + fq);
-          var ikUrl = 'https://indiankanoon.org/search/?formInput=' + encodeURIComponent(q || 'BNS BNSS BSA');
+          var fq = q || "BNS BNSS BSA bare act";
+          var advUrl = "https://www.google.com/search?q=" + encodeURIComponent("site:advocatekhoj.com " + fq);
+          var icUrl = "https://www.google.com/search?q=" + encodeURIComponent("site:indiacode.nic.in " + fq);
+          var ikUrl = "https://indiankanoon.org/search/?formInput=" + encodeURIComponent(q || "BNS BNSS BSA");
 
           els.cardsGrid.innerHTML =
-            '<div class="empty-state">' +
-              '<h3>' + escapeHtml(t.emptyTitle) + '</h3>' +
-              '<p>' + escapeHtml(t.emptySub) + '</p>' +
-              '<div class="fallback-links">' +
-                '<a class="fallback-btn" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" href="' + escapeHtml(advUrl) + '">AdvocateKhoj ↗</a>' +
-                '<a class="fallback-btn" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" href="' + escapeHtml(icUrl) + '">India Code ↗</a>' +
-                '<a class="fallback-btn" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" href="' + escapeHtml(ikUrl) + '">Indian Kanoon ↗</a>' +
-              '</div>' +
-              '<button type="button" class="btn-gold" id="emptyAddLocalBtn" style="margin-top:6px;">' + escapeHtml(t.addLocalBtn) + '</button>' +
-            '</div>';
-
-          var emptyBtn = document.getElementById('emptyAddLocalBtn');
-          if (emptyBtn) {
-            emptyBtn.addEventListener('click', function () { openAddModalPrefilled(q); });
-          }
+            "<div class=\"empty-state\">" +
+              "<h3>" + escapeHtml(t.emptyTitle) + "</h3>" +
+              "<p>" + escapeHtml(t.emptySub) + "</p>" +
+              "<div class=\"fallback-links\">" +
+                "<a class=\"fallback-btn\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"" + escapeHtml(advUrl) + "\">AdvocateKhoj ↗</a>" +
+                "<a class=\"fallback-btn\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"" + escapeHtml(icUrl) + "\">India Code ↗</a>" +
+                "<a class=\"fallback-btn\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"" + escapeHtml(ikUrl) + "\">Indian Kanoon ↗</a>" +
+              "</div>" +
+              "<button type=\"button\" class=\"btn-gold\" data-action=\"empty-add\" style=\"margin-top:6px;\">" + escapeHtml(t.addLocalBtn) + "</button>" +
+            "</div>";
           return;
         }
 
         var visible = filtered.slice(0, state.visibleLimit);
         if (filtered.length > state.visibleLimit) {
-          els.loadMoreWrap.style.display = 'flex';
+          els.loadMoreWrap.style.display = "flex";
           els.loadMoreBtn.textContent = t.loadMoreBtn(visible.length, filtered.length);
         } else {
-          els.loadMoreWrap.style.display = 'none';
+          els.loadMoreWrap.style.display = "none";
         }
 
         var html = [];
         for (var v = 0; v < visible.length; v++) {
           var sec = visible[v].item;
           var meta = getActMeta(sec.act, state.lang);
-          var isHi = state.lang === 'hi';
+          var isHi = state.lang === "hi";
           var heading = isHi ? (sec.headingHi || sec.heading) : sec.heading;
           var punishment = isHi ? (sec.punishmentHi || sec.punishment) : sec.punishment;
           var triable = isHi ? (sec.triableHi || sec.triable) : sec.triable;
           var alertText = isHi ? (sec.alertHi || sec.alert) : sec.alert;
           var isBm = state.bookmarks.has(sec.id);
-          var savedNote = state.notes[sec.id] || '';
-          var isNew = String(sec.oldSec).toLowerCase() === 'new';
-          var oldDisp = isNew ? t.newProvision : (meta.oldShort + ' ' + sec.oldSec);
+          var savedNote = state.notes[sec.id] || "";
+          var rawOld = String(sec.oldSec || "").trim();
+          var isNew = rawOld.toLowerCase() === "new";
+          var hasOld = rawOld && !isNew && rawOld !== "—";
+          var oldDisp = isNew ? t.newProvision : (hasOld ? (meta.oldShort + " " + rawOld) : "");
           var bailLbl = t.bailMap[sec.bailable] || sec.bailable;
-          var cogLbl = t.cogMap[sec.cognizable] || '';
+          var cogLbl = t.cogMap[sec.cognizable] || "";
           var urls = buildExternalUrls(sec);
 
           html.push(
-            '<article class="law-card" data-id="' + escapeHtml(sec.id) + '">' +
-              '<div class="card-top">' +
-                '<div class="card-top-left">' +
-                  '<div class="act-pair-tag">' +
-                    '<span>' + escapeHtml(meta.pair) + '</span>' +
-                    (isNew ? '<span class="tag-pill">' + escapeHtml(t.newBadge) + '</span>' : '') +
-                    (sec.isCustom ? '<span class="tag-pill">' + escapeHtml(t.customBadge) + '</span>' : '') +
-                    (sec.isExternal ? '<span class="tag-pill">' + escapeHtml(t.extBadge) + '</span>' : '') +
-                  '</div>' +
-                  '<div class="section-pill">' +
-                    '<span>' + escapeHtml(meta.newShort + ' ' + sec.newSec) + '</span>' +
-                    '<span class="arrow">↔</span>' +
-                    '<span class="old-sec">' + escapeHtml(oldDisp) + '</span>' +
-                  '</div>' +
-                '</div>' +
-                '<button type="button" class="bookmark-btn ' + (isBm ? 'bookmarked' : '') + '" data-action="bookmark" data-id="' + escapeHtml(sec.id) + '" aria-label="Bookmark">' + (isBm ? '★' : '☆') + '</button>' +
-              '</div>' +
-              '<h2 class="section-heading">' + escapeHtml(heading) + '</h2>' +
-              '<div class="punishment-box">' +
-                '<span class="punishment-label">' + escapeHtml(t.boxLabel[sec.act] || 'Rule') + '</span>' +
+            "<article class=\"law-card\" data-id=\"" + escapeHtml(sec.id) + "\">" +
+              "<div class=\"card-top\">" +
+                "<div class=\"card-top-left\">" +
+                  "<div class=\"act-pair-tag\">" +
+                    "<span>" + escapeHtml(meta.pair) + "</span>" +
+                    (isNew ? "<span class=\"tag-pill\">" + escapeHtml(t.newBadge) + "</span>" : "") +
+                    (sec.isCustom ? "<span class=\"tag-pill\">" + escapeHtml(t.customBadge) + "</span>" : "") +
+                    (sec.isExternal ? "<span class=\"tag-pill\">" + escapeHtml(t.extBadge) + "</span>" : "") +
+                  "</div>" +
+                  "<div class=\"section-pill\">" +
+                    "<span>" + escapeHtml(meta.newShort + " " + sec.newSec) + "</span>" +
+                    (oldDisp ? "<span class=\"arrow\">↔</span><span class=\"old-sec\">" + escapeHtml(oldDisp) + "</span>" : "") +
+                  "</div>" +
+                  (sec.chapter ? "<div class=\"chapter-pill\">" + escapeHtml(sec.chapter) + "</div>" : "") +
+                "</div>" +
+                "<button type=\"button\" class=\"bookmark-btn " + (isBm ? "bookmarked" : "") + "\" data-action=\"bookmark\" data-id=\"" + escapeHtml(sec.id) + "\" aria-label=\"Bookmark\">" + (isBm ? "★" : "☆") + "</button>" +
+              "</div>" +
+              "<h2 class=\"section-heading\">" + escapeHtml(heading) + "</h2>" +
+              "<div class=\"punishment-box\">" +
+                "<span class=\"punishment-label\">" + escapeHtml(t.boxLabel[sec.act] || "Summary") + "</span>" +
                 escapeHtml(punishment) +
-              '</div>' +
-              '<div class="badges-wrap">' +
-                (bailLbl ? '<span class="badge ' + getBailBadgeClass(sec.bailable) + '">' + escapeHtml(bailLbl) + '</span>' : '') +
-                (cogLbl ? '<span class="badge ' + getCogBadgeClass(sec.cognizable) + '">' + escapeHtml(cogLbl) + '</span>' : '') +
-                (triable && triable !== 'N/A' ? '<span class="badge badge-slate">⚖ ' + escapeHtml(triable) + '</span>' : '') +
-              '</div>' +
-              (alertText ? '<div class="courtroom-alert"><strong>' + escapeHtml(t.courtAlert) + '</strong> ' + escapeHtml(alertText) + '</div>' : '') +
-              '<div class="card-actions">' +
-                '<button type="button" class="card-btn" data-action="copy" data-id="' + escapeHtml(sec.id) + '">' + escapeHtml(t.copyBtn) + '</button>' +
-                '<button type="button" class="card-btn ' + (savedNote ? 'has-note' : '') + '" data-action="toggle-note" data-id="' + escapeHtml(sec.id) + '">' + escapeHtml(savedNote ? t.noteSavedBtn : t.noteBtn) + '</button>' +
-                (sec.fullText ? '<button type="button" class="card-btn" data-action="toggle-bare-act" data-id="' + escapeHtml(sec.id) + '">' + escapeHtml(t.bareActBtn) + '</button>' : '') +
-                '<a class="card-link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" href="' + escapeHtml(urls.advNewUrl) + '">' + escapeHtml(t.advNewBtn) + '</a>' +
-                (urls.advOldUrl ? '<a class="card-link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" href="' + escapeHtml(urls.advOldUrl) + '">' + escapeHtml(t.advOldBtn) + '</a>' : '') +
-                '<a class="card-link" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" href="' + escapeHtml(urls.kanoonUrl) + '">' + escapeHtml(t.kanoonBtn) + '</a>' +
-              '</div>' +
-              (sec.fullText ? '<div class="bare-act-drawer" id="bare-act-' + escapeHtml(sec.id) + '">' + escapeHtml(sec.fullText) + '</div>' : '') +
-              '<div class="note-drawer" id="note-drawer-' + escapeHtml(sec.id) + '">' +
-                '<textarea class="note-textarea" data-note-id="' + escapeHtml(sec.id) + '" placeholder="' + escapeHtml(t.notePlaceholder) + '">' + escapeHtml(savedNote) + '</textarea>' +
-                '<div class="note-hint">' + escapeHtml(t.noteHint) + '</div>' +
-              '</div>' +
-            '</article>'
+              "</div>" +
+              "<div class=\"badges-wrap\">" +
+                "<span class=\"badge " + getBailBadgeClass(sec.bailable) + "\">" + escapeHtml(bailLbl) + "</span>" +
+                (cogLbl ? "<span class=\"badge " + getCogBadgeClass(sec.cognizable) + "\">" + escapeHtml(cogLbl) + "</span>" : "") +
+                (triable && triable !== "N/A" && triable !== "लागू नहीं" ? "<span class=\"badge badge-slate\">⚖ " + escapeHtml(triable) + "</span>" : "") +
+              "</div>" +
+              (alertText ? "<div class=\"courtroom-alert\"><strong>" + escapeHtml(t.courtAlert) + "</strong> " + escapeHtml(alertText) + "</div>" : "") +
+              "<div class=\"card-actions\">" +
+                "<button type=\"button\" class=\"card-btn\" data-action=\"copy\" data-id=\"" + escapeHtml(sec.id) + "\">" + escapeHtml(t.copyBtn) + "</button>" +
+                "<button type=\"button\" class=\"card-btn " + (savedNote ? "has-note" : "") + "\" data-action=\"toggle-note\" data-id=\"" + escapeHtml(sec.id) + "\">" + escapeHtml(savedNote ? t.noteSavedBtn : t.noteBtn) + "</button>" +
+                (sec.fullText ? "<button type=\"button\" class=\"card-btn\" data-action=\"toggle-bare-act\" data-id=\"" + escapeHtml(sec.id) + "\">" + escapeHtml(t.bareActBtn) + "</button>" : "") +
+                "<a class=\"card-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"" + escapeHtml(urls.advNewUrl) + "\">" + escapeHtml(t.advNewBtn) + "</a>" +
+                (urls.advOldUrl ? "<a class=\"card-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"" + escapeHtml(urls.advOldUrl) + "\">" + escapeHtml(urls.advOldLabel) + "</a>" : "") +
+                "<a class=\"card-link\" target=\"_blank\" rel=\"noopener noreferrer\" href=\"" + escapeHtml(urls.kanoonUrl) + "\">" + escapeHtml(t.kanoonBtn) + "</a>" +
+              "</div>" +
+              (sec.fullText ? "<div class=\"bare-act-drawer\" id=\"bare-act-" + escapeHtml(sec.id) + "\">" + escapeHtml(sec.fullText) + "</div>" : "") +
+              "<div class=\"note-drawer\" id=\"note-drawer-" + escapeHtml(sec.id) + "\">" +
+                "<textarea class=\"note-textarea\" data-note-id=\"" + escapeHtml(sec.id) + "\" placeholder=\"" + escapeHtml(t.notePlaceholder) + "\">" + escapeHtml(savedNote) + "</textarea>" +
+                "<div class=\"note-hint\">" + escapeHtml(t.noteHint) + "</div>" +
+              "</div>" +
+            "</article>"
           );
         }
 
-        els.cardsGrid.innerHTML = html.join('');
+        els.cardsGrid.innerHTML = html.join("");
       }
 
       /* ========================================================================
-         7. KEYBOARD DISMISSAL & MODAL HELPERS
-         ======================================================================== */
-      function dismissKeyboard() {
-        try {
-          if (document.activeElement === els.searchInput) {
-            els.searchInput.blur();
-          }
-        } catch (e) {}
-      }
-
-      function openAddModalPrefilled(q) {
-        dismissKeyboard();
-        els.addSectionForm.reset();
-        if (q) {
-          var m = q.match(/\d+[a-zA-Z0-9()]*/);
-          if (m) document.getElementById('fOldSec').value = m[0];
-        }
-        els.addModal.classList.add('open');
-      }
-
-      /* ========================================================================
-         8. ASYNC INDEXEDDB & REPO JSON AUTO-SYNC (NON-BLOCKING)
+         7. INDEXEDDB CACHE & UNIVERSAL HUGGING FACE JSON/JSONL SYNC
          ======================================================================== */
       function openMapperDB() {
         return new Promise(function (resolve, reject) {
-          try {
-            if (!window.indexedDB) return reject(new Error('No IndexedDB'));
-            var req = window.indexedDB.open('AdvMsLawMapperDB', 1);
-            req.onupgradeneeded = function (ev) {
-              var db = ev.target.result;
-              if (!db.objectStoreNames.contains('datasets')) {
-                db.createObjectStore('datasets');
-              }
-            };
-            req.onsuccess = function () { resolve(req.result); };
-            req.onerror = function () { reject(req.error); };
-          } catch (e) { reject(e); }
+          if (!window.indexedDB) {
+            reject(new Error("No IndexedDB"));
+            return;
+          }
+          var req = window.indexedDB.open("AdvManishLawMapperDB", 1);
+          req.onupgradeneeded = function (e) {
+            var db = e.target.result;
+            if (!db.objectStoreNames.contains("datasets")) {
+              db.createObjectStore("datasets");
+            }
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
         });
       }
 
       function saveDatasetCache(data) {
         return openMapperDB().then(function (db) {
           return new Promise(function (resolve) {
-            var tx = db.transaction('datasets', 'readwrite');
-            tx.objectStore('datasets').put(data, KEYS.EXT_CACHE);
+            var tx = db.transaction("datasets", "readwrite");
+            tx.objectStore("datasets").put(data, KEYS.EXT_CACHE);
             tx.oncomplete = function () { db.close(); resolve(true); };
             tx.onerror = function () { db.close(); resolve(false); };
           });
@@ -1870,53 +1967,89 @@
       function loadDatasetCache() {
         return openMapperDB().then(function (db) {
           return new Promise(function (resolve) {
-            var tx = db.transaction('datasets', 'readonly');
-            var req = tx.objectStore('datasets').get(KEYS.EXT_CACHE);
+            var tx = db.transaction("datasets", "readonly");
+            var req = tx.objectStore("datasets").get(KEYS.EXT_CACHE);
             req.onsuccess = function () { db.close(); resolve(Array.isArray(req.result) ? req.result : []); };
             req.onerror = function () { db.close(); resolve([]); };
           });
         }).catch(function () { return []; });
       }
 
-      function detectAct(raw) {
-        var val = String(raw.act || raw.law || raw.code || raw.source_label || '').toUpperCase();
-        if (val.indexOf('BNSS') !== -1 || val.indexOf('CRPC') !== -1 || val.indexOf('NAGARIK SURAKSHA') !== -1) return 'BNSS';
-        if (val.indexOf('BSA') !== -1 || val.indexOf('IEA') !== -1 || val.indexOf('SAKSHYA') !== -1 || val.indexOf('EVIDENCE') !== -1) return 'BSA';
-        return 'BNS';
+      function detectAct(raw, fileNameHint) {
+        var candidates = [
+          raw.act, raw.law, raw.code, raw.statute,
+          raw.chunk_id, raw.source_label, fileNameHint
+        ].join(" ").toUpperCase();
+
+        if (/\bBNSS\b|BNSS_|CRPC|NAGARIK\s+SURAKSHA/.test(candidates)) return "BNSS";
+        if (/\bBSA\b|BSA_|IEA|SAKSHYA|EVIDENCE/.test(candidates)) return "BSA";
+        if (/\bBNS\b|BNS_|IPC|NYAYA\s+SANHITA|PENAL/.test(candidates)) return "BNS";
+        return "BNS";
       }
 
-      function normalizeExternalArray(rawData) {
-        var list = Array.isArray(rawData)
-          ? rawData
-          : (rawData && Array.isArray(rawData.sections) ? rawData.sections : (rawData && Array.isArray(rawData.data) ? rawData.data : []));
+      function stripContextHeader(text) {
+        if (!text) return "";
+        return String(text).replace(/^\s*\[Context:[^\]]*\]\s*/i, "").trim();
+      }
+
+      function normalizeExternalArray(list, fileNameHint) {
         var out = [];
         for (var i = 0; i < list.length; i++) {
           var raw = list[i];
-          if (!raw || typeof raw !== 'object') continue;
-          var act = detectAct(raw);
-          var newSec = String(raw.newSec || raw.section_number || raw.bns_section || raw.bnss_section || raw.bsa_section || raw.section || '').trim();
-          var oldSec = String(raw.oldSec || raw.ipc_section || raw.crpc_section || raw.iea_section || 'New').trim();
-          var fullText = String(raw.text || raw.fullText || raw.bare_act_text || '').trim();
-          var heading = String(raw.heading || raw.section_title || raw.title || raw.subject || '').trim();
+          if (!raw || typeof raw !== "object") continue;
+
+          var act = detectAct(raw, fileNameHint);
+
+          var newSec = String(
+            raw.section_number || raw.newSec || raw.section || raw.sec_no || raw.sec || ""
+          ).trim();
+          if (!newSec && raw.chunk_id) {
+            var cm = String(raw.chunk_id).match(/_([0-9]+[A-Za-z0-9()]*)/);
+            if (cm) newSec = cm[1];
+          }
+          if (!newSec && raw.source_label) {
+            var sm = String(raw.source_label).match(/Section\s+([0-9]+[A-Za-z0-9()]*)/i);
+            if (sm) newSec = sm[1];
+          }
+
+          var oldSec = String(
+            raw.oldSec || raw.old_section || raw.ipc || raw.crpc || raw.iea || raw.corresponding_section || ""
+          ).trim();
+
+          var fullText = stripContextHeader(
+            raw.text || raw.bareAct || raw.bare_act || raw.content || raw.description || ""
+          );
+
+          var heading = String(
+            raw.section_title || raw.titleEn || raw.title || raw.heading || raw.name || ""
+          ).trim();
           if (!heading && fullText) {
             var fl = fullText.split(/\r?\n/)[0].trim();
-            heading = fl.length > 130 ? fl.slice(0, 127) + '...' : fl;
+            heading = fl.length > 130 ? fl.slice(0, 127) + "..." : fl;
           }
           if (!newSec && !heading) continue;
-          var summary = String(raw.punishment || raw.description || '').trim() || (fullText ? (fullText.length > 200 ? fullText.slice(0, 197) + '...' : fullText) : 'Refer to Bare Act text.');
+
+          var headingHi = String(raw.titleHi || raw.title_hi || raw.hindi_title || raw.headingHi || heading).trim();
+          var chapter = String(raw.chapter || raw.chapter_title || "").trim();
+          var summary = String(raw.punishmentEn || raw.punishment || "").trim() ||
+            (fullText ? (fullText.length > 210 ? fullText.slice(0, 207) + "..." : fullText) : "Refer to Bare Act text.");
+
           out.push({
-            id: raw.id || ('ext-' + act.toLowerCase() + '-' + (newSec.replace(/\s+/g, '') || i)),
+            id: raw.id || raw.chunk_id || ("ext-" + act.toLowerCase() + "-" + (newSec.replace(/\s+/g, "") || i)),
             act: act,
-            newSec: newSec || '—',
-            oldSec: oldSec || 'New',
-            heading: heading || ('Section ' + newSec),
-            headingHi: String(raw.headingHi || heading || ('धारा ' + newSec)).trim(),
+            newSec: newSec || "—",
+            oldSec: oldSec,
+            heading: heading || ("Section " + newSec),
+            headingHi: headingHi || heading || ("धारा " + newSec),
+            chapter: chapter,
             punishment: summary,
             punishmentHi: String(raw.punishmentHi || summary).trim(),
-            bailable: act === 'BSA' ? 'Evidentiary' : 'Procedural',
-            cognizable: 'N/A',
-            triable: String(raw.triable || 'N/A').trim(),
-            triableHi: String(raw.triableHi || 'लागू नहीं').trim(),
+            bailable: String(raw.bailable || (act === "BSA" ? "Evidentiary" : "Procedural")).trim(),
+            cognizable: String(raw.cognizable || "N/A").trim(),
+            triable: String(raw.triableEn || raw.triable || "N/A").trim(),
+            triableHi: String(raw.triableHi || "लागू नहीं").trim(),
+            alert: String(raw.alertEn || raw.alert || "").trim(),
+            alertHi: String(raw.alertHi || "").trim(),
             fullText: fullText,
             isExternal: true
           });
@@ -1924,141 +2057,295 @@
         return out;
       }
 
+      function parseRawJsonOrJsonl(rawText, fileNameHint) {
+        var trimmed = String(rawText || "").replace(/^\uFEFF/, "").trim();
+        if (!trimmed) {
+          return { error: "File is empty (" + (fileNameHint || "unknown") + ").", rows: [] };
+        }
+        if (/^version\s+https:\/\/git-lfs\.github\.com/i.test(trimmed)) {
+          return {
+            error: "Git LFS pointer detected in " + (fileNameHint || "file") + ". Download the actual raw JSON file from Hugging Face.",
+            rows: []
+          };
+        }
+        if (/^<!DOCTYPE|^<html/i.test(trimmed)) {
+          return {
+            error: "HTML webpage detected in " + (fileNameHint || "file") + ", not JSON. Download the raw JSON file instead of Save Link As.",
+            rows: []
+          };
+        }
+
+        try {
+          var parsed = JSON.parse(trimmed);
+          var arr = Array.isArray(parsed)
+            ? parsed
+            : (parsed && Array.isArray(parsed.data) ? parsed.data
+              : (parsed && Array.isArray(parsed.sections) ? parsed.sections
+                : (parsed && Array.isArray(parsed.rows) ? parsed.rows
+                  : (parsed && Array.isArray(parsed.records) ? parsed.records : null))));
+          if (arr) {
+            return { error: null, rows: normalizeExternalArray(arr, fileNameHint) };
+          }
+          if (parsed && typeof parsed === "object") {
+            return { error: null, rows: normalizeExternalArray([parsed], fileNameHint) };
+          }
+        } catch (jsonErr) {
+          var lines = trimmed.split(/\r?\n/);
+          var jsonlObjs = [];
+          for (var i = 0; i < lines.length; i++) {
+            var ln = lines[i].trim();
+            if (!ln) continue;
+            try {
+              var obj = JSON.parse(ln);
+              if (obj && typeof obj === "object") jsonlObjs.push(obj);
+            } catch (lineErr) {}
+          }
+          if (jsonlObjs.length > 0) {
+            return { error: null, rows: normalizeExternalArray(jsonlObjs, fileNameHint) };
+          }
+          return { error: "Could not parse JSON/JSONL in " + (fileNameHint || "file") + ".", rows: [] };
+        }
+
+        return { error: "No recognizable section array found in " + (fileNameHint || "file") + ".", rows: [] };
+      }
+
+      function mergeExternalIntoState(newRows) {
+        var byKey = {};
+        var merged = [];
+        var i, item, k;
+
+        for (i = 0; i < state.externalSections.length; i++) {
+          item = state.externalSections[i];
+          k = item.act + ":" + String(item.newSec).toLowerCase().replace(/\s+/g, "");
+          byKey[k] = item;
+        }
+        for (i = 0; i < newRows.length; i++) {
+          item = newRows[i];
+          k = item.act + ":" + String(item.newSec).toLowerCase().replace(/\s+/g, "");
+          byKey[k] = item;
+        }
+        for (var key in byKey) {
+          if (Object.prototype.hasOwnProperty.call(byKey, key)) {
+            merged.push(byKey[key]);
+          }
+        }
+        state.externalSections = merged;
+        return merged;
+      }
+
+      function syncRepoJsonFiles(isManual) {
+        if (typeof window.fetch !== "function") return Promise.resolve();
+        var logs = [];
+        var combinedUrls = ["./bns_bnss_bsa_sections.json", "./sections.json"];
+        var splitUrls = [
+          "./bns_sections.json", "./bnss_sections.json", "./bsa_sections.json",
+          "./bns.json", "./bnss.json", "./bsa.json"
+        ];
+
+        function tryFetchUrl(url) {
+          return window.fetch(url, { cache: "no-cache" })
+            .then(function (res) {
+              if (!res || !res.ok) {
+                logs.push("• " + url + " → Not found (" + (res ? res.status : "err") + ")");
+                return [];
+              }
+              return res.text().then(function (txt) {
+                var parsed = parseRawJsonOrJsonl(txt, url);
+                if (parsed.error) {
+                  logs.push("✗ " + url + " → " + parsed.error);
+                  showDatasetError(parsed.error);
+                  return [];
+                }
+                logs.push("✓ " + url + " → Loaded " + parsed.rows.length + " sections");
+                return parsed.rows;
+              });
+            })
+            .catch(function () {
+              logs.push("• " + url + " → Offline / unavailable");
+              return [];
+            });
+        }
+
+        showDatasetError("");
+        return Promise.all(combinedUrls.map(tryFetchUrl)).then(function (combinedRes) {
+          var combinedRows = [];
+          for (var i = 0; i < combinedRes.length; i++) {
+            combinedRows = combinedRows.concat(combinedRes[i]);
+          }
+          if (combinedRows.length > 0) return combinedRows;
+
+          return Promise.all(splitUrls.map(tryFetchUrl)).then(function (splitRes) {
+            var splitRows = [];
+            for (var j = 0; j < splitRes.length; j++) {
+              splitRows = splitRows.concat(splitRes[j]);
+            }
+            return splitRows;
+          });
+        }).then(function (allFetched) {
+          state.syncLog = logs;
+          if (allFetched.length > 0) {
+            mergeExternalIntoState(allFetched);
+            saveDatasetCache(state.externalSections);
+            updateSyncBadge();
+            render();
+            if (isManual) {
+              var st = getActBreakdown(state.externalSections);
+              showToast("✅ Loaded " + st.total + " sections (" + st.bns + " BNS, " + st.bnss + " BNSS, " + st.bsa + " BSA)");
+            }
+          } else {
+            updateDatasetDiagnosticsUI();
+            if (isManual) {
+              showToast("No repo JSON found. Check Sync Log inside modal.");
+            }
+          }
+        });
+      }
+
       /* ========================================================================
-         9. INITIALIZATION (SYNCHRONOUS FIRST RENDER, ASYNC SYNC SECOND)
+         8. INITIALIZATION (SYNCHRONOUS FIRST RENDER, ASYNC SYNC SECOND)
          ======================================================================== */
       function initApp() {
         els = {
-          uiAppTitle: document.getElementById('uiAppTitle'),
-          uiAdvocateName: document.getElementById('uiAdvocateName'),
-          uiSyncStatus: document.getElementById('uiSyncStatus'),
-          openAddModalBtn: document.getElementById('openAddModalBtn'),
-          openBackupModalBtn: document.getElementById('openBackupModalBtn'),
-          langBtnEn: document.getElementById('langBtnEn'),
-          langBtnHi: document.getElementById('langBtnHi'),
-          searchForm: document.getElementById('searchForm'),
-          searchInput: document.getElementById('searchInput'),
-          clearSearchBtn: document.getElementById('clearSearchBtn'),
-          searchGoBtn: document.getElementById('searchGoBtn'),
-          actTabs: document.getElementById('actTabs'),
-          tabAll: document.getElementById('tabAll'),
-          tabBns: document.getElementById('tabBns'),
-          tabBnss: document.getElementById('tabBnss'),
-          tabBsa: document.getElementById('tabBsa'),
-          tabBookmarks: document.getElementById('tabBookmarks'),
-          statusPills: document.getElementById('statusPills'),
-          pillAll: document.getElementById('pillAll'),
-          pillBailable: document.getElementById('pillBailable'),
-          pillNonBailable: document.getElementById('pillNonBailable'),
-          pillCognizable: document.getElementById('pillCognizable'),
-          pillNonCognizable: document.getElementById('pillNonCognizable'),
-          resultCount: document.getElementById('resultCount'),
-          resultsList: document.getElementById('resultsList'),
-          cardsGrid: document.getElementById('cardsGrid'),
-          loadMoreWrap: document.getElementById('loadMoreWrap'),
-          loadMoreBtn: document.getElementById('loadMoreBtn'),
-          uiFooterText: document.getElementById('uiFooterText'),
-          addModal: document.getElementById('addModal'),
-          addSectionForm: document.getElementById('addSectionForm'),
-          backupModal: document.getElementById('backupModal'),
-          importDatasetInput: document.getElementById('importDatasetInput'),
-          clearExtDatasetBtn: document.getElementById('clearExtDatasetBtn'),
-          exportBackupBtn: document.getElementById('exportBackupBtn'),
-          importBackupInput: document.getElementById('importBackupInput'),
-          toast: document.getElementById('toast')
+          uiAppTitle: document.getElementById("uiAppTitle"),
+          uiAdvocateName: document.getElementById("uiAdvocateName"),
+          uiSyncStatus: document.getElementById("uiSyncStatus"),
+          openAddModalBtn: document.getElementById("openAddModalBtn"),
+          openBackupModalBtn: document.getElementById("openBackupModalBtn"),
+          langBtnEn: document.getElementById("langBtnEn"),
+          langBtnHi: document.getElementById("langBtnHi"),
+          searchForm: document.getElementById("searchForm"),
+          searchInput: document.getElementById("searchInput"),
+          clearSearchBtn: document.getElementById("clearSearchBtn"),
+          searchGoBtn: document.getElementById("searchGoBtn"),
+          actTabs: document.getElementById("actTabs"),
+          tabAll: document.getElementById("tabAll"),
+          tabBns: document.getElementById("tabBns"),
+          tabBnss: document.getElementById("tabBnss"),
+          tabBsa: document.getElementById("tabBsa"),
+          tabBookmarks: document.getElementById("tabBookmarks"),
+          statusPills: document.getElementById("statusPills"),
+          pillAll: document.getElementById("pillAll"),
+          pillBailable: document.getElementById("pillBailable"),
+          pillNonBailable: document.getElementById("pillNonBailable"),
+          pillCognizable: document.getElementById("pillCognizable"),
+          pillNonCognizable: document.getElementById("pillNonCognizable"),
+          resultCount: document.getElementById("resultCount"),
+          resultsContainer: document.getElementById("resultsContainer"),
+          cardsGrid: document.getElementById("cardsGrid"),
+          loadMoreWrap: document.getElementById("loadMoreWrap"),
+          loadMoreBtn: document.getElementById("loadMoreBtn"),
+          uiFooterText: document.getElementById("uiFooterText"),
+          addModal: document.getElementById("addModal"),
+          addSectionForm: document.getElementById("addSectionForm"),
+          backupModal: document.getElementById("backupModal"),
+          datasetSummaryText: document.getElementById("datasetSummaryText"),
+          datasetErrorBox: document.getElementById("datasetErrorBox"),
+          syncDiagLog: document.getElementById("syncDiagLog"),
+          syncRepoNowBtn: document.getElementById("syncRepoNowBtn"),
+          importDatasetInput: document.getElementById("importDatasetInput"),
+          clearExtDatasetBtn: document.getElementById("clearExtDatasetBtn"),
+          exportBackupBtn: document.getElementById("exportBackupBtn"),
+          importBackupInput: document.getElementById("importBackupInput"),
+          toast: document.getElementById("toast")
         };
 
-        // 1. Immediate Synchronous Render (Never Stuck on Loading)
+        // 1. Immediate Synchronous Render
         applyLanguageUI();
         render();
 
-        // 2. Bind Events
-        // Dismiss mobile keyboard ONLY on genuine vertical swipe > 18px inside #resultsList
+        // 2. Mobile Keyboard Dismiss ONLY on genuine vertical swipe > 18px inside #resultsContainer
         var touchStartY = 0;
-        els.resultsList.addEventListener('touchstart', function (e) {
+        els.resultsContainer.addEventListener("touchstart", function (e) {
           if (e.touches && e.touches.length > 0) touchStartY = e.touches[0].clientY;
         }, { passive: true });
-        els.resultsList.addEventListener('touchmove', function (e) {
+        els.resultsContainer.addEventListener("touchmove", function (e) {
           if (e.touches && e.touches.length > 0 && Math.abs(e.touches[0].clientY - touchStartY) > 18) {
             dismissKeyboard();
           }
         }, { passive: true });
 
-        els.searchForm.addEventListener('submit', function (e) {
+        // 3. Search & Filter Listeners
+        els.searchForm.addEventListener("submit", function (e) {
           e.preventDefault();
           state.visibleLimit = PAGE_SIZE;
           dismissKeyboard();
           render();
         });
 
-        els.searchInput.addEventListener('input', function (e) {
+        els.searchInput.addEventListener("input", function (e) {
           state.search = e.target.value;
           state.visibleLimit = PAGE_SIZE;
-          els.clearSearchBtn.classList.toggle('visible', state.search.length > 0);
+          els.clearSearchBtn.classList.toggle("visible", state.search.length > 0);
           render();
         });
 
-        els.clearSearchBtn.addEventListener('click', function () {
-          state.search = '';
+        els.clearSearchBtn.addEventListener("click", function () {
+          state.search = "";
           state.visibleLimit = PAGE_SIZE;
-          els.searchInput.value = '';
-          els.clearSearchBtn.classList.remove('visible');
+          els.searchInput.value = "";
+          els.clearSearchBtn.classList.remove("visible");
           els.searchInput.focus();
           render();
         });
 
-        els.langBtnEn.addEventListener('click', function () {
+        els.langBtnEn.addEventListener("click", function () {
           dismissKeyboard();
-          state.lang = 'en';
-          safeSetLS(KEYS.LANG, 'en');
+          state.lang = "en";
+          safeSetLS(KEYS.LANG, "en");
           applyLanguageUI();
           render();
         });
 
-        els.langBtnHi.addEventListener('click', function () {
+        els.langBtnHi.addEventListener("click", function () {
           dismissKeyboard();
-          state.lang = 'hi';
-          safeSetLS(KEYS.LANG, 'hi');
+          state.lang = "hi";
+          safeSetLS(KEYS.LANG, "hi");
           applyLanguageUI();
           render();
         });
 
-        els.actTabs.addEventListener('click', function (e) {
-          var btn = e.target.closest('.act-tab');
+        els.actTabs.addEventListener("click", function (e) {
+          var btn = e.target.closest(".act-tab");
           if (!btn) return;
           dismissKeyboard();
           state.act = btn.dataset.act;
           state.visibleLimit = PAGE_SIZE;
-          var tabs = els.actTabs.querySelectorAll('.act-tab');
-          for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('active', tabs[i] === btn);
+          var tabs = els.actTabs.querySelectorAll(".act-tab");
+          for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle("active", tabs[i] === btn);
           render();
         });
 
-        els.statusPills.addEventListener('click', function (e) {
-          var btn = e.target.closest('.status-pill');
+        els.statusPills.addEventListener("click", function (e) {
+          var btn = e.target.closest(".status-pill");
           if (!btn) return;
           dismissKeyboard();
           state.status = btn.dataset.status;
           state.visibleLimit = PAGE_SIZE;
-          var pills = els.statusPills.querySelectorAll('.status-pill');
-          for (var i = 0; i < pills.length; i++) pills[i].classList.toggle('active', pills[i] === btn);
+          var pills = els.statusPills.querySelectorAll(".status-pill");
+          for (var i = 0; i < pills.length; i++) pills[i].classList.toggle("active", pills[i] === btn);
           render();
         });
 
-        els.loadMoreBtn.addEventListener('click', function () {
+        els.loadMoreBtn.addEventListener("click", function () {
           dismissKeyboard();
           state.visibleLimit += PAGE_SIZE;
           render();
         });
 
-        els.cardsGrid.addEventListener('click', function (e) {
-          if (e.target.closest('a')) return;
-          var btn = e.target.closest('[data-action]');
+        // 4. Delegated Click & Input Listeners on Cards Grid
+        els.cardsGrid.addEventListener("click", function (e) {
+          if (e.target.closest("a")) return;
+          var btn = e.target.closest("[data-action]");
           if (!btn) return;
           var action = btn.dataset.action;
           var id = btn.dataset.id;
 
-          if (action === 'bookmark') {
+          if (action === "empty-add") {
+            openAddModalPrefilled(state.search.trim());
+            return;
+          }
+
+          if (action === "bookmark") {
             if (state.bookmarks.has(id)) {
               state.bookmarks.delete(id);
               showToast(UI[state.lang].toasts.bmRem);
@@ -2068,7 +2355,7 @@
             }
             safeWriteJSON(KEYS.BOOKMARKS, Array.from(state.bookmarks));
             render();
-          } else if (action === 'copy') {
+          } else if (action === "copy") {
             var all = getAllSections();
             var found = null;
             for (var i = 0; i < all.length; i++) {
@@ -2076,32 +2363,32 @@
             }
             if (!found) return;
             var meta = getActMeta(found.act, state.lang);
-            var h = state.lang === 'hi' ? (found.headingHi || found.heading) : found.heading;
-            var isNew = String(found.oldSec).toLowerCase() === 'new';
-            var cit = state.lang === 'hi'
-              ? (isNew ? 'धारा ' + found.newSec + ' ' + meta.newFull + ' (नया प्रावधान) — ' + h : 'धारा ' + found.newSec + ' ' + meta.newFull + ' (तत्स्थानी धारा ' + found.oldSec + ' ' + meta.oldFull + ') — ' + h)
-              : (isNew ? 'Section ' + found.newSec + ' ' + meta.newFull + ' (New Provision) — ' + h : 'Section ' + found.newSec + ' ' + meta.newFull + ' (corresponding to Section ' + found.oldSec + ' ' + meta.oldFull + ') — ' + h);
+            var h = state.lang === "hi" ? (found.headingHi || found.heading) : found.heading;
+            var isNew = String(found.oldSec).toLowerCase() === "new";
+            var cit = state.lang === "hi"
+              ? (isNew ? "धारा " + found.newSec + " " + meta.newFull + " (नया प्रावधान) — " + h : "धारा " + found.newSec + " " + meta.newFull + " (तत्स्थानी धारा " + found.oldSec + " " + meta.oldFull + ") — " + h)
+              : (isNew ? "Section " + found.newSec + " " + meta.newFull + " (New Provision) — " + h : "Section " + found.newSec + " " + meta.newFull + " (corresponding to Section " + found.oldSec + " " + meta.oldFull + ") — " + h);
             copyText(cit);
-          } else if (action === 'toggle-note') {
-            var drawer = document.getElementById('note-drawer-' + id);
+          } else if (action === "toggle-note") {
+            var drawer = document.getElementById("note-drawer-" + id);
             if (drawer) {
-              drawer.classList.toggle('open');
-              if (drawer.classList.contains('open')) {
-                var ta = drawer.querySelector('textarea');
+              drawer.classList.toggle("open");
+              if (drawer.classList.contains("open")) {
+                var ta = drawer.querySelector("textarea");
                 if (ta) ta.focus();
               }
             }
-          } else if (action === 'toggle-bare-act') {
-            var bd = document.getElementById('bare-act-' + id);
+          } else if (action === "toggle-bare-act") {
+            var bd = document.getElementById("bare-act-" + id);
             if (bd) {
-              var open = bd.classList.toggle('open');
+              var open = bd.classList.toggle("open");
               btn.textContent = open ? UI[state.lang].bareActHideBtn : UI[state.lang].bareActBtn;
             }
           }
         });
 
-        els.cardsGrid.addEventListener('input', function (e) {
-          if (!e.target.classList.contains('note-textarea')) return;
+        els.cardsGrid.addEventListener("input", function (e) {
+          if (!e.target.classList.contains("note-textarea")) return;
           var id = e.target.dataset.noteId;
           var val = e.target.value;
           if (val.trim()) state.notes[id] = val;
@@ -2109,53 +2396,119 @@
           safeWriteJSON(KEYS.NOTES, state.notes);
         });
 
-        els.openAddModalBtn.addEventListener('click', function () { openAddModalPrefilled(''); });
-        els.openBackupModalBtn.addEventListener('click', function () {
+        // 5. Modals & Backup/Sync Listeners
+        els.openAddModalBtn.addEventListener("click", function () { openAddModalPrefilled(""); });
+        els.openBackupModalBtn.addEventListener("click", function () {
           dismissKeyboard();
-          els.backupModal.classList.add('open');
+          updateDatasetDiagnosticsUI();
+          els.backupModal.classList.add("open");
         });
 
-        document.addEventListener('click', function (e) {
-          var closeBtn = e.target.closest('[data-close]');
+        document.addEventListener("click", function (e) {
+          var closeBtn = e.target.closest("[data-close]");
           if (closeBtn) {
             var m = document.getElementById(closeBtn.dataset.close);
-            if (m) m.classList.remove('open');
+            if (m) m.classList.remove("open");
           }
-          if (e.target.classList.contains('modal-backdrop')) {
-            e.target.classList.remove('open');
+          if (e.target.classList.contains("modal-backdrop")) {
+            e.target.classList.remove("open");
           }
         });
 
-        els.addSectionForm.addEventListener('submit', function (e) {
+        els.addSectionForm.addEventListener("submit", function (e) {
           e.preventDefault();
-          var act = document.getElementById('fAct').value;
-          var newSec = document.getElementById('fNewSec').value.trim();
-          var oldSec = document.getElementById('fOldSec').value.trim() || 'New';
-          var heading = document.getElementById('fHeading').value.trim();
+          var act = document.getElementById("fAct").value;
+          var newSec = document.getElementById("fNewSec").value.trim();
+          var oldSec = document.getElementById("fOldSec").value.trim() || "New";
+          var heading = document.getElementById("fHeading").value.trim();
           if (!newSec || !heading) return;
 
-          var pun = document.getElementById('fPunishment').value.trim();
+          var pun = document.getElementById("fPunishment").value.trim();
           state.customSections.unshift({
-            id: 'custom-' + Date.now(),
+            id: "custom-" + Date.now(),
             act: act, newSec: newSec, oldSec: oldSec,
             heading: heading,
-            headingHi: document.getElementById('fHeadingHi').value.trim() || heading,
-            punishment: pun || 'Custom entry.',
-            punishmentHi: pun || 'कस्टम प्रविष्टि।',
-            bailable: document.getElementById('fBailable').value,
-            cognizable: document.getElementById('fCognizable').value,
-            triable: document.getElementById('fTriable').value.trim() || 'N/A',
-            triableHi: document.getElementById('fTriable').value.trim() || 'लागू नहीं',
-            alert: '', alertHi: '',
+            headingHi: document.getElementById("fHeadingHi").value.trim() || heading,
+            punishment: pun || "Custom entry.",
+            punishmentHi: pun || "कस्टम प्रविष्टि।",
+            bailable: document.getElementById("fBailable").value,
+            cognizable: document.getElementById("fCognizable").value,
+            triable: document.getElementById("fTriable").value.trim() || "N/A",
+            triableHi: document.getElementById("fTriable").value.trim() || "लागू नहीं",
+            alert: "", alertHi: "",
             isCustom: true
           });
           safeWriteJSON(KEYS.CUSTOM, state.customSections);
-          els.addModal.classList.remove('open');
+          els.addModal.classList.remove("open");
           showToast(UI[state.lang].toasts.added);
           render();
         });
 
-        els.exportBackupBtn.addEventListener('click', function () {
+        els.syncRepoNowBtn.addEventListener("click", function () {
+          els.syncDiagLog.textContent = "Syncing repository JSON files...";
+          syncRepoJsonFiles(true);
+        });
+
+        els.importDatasetInput.addEventListener("change", function (e) {
+          var files = Array.prototype.slice.call(e.target.files || []);
+          if (!files.length) return;
+          showDatasetError("");
+
+          var readPromises = files.map(function (file) {
+            return new Promise(function (resolve) {
+              var reader = new FileReader();
+              reader.onload = function (ev) {
+                var res = parseRawJsonOrJsonl(ev.target.result, file.name);
+                resolve({ name: file.name, error: res.error, rows: res.rows });
+              };
+              reader.onerror = function () {
+                resolve({ name: file.name, error: "Failed to read " + file.name, rows: [] });
+              };
+              reader.readAsText(file);
+            });
+          });
+
+          Promise.all(readPromises).then(function (results) {
+            var addedRows = [];
+            var errors = [];
+            for (var i = 0; i < results.length; i++) {
+              if (results[i].error) {
+                errors.push(results[i].name + ": " + results[i].error);
+                state.syncLog.push("✗ Local " + results[i].name + " → " + results[i].error);
+              } else {
+                addedRows = addedRows.concat(results[i].rows);
+                state.syncLog.push("✓ Local " + results[i].name + " → Imported " + results[i].rows.length + " sections");
+              }
+            }
+
+            if (errors.length) showDatasetError(errors.join(" | "));
+            if (addedRows.length > 0) {
+              mergeExternalIntoState(addedRows);
+              saveDatasetCache(state.externalSections);
+              updateSyncBadge();
+              render();
+              var st = getActBreakdown(state.externalSections);
+              showToast("✅ Loaded " + st.total + " sections (" + st.bns + " BNS, " + st.bnss + " BNSS, " + st.bsa + " BSA)");
+            } else if (!errors.length) {
+              showToast(UI[state.lang].toasts.badJson);
+            }
+            updateDatasetDiagnosticsUI();
+          });
+
+          e.target.value = "";
+        });
+
+        els.clearExtDatasetBtn.addEventListener("click", function () {
+          state.externalSections = [];
+          state.syncLog.push("• Cleared cached external dataset.");
+          showDatasetError("");
+          saveDatasetCache([]);
+          updateSyncBadge();
+          showToast(UI[state.lang].toasts.datasetCleared);
+          render();
+        });
+
+        els.exportBackupBtn.addEventListener("click", function () {
           try {
             var payload = {
               bookmarks: Array.from(state.bookmarks),
@@ -2163,11 +2516,11 @@
               customSections: state.customSections,
               exportedAt: new Date().toISOString()
             };
-            var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
             var url = URL.createObjectURL(blob);
-            var a = document.createElement('a');
+            var a = document.createElement("a");
             a.href = url;
-            a.download = 'adv-manish-law-mapper-backup.json';
+            a.download = "adv-manish-law-mapper-backup.json";
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -2178,7 +2531,7 @@
           }
         });
 
-        els.importBackupInput.addEventListener('change', function (e) {
+        els.importBackupInput.addEventListener("change", function (e) {
           var file = e.target.files[0];
           if (!file) return;
           var reader = new FileReader();
@@ -2189,7 +2542,7 @@
                 state.bookmarks = new Set(data.bookmarks);
                 safeWriteJSON(KEYS.BOOKMARKS, data.bookmarks);
               }
-              if (data.notes && typeof data.notes === 'object') {
+              if (data.notes && typeof data.notes === "object") {
                 state.notes = data.notes;
                 safeWriteJSON(KEYS.NOTES, data.notes);
               }
@@ -2197,7 +2550,6 @@
                 state.customSections = data.customSections;
                 safeWriteJSON(KEYS.CUSTOM, data.customSections);
               }
-              els.backupModal.classList.remove('open');
               showToast(UI[state.lang].toasts.restored);
               render();
             } catch (err) {
@@ -2205,46 +2557,16 @@
             }
           };
           reader.readAsText(file);
-          e.target.value = '';
+          e.target.value = "";
         });
 
-        els.importDatasetInput.addEventListener('change', function (e) {
-          var file = e.target.files[0];
-          if (!file) return;
-          var reader = new FileReader();
-          reader.onload = function (ev) {
-            try {
-              var parsed = JSON.parse(ev.target.result);
-              var norm = normalizeExternalArray(parsed);
-              if (!norm.length) throw new Error('Empty');
-              state.externalSections = norm;
-              saveDatasetCache(norm);
-              els.backupModal.classList.remove('open');
-              updateSyncBadge();
-              showToast(UI[state.lang].toasts.datasetImported(norm.length));
-              render();
-            } catch (err) {
-              showToast(UI[state.lang].toasts.badJson);
-            }
-          };
-          reader.readAsText(file);
-          e.target.value = '';
-        });
-
-        els.clearExtDatasetBtn.addEventListener('click', function () {
-          state.externalSections = [];
-          saveDatasetCache([]);
-          updateSyncBadge();
-          showToast(UI[state.lang].toasts.datasetCleared);
-          render();
-        });
-
-        // 3. Background Async IndexedDB Cache & Repo JSON Check (Silently Ignores 404s)
+        // 6. Background Async IndexedDB Cache & Repo JSON Auto-Sync (Non-Blocking)
         setTimeout(function () {
           try {
             loadDatasetCache().then(function (cached) {
               if (cached && cached.length > 0) {
                 state.externalSections = cached;
+                state.syncLog.push("✓ IndexedDB Cache → Restored " + cached.length + " sections");
                 updateSyncBadge();
                 render();
               }
@@ -2252,36 +2574,15 @@
           } catch (e) {}
 
           try {
-            if (typeof window.fetch === 'function') {
-              var urls = ['./bns_bnss_bsa_sections.json', './sections.json'];
-              var fetched = [];
-              Promise.all(urls.map(function (u) {
-                return window.fetch(u, { cache: 'no-cache' })
-                  .then(function (res) { return res && res.ok ? res.json() : null; })
-                  .then(function (json) {
-                    if (json) {
-                      var rows = normalizeExternalArray(json);
-                      if (rows.length) fetched = fetched.concat(rows);
-                    }
-                  })
-                  .catch(function () {});
-              })).then(function () {
-                if (fetched.length > 0) {
-                  state.externalSections = fetched;
-                  saveDatasetCache(fetched);
-                  updateSyncBadge();
-                  render();
-                }
-              });
-            }
+            syncRepoJsonFiles(false);
           } catch (e) {}
-        }, 80);
+        }, 60);
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initApp);
-      } else {
+      if (document.readyState !== "loading") {
         initApp();
+      } else {
+        document.addEventListener("DOMContentLoaded", initApp);
       }
     })();
   </script>
